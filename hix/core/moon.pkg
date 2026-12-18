@@ -1,0 +1,15 @@
+pkgtype(kind: "library")
+
+supported_targets = "native+wasm+wasm-gc+js"
+
+import {
+  "anydb/api/buf",
+  "anydb/api/hix/wire",
+  "anydb/api/hio/exec",
+  "anydb/api/hio/http/base",
+  "anydb/api/hio/http/mw",
+  "anydb/api/hio/http/srv",
+  "anydb/api/log",
+  "anydb/api/time",
+  "anydb/icode/lib" @icode,
+}

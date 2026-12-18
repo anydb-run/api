@@ -1,0 +1,141 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "anydb/api/hix/gen/model"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/parser/syntax",
+}
+
+// Values
+pub fn join_path(String, String) -> String
+
+pub fn slug_from_rel_path(String) -> String
+
+pub fn to_camel_case(String) -> String
+
+pub fn to_pascal_case(String) -> String
+
+pub fn to_screaming_snake(String) -> String
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror HixGenError {
+  InvalidCli(String)
+  ScanFailed(String)
+  UnsupportedSignature(String)
+  DuplicateUri(String)
+}
+pub impl Show for HixGenError
+
+// Types and methods
+pub(all) struct ApiPlan {
+  mods : Array[ModSpec]
+  any_captcha : Bool
+  any_cookie : Bool
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ErrEnumSpec {
+  name : String
+  variants : Array[(String, Array[String])]
+  doc : Array[String]
+}
+
+pub(all) enum ErrSpec {
+  NoErr
+  StatusOnly
+  BizRaise(WireType, @syntax.Type)
+  BizResult(WireType, @syntax.Type)
+  UnitEnumRaise(ErrEnumSpec)
+  UnitEnumResult(ErrEnumSpec)
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ExtType {
+  pkg_path : String
+  pkg_alias : String
+  type_name : String
+  is_captcha : Bool
+  is_cookie : Bool
+}
+
+pub(all) struct FnSpec {
+  name : String
+  uri : String
+  is_async : Bool
+  doc : Array[String]
+  params : Array[ParamSpec]
+  wire_args : Array[(String, WireType, @syntax.Type)]
+  ok_ty : (WireType, @syntax.Type)?
+  err : ErrSpec
+  writes_head : Bool
+  is_stream : Bool
+  needs_captcha : Bool
+}
+
+pub(all) struct ModSpec {
+  rel_path : String
+  slug : String
+  pkg_path : String
+  pkg_alias : String
+  doc : Array[String]
+  funcs : Array[FnSpec]
+  used_suberrors : Array[ErrEnumSpec]
+  ext_imports : Map[String, String]
+}
+
+pub(all) enum ParamRole {
+  Wire(WireType, @syntax.Type)
+  Ext(ExtType)
+  Ctx
+  SetCookie
+  SetHeader
+  StreamTx(WireType, @syntax.Type)
+}
+
+pub(all) struct ParamSpec {
+  name : String
+  is_labelled : Bool
+  role : ParamRole
+}
+
+pub(all) struct RawFileSpec {
+  path : String
+  source : String
+}
+
+pub(all) struct RawModSpec {
+  rel_path : String
+  slug : String
+  pkg_path : String
+  pkg_alias : String
+  imports : Map[String, String]
+  files : Array[RawFileSpec]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum WireType {
+  Unit
+  Bool
+  Byte
+  Char
+  Int16
+  UInt16
+  Int32
+  UInt32
+  Int64
+  UInt64
+  Float
+  Double
+  String
+  Bytes
+  Array(WireType)
+  FixedArray(WireType)
+  Option(WireType)
+  Map(WireType, WireType)
+  Tuple(Array[WireType])
+}
+
+// Type aliases
+
+// Traits

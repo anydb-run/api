@@ -1,0 +1,15 @@
+pkgtype(kind: "library")
+
+supported_targets = "native"
+
+import {
+  "anydb/api/buf",
+  "anydb/api/hio/exec",
+  "anydb/api/hio/http/base",
+  "anydb/api/hio/http/srv",
+  "moonbitlang/core/encoding/utf8",
+}
+
+import {
+  "moonbitlang/core/bench",
+} for "wbtest"

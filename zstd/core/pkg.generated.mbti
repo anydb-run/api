@@ -1,0 +1,75 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "anydb/api/zstd/core"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub const HTTP_ZSTD_BUF_WINDOW_LOG : Int32 = 20
+
+pub const HTTP_ZSTD_DEFAULT_LEVEL : Int32 = 3
+
+pub const HTTP_ZSTD_MAX_WINDOW_BYTES : Int32 = 8388608
+
+pub const HTTP_ZSTD_MAX_WINDOW_LOG : Int32 = 23
+
+pub const HTTP_ZSTD_STREAM_WINDOW_LOG : Int32 = 16
+
+pub const MAX_BLOCK_SIZE : Int32 = 131072
+
+pub const MAX_WINDOW_LOG : Int32 = 27
+
+pub const MIN_WINDOW_LOG : Int32 = 10
+
+pub const ZSTD_MAGIC : UInt32 = 0xFD2FB528
+
+pub const ZSTD_MAGIC_SKIPPABLE_MASK : UInt32 = 0xFFFFFFF0
+
+pub const ZSTD_MAGIC_SKIPPABLE_START : UInt32 = 0x184D2A50
+
+pub fn compress_bound(Int32) -> Int32
+
+pub fn parse_frame_header(BytesView) -> FrameHeader raise ZstdError
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror ZstdError {
+  InvalidConfig(String)
+  DstTooSmall
+  CorruptData(String)
+  WindowTooLarge(Int64)
+  OutputTooLarge(Int64)
+  ChecksumMismatch
+  UnsupportedFeature(String)
+  InternalError(String)
+}
+pub fn ZstdError::message(Self) -> String
+pub impl Show for ZstdError
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct FrameHeader {
+  window_size : Int64
+  content_size : Int64?
+  has_checksum : Bool
+  single_segment : Bool
+  header_len : Int32
+  dict_id : UInt32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ZstdConfig {
+  level : Int32
+  window_log : Int32
+  checksum : Bool
+  content_size_flag : Bool
+}
+pub fn ZstdConfig::default() -> Self
+pub fn ZstdConfig::http_buffered(level? : Int32) -> Self
+pub fn ZstdConfig::http_streaming(level? : Int32) -> Self
+pub fn ZstdConfig::validate(Self, max_window_log? : Int32) -> Unit raise ZstdError
+
+// Type aliases
+
+// Traits

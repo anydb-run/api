@@ -1,0 +1,29 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "anydb/api/bench"
+
+import {
+  "moonbitlang/core/json",
+}
+
+// Values
+pub fn make_bytes(Int32, mul? : Int32, add? : Int32) -> Bytes
+
+pub fn make_fixedarray(Int32, mul? : Int32, add? : Int32) -> FixedArray[Byte]
+
+pub async fn measure_async_us(async () -> Int32, max_iters? : Int32, cal_us? : Double, samples? : Int32, slow_us? : Double, slow_iters? : Int32, med_us? : Double, med_iters? : Int32) -> (Double, Int32)
+
+pub fn measure_us(() -> Int32, max_iters? : Int32, cal_us? : Double, samples? : Int32, slow_us? : Double, slow_iters? : Int32, med_us? : Double, med_iters? : Int32, min_iters? : Int32) -> (Double, Int32)
+
+pub fn metric_bytes(String, Double, Int32) -> @json.Json
+
+pub fn metric_pair(String, Double, Double, Int32) -> @json.Json
+
+pub fn metric_us(String, Double) -> @json.Json
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

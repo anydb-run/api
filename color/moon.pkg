@@ -1,0 +1,18 @@
+pkgtype(kind: "library")
+
+supported_targets = "native+wasm+wasm-gc+js"
+
+#cfg(target="native")
+import {
+  "anydb/api/color/internal/native" @imp,
+}
+
+#cfg(any(target="wasm", target="wasm-gc"))
+import {
+  "anydb/api/color/internal/wasm" @imp,
+}
+
+#cfg(not(any(target="native", target="wasm", target="wasm-gc")))
+import {
+  "anydb/api/color/internal/scalar" @imp,
+}

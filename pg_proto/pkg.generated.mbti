@@ -1,0 +1,292 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "anydb/api/pg_proto"
+
+import {
+  "anydb/api/buf",
+  "anydb/api/scram",
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+}
+
+// Values
+pub const MAX_PARAMS : Int32 = 65535
+
+pub const OID_BOOL : Int32 = 16
+
+pub const OID_BOOL_ARRAY : Int32 = 1000
+
+pub const OID_BPCHAR : Int32 = 1042
+
+pub const OID_BYTEA : Int32 = 17
+
+pub const OID_BYTEA_ARRAY : Int32 = 1001
+
+pub const OID_DATE : Int32 = 1082
+
+pub const OID_FLOAT4 : Int32 = 700
+
+pub const OID_FLOAT4_ARRAY : Int32 = 1021
+
+pub const OID_FLOAT8 : Int32 = 701
+
+pub const OID_FLOAT8_ARRAY : Int32 = 1022
+
+pub const OID_INT2 : Int32 = 21
+
+pub const OID_INT2_ARRAY : Int32 = 1005
+
+pub const OID_INT4 : Int32 = 23
+
+pub const OID_INT4_ARRAY : Int32 = 1007
+
+pub const OID_INT8 : Int32 = 20
+
+pub const OID_INT8_ARRAY : Int32 = 1016
+
+pub const OID_JSON : Int32 = 114
+
+pub const OID_JSONB : Int32 = 3802
+
+pub const OID_JSONB_ARRAY : Int32 = 3807
+
+pub const OID_NUMERIC : Int32 = 1700
+
+pub const OID_OID : Int32 = 26
+
+pub const OID_TEXT : Int32 = 25
+
+pub const OID_TEXT_ARRAY : Int32 = 1009
+
+pub const OID_TIME : Int32 = 1083
+
+pub const OID_TIMESTAMP : Int32 = 1114
+
+pub const OID_TIMESTAMPTZ : Int32 = 1184
+
+pub const OID_TIMESTAMPTZ_ARRAY : Int32 = 1185
+
+pub const OID_UUID : Int32 = 2950
+
+pub const OID_UUID_ARRAY : Int32 = 2951
+
+pub const OID_VARCHAR : Int32 = 1043
+
+pub const OID_VARCHAR_ARRAY : Int32 = 1015
+
+pub const SSL_REQUEST_BYTES : Bytes = b"\x00\x00\x00\x08\x04\xd2\x16\x2f"
+
+pub fn affected_rows_from_tag(String) -> Int64
+
+pub fn cancel_request(Int32, Int32) -> Bytes
+
+pub fn check_param_count(ArrayView[Param]) -> Unit raise ProtoError
+
+pub fn copy_data(BytesView) -> Bytes
+
+pub fn copy_done() -> Bytes
+
+pub fn copy_fail(String) -> Bytes
+
+pub fn decode_value(BytesView, Int32, format? : Int32, type_map? : Map[Int32, (Bytes) -> Value]?) -> Value raise ProtoError
+
+pub fn encode_frame(Byte, BytesView) -> Bytes
+
+pub fn encode_prepare_and_execute(String, String, Array[Param]) -> Bytes raise ProtoError
+
+pub fn is_tx_control_sql(String) -> Bool
+
+pub fn md5_password_message(String, String, BytesView) -> Bytes
+
+pub fn parse_auth(BytesView) -> AuthMessage raise ProtoError
+
+pub fn parse_backend_key(BytesView) -> (Int32, Int32) raise ProtoError
+
+pub fn parse_command_complete(BytesView) -> String
+
+pub fn parse_copy_response(BytesView) -> (Byte, Array[Int32]) raise ProtoError
+
+pub fn parse_data_row(BytesView, Array[Column], type_map? : Map[Int32, (Bytes) -> Value]?) -> Array[Value] raise ProtoError
+
+pub fn parse_error(BytesView) -> ServerError raise ProtoError
+
+pub fn parse_notification(BytesView) -> (Int32, String, String) raise ProtoError
+
+pub fn parse_parameter_status(BytesView) -> (String, String) raise ProtoError
+
+pub fn parse_ready_for_query(BytesView) -> Byte raise ProtoError
+
+pub fn parse_row_description(BytesView) -> Array[Column] raise ProtoError
+
+pub fn password_message(String) -> Bytes
+
+pub fn startup(String, String, extra? : Array[(String, String)]) -> Bytes
+
+pub fn supports_binary_result(Int32) -> Bool
+
+pub let terminate_frame : Bytes
+
+pub fn write_close_stmt_into(@buf.ByteBuf, String) -> Unit
+
+pub fn write_copy_data_into(@buf.ByteBuf, BytesView) -> Unit
+
+pub fn write_execute_prepared_into(@buf.ByteBuf, String, ArrayView[Param], result_formats? : ArrayView[Int32]) -> Unit
+
+pub fn write_extended_unnamed_into(@buf.ByteBuf, String, ArrayView[Param]) -> Unit
+
+pub fn write_prepare_and_execute_into(@buf.ByteBuf, String, String, ArrayView[Param]) -> Unit
+
+pub fn write_simple_query_into(@buf.ByteBuf, String) -> Unit
+
+pub fn write_sync_into(@buf.ByteBuf) -> Unit
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror DecodeError {
+  DecodeError(String)
+}
+pub fn DecodeError::message(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) suberror ProtoError {
+  ProtoError(String)
+}
+pub fn ProtoError::message(Self) -> String
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum AuthMessage {
+  AuthOk
+  CleartextPassword
+  Md5Password(Bytes)
+  Sasl(Array[String])
+  SaslContinue(String)
+  SaslFinal(String)
+  OtherAuth(Int32)
+}
+
+#derive(Eq, @debug.Debug)
+pub struct Column {
+  name : String
+  table_oid : Int32
+  column_id : Int32
+  type_oid : Int32
+  type_size : Int32
+  type_modifier : Int32
+  format : Int32
+}
+pub fn Column::with_format(Self, Int32) -> Self
+
+pub struct Decoder {
+  // private fields
+}
+pub fn Decoder::Decoder() -> Self
+pub fn Decoder::feed(Self, BytesView) -> Array[Frame] raise ProtoError
+pub fn Decoder::next_frame(Self) -> Frame? raise ProtoError
+pub fn Decoder::next_frame_with(Self, (Byte, BytesView) -> Unit raise) -> Bool raise
+pub fn Decoder::peek_tag(Self) -> Byte? raise ProtoError
+pub fn Decoder::pending_length(Self) -> Int32
+pub fn Decoder::push(Self, BytesView) -> Unit
+
+#derive(Eq, @debug.Debug)
+pub struct Frame {
+  tag : Byte
+  payload : Bytes
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Param {
+  Null
+  Bool(Bool)
+  Int2(Int16)
+  Int4(Int32)
+  Int8(Int64)
+  Float4(Float)
+  Float8(Double)
+  Text(String)
+  Bytes(Bytes)
+  Json(String)
+  Uuid(String)
+  Timestamp(String)
+  Array(Array[Param])
+}
+pub fn Param::encode_text(Self) -> Bytes?
+pub fn Param::oid(Self) -> Int32
+pub impl ToParam for Param
+
+pub struct ScramClient {
+  // private fields
+}
+pub fn ScramClient::reply(Self, String, cache? : @scram.SaltedCache) -> Bytes raise ProtoError
+pub fn ScramClient::start(String, nonce? : String) -> (Self, Bytes)
+pub fn ScramClient::verify(Self, String) -> Bool raise ProtoError
+
+#derive(Eq, @debug.Debug)
+pub struct ServerError {
+  severity : String
+  code : String
+  message : String
+  detail : String?
+  hint : String?
+  position : String?
+  schema : String?
+  table : String?
+  column : String?
+  constraint : String?
+  data_type : String?
+}
+pub impl Show for ServerError
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Value {
+  Null
+  Bool(Bool)
+  Int(Int64)
+  Double(Double)
+  Text(String)
+  Bytes(Bytes)
+  Json(@json.Json)
+  Uuid(String)
+  Timestamp(String)
+  Array(Array[Value])
+}
+pub fn Value::as_bool(Self) -> Bool?
+pub fn Value::as_bytes(Self) -> Bytes?
+pub fn Value::as_double(Self) -> Double?
+pub fn Value::as_int(Self) -> Int64?
+pub fn Value::as_json(Self) -> @json.Json?
+pub fn Value::as_text(Self) -> String?
+pub fn Value::is_null(Self) -> Bool
+pub impl FromSql for Value
+
+// Type aliases
+
+// Traits
+pub(open) trait FromSql {
+  fn from_value(Value) -> Self raise DecodeError
+}
+pub impl FromSql for Bool
+pub impl FromSql for Int32
+pub impl FromSql for Int16
+pub impl FromSql for Int64
+pub impl FromSql for Float
+pub impl FromSql for Double
+pub impl FromSql for String
+pub impl[T : FromSql] FromSql for T?
+pub impl FromSql for Bytes
+pub impl[T : FromSql] FromSql for Array[T]
+pub impl FromSql for @json.Json
+
+pub(open) trait ToParam {
+  fn to_param(Self) -> Param
+}
+pub impl ToParam for Bool
+pub impl ToParam for Int32
+pub impl ToParam for Int16
+pub impl ToParam for Int64
+pub impl ToParam for Float
+pub impl ToParam for Double
+pub impl ToParam for String
+pub impl[T : ToParam] ToParam for T?
+pub impl ToParam for Bytes
+pub impl[T : ToParam] ToParam for Array[T]
+pub impl ToParam for @json.Json

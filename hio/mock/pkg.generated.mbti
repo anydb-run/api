@@ -1,0 +1,109 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "anydb/api/hio/mock"
+
+import {
+  "anydb/api/hio/trait",
+}
+
+// Values
+pub fn mock_pipe() -> (&@trait.Transport, &@trait.Transport)
+
+pub fn mock_pipe_pair() -> (MockTransport, MockTransport)
+
+// Errors
+
+// Types and methods
+pub struct MockClock {
+  // private fields
+}
+pub fn MockClock::advance_ms(Self, Int64) -> Unit
+pub fn MockClock::advance_ns(Self, Int64) -> Unit
+pub fn MockClock::mono_now_ns(Self) -> Int64
+pub fn MockClock::new(mono_ns? : Int64, wall_ms? : Int64) -> Self
+pub fn MockClock::wall_now_ms(Self) -> Int64
+pub impl @trait.Clock for MockClock
+
+pub struct MockDialer {
+  // private fields
+}
+pub fn MockDialer::MockDialer(async (String, Int32, @trait.TlsMode, @trait.TlsConfig) -> &@trait.Transport) -> Self
+pub async fn MockDialer::dial(Self, String, Int32, tls~ : @trait.TlsMode, tls_config~ : @trait.TlsConfig) -> &@trait.Transport raise @trait.NetError
+pub impl @trait.Dialer for MockDialer
+
+pub struct MockDriver {
+  // private fields
+}
+pub fn MockDriver::cap(Self) -> @trait.Cap
+pub fn MockDriver::clock(Self) -> &@trait.Clock
+pub fn MockDriver::close(Self) -> Unit
+pub fn MockDriver::flush_count(Self) -> Int32
+pub fn MockDriver::flush_submit(Self) -> Int32 raise @trait.IoError
+pub fn MockDriver::is_closed(Self) -> Bool
+pub fn MockDriver::new(desc? : @trait.PlatformDesc, cap? : @trait.Cap, clock? : MockClock) -> Self
+pub fn MockDriver::platform_desc(Self) -> @trait.PlatformDesc
+pub fn MockDriver::reclaim_count(Self) -> Int32
+pub fn MockDriver::reclaim_idle(Self) -> Unit
+pub fn MockDriver::schedule_event(Self, Int32, () -> Unit) -> Unit
+pub fn MockDriver::submit_wait(Self, Int32) -> Int32 raise @trait.IoError
+pub fn MockDriver::wait_count(Self) -> Int32
+pub fn MockDriver::wake_handle(Self) -> &@trait.RemoteWake
+pub impl @trait.IoDriver for MockDriver
+
+pub struct MockListener {
+  // private fields
+}
+pub async fn MockListener::accept(Self) -> (&@trait.Transport, String)?
+pub fn MockListener::close(Self) -> Unit
+pub fn MockListener::local_port(Self) -> Int32
+pub fn MockListener::new(Int32, on_close? : () -> Unit) -> Self
+pub fn MockListener::push_conn(Self, &@trait.Transport, String) -> Unit
+pub impl @trait.Listener for MockListener
+
+pub struct MockPlatform {
+  // private fields
+}
+pub fn MockPlatform::desc(Self) -> @trait.PlatformDesc
+pub fn MockPlatform::listen_tcp(Self, &@trait.IoDriver, String, Int32, @trait.SockCfg) -> &@trait.Listener raise @trait.IoError
+pub fn MockPlatform::new(desc? : @trait.PlatformDesc, topo? : MockTopology) -> Self
+pub fn MockPlatform::new_dialer(Self, &@trait.IoDriver) -> &@trait.Dialer raise @trait.IoError
+pub fn MockPlatform::new_driver(Self, @trait.DriverCfg) -> &@trait.IoDriver raise @trait.IoError
+pub fn MockPlatform::probe_topo(Self) -> &@trait.Topology raise @trait.IoError
+pub impl @trait.Platform for MockPlatform
+
+pub struct MockTopology {
+  // private fields
+}
+pub fn MockTopology::allowed_cpus(Self) -> ArrayView[@trait.CpuInfo]
+pub fn MockTopology::default_cpus() -> Array[@trait.CpuInfo]
+pub fn MockTopology::new(cpus? : Array[@trait.CpuInfo]) -> Self
+pub fn MockTopology::pin_current(Self, @trait.CpuInfo) -> Bool
+pub fn MockTopology::pin_history(Self) -> ArrayView[Int32]
+pub fn MockTopology::pin_verify(Self, Int32) -> Bool
+pub impl @trait.Topology for MockTopology
+
+pub struct MockTransport {
+  // private fields
+}
+pub fn MockTransport::close(Self) -> Unit
+pub fn MockTransport::inject_read_error(Self, String) -> Unit
+pub fn MockTransport::inject_tls_error(Self, String) -> Unit
+pub fn MockTransport::inject_write_error(Self, String) -> Unit
+pub fn MockTransport::is_closed(Self) -> Bool
+pub async fn MockTransport::read(Self) -> Bytes? raise @trait.NetError
+pub async fn MockTransport::start_tls(Self, host~ : String, tls_config~ : @trait.TlsConfig) -> Unit raise @trait.NetError
+pub fn MockTransport::tls_upgrade_count(Self) -> Int32
+pub async fn MockTransport::write(Self, BytesView) -> Unit raise @trait.NetError
+pub impl @trait.Transport for MockTransport
+
+pub struct MockWake {
+  // private fields
+}
+pub fn MockWake::is_woken(Self) -> Bool
+pub fn MockWake::new() -> Self
+pub fn MockWake::wake(Self) -> Unit
+pub fn MockWake::wake_count(Self) -> Int32
+pub impl @trait.RemoteWake for MockWake
+
+// Type aliases
+
+// Traits

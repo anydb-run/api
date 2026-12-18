@@ -1,0 +1,12 @@
+pkgtype(kind: "library")
+
+supported_targets = "wasm+wasm-gc"
+
+import {
+  "anydb/api/simd/internal/scalar",
+  "moonbitlang/core/simd",
+}
+
+options(
+  "allow-experimental-packages": true,
+)

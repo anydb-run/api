@@ -1,0 +1,24 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "anydb/api/demo/gen/api"
+
+import {
+  "anydb/api/hio/http/srv",
+  "anydb/api/hix/core",
+}
+
+// Values
+pub fn mount(@srv.Router, cfg? : @core.RpcConfig) -> @srv.Router
+
+pub fn service(cfg? : @core.RpcConfig) -> @core.RpcService
+
+// Errors
+
+// Types and methods
+pub struct ApiHandler {
+}
+pub fn ApiHandler::ApiHandler() -> Self
+pub impl @core.RpcHandler for ApiHandler
+
+// Type aliases
+
+// Traits

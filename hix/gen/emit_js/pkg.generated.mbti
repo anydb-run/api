@@ -1,0 +1,17 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "anydb/api/hix/gen/emit_js"
+
+import {
+  "anydb/api/hix/gen/model",
+}
+
+// Values
+pub fn emit_js_files(@model.ApiPlan) -> Array[(String, String)] raise @model.HixGenError
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

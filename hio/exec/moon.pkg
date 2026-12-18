@@ -1,0 +1,15 @@
+pkgtype(kind: "library")
+
+supported_targets = "native+wasm+wasm-gc+js"
+
+import {
+  "anydb/api/hio/trait",
+  "anydb/api/time",
+  "anydb/api/lb",
+  "anydb/api/heap",
+  "moonbitlang/core/deque",
+}
+
+options(
+  "allow-experimental-packages": true,
+)

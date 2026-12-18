@@ -1,0 +1,8 @@
+import {
+  "anydb/api/bench" @bench_util,
+  "anydb/api/blake3",
+}
+
+pkgtype(kind: "executable")
+
+supported_targets = "native+wasm+wasm-gc+js"

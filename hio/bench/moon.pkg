@@ -1,0 +1,40 @@
+pkgtype(kind: "executable")
+
+supported_targets = "native+wasm-gc"
+
+import {
+  "anydb/api/hio/trait",
+  "anydb/api/buf",
+  "anydb/api/simd",
+  "anydb/api/time",
+  "anydb/api/hio/exec",
+  "anydb/api/hio/mock",
+  "anydb/api/hio/net",
+  "anydb/api/hio/http/base",
+  "anydb/api/hio/http/srv",
+  "anydb/api/hio/http/mw",
+  "anydb/api/hio/http/h1",
+  "moonbitlang/core/bench" @mbench,
+  "moonbitlang/core/encoding/utf8",
+  "moonbitlang/core/string",
+}
+
+#cfg(target="native")
+import {
+  "anydb/api/hio/sys",
+  "anydb/api/hio/tls",
+  "moonbitlang/core/env",
+  "moonbitlang/core/json",
+}
+
+options(
+  "allow-experimental-packages": true,
+  "native-stub": [ "bench_stub.c" ],
+  link: { "native": { "stub-cc-flags": "-O2" } },
+  targets: {
+    "bench_native.mbt": [ "native" ],
+    "bench_wasm.mbt": [ "wasm-gc" ],
+    "entry_native.mbt": [ "native" ],
+    "entry_wasm.mbt": [ "wasm-gc" ],
+  },
+)

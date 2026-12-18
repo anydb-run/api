@@ -1,0 +1,17 @@
+pkgtype(kind: "library")
+
+supported_targets = "native+wasm+wasm-gc+js"
+
+import {
+  "moonbitlang/core/encoding/base64",
+}
+
+#cfg(target="native")
+import {
+  "anydb/api/crypto/internal/sysrand_native" @sysrand,
+}
+
+#cfg(not(target="native"))
+import {
+  "anydb/api/crypto/internal/sysrand_wasm" @sysrand,
+}

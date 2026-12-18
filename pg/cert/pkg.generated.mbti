@@ -1,0 +1,25 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "anydb/api/pg/cert"
+
+import {
+  "anydb/api/hio/tls",
+  "anydb/api/pg",
+  "anydb/api/pg_proto",
+  "anydb/api/tls13",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct Loader {
+  // private fields
+}
+pub fn Loader::new(@pg.Config, String, params? : Array[&@pg_proto.ToParam]) -> Self
+pub fn Loader::pooled(@pg.Pool, String, params? : Array[&@pg_proto.ToParam]) -> Self
+pub impl @tls.CertLoader for Loader
+
+// Type aliases
+
+// Traits

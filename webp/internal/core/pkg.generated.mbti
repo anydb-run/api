@@ -1,0 +1,142 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "anydb/api/webp/internal/core"
+
+// Values
+pub const BPS : Int32 = 32
+
+pub const HUFF_ROOT_BITS : Int32 = 9
+
+pub const HUFF_ROOT_MASK : Int32 = 0x1FF
+
+pub const HUFF_ROOT_SIZE : Int32 = 512
+
+pub const VP8L_CACHE_HASH_MUL : UInt32 = 0x1e35a7bd
+
+pub const VP8L_HASH_BITS : Int32 = 15
+
+pub const VP8L_HASH_SIZE : Int32 = 32768
+
+pub const VP8L_MAX_MATCH : Int32 = 4096
+
+pub const VP8L_WINDOW_MASK : Int32 = 32767
+
+pub const VP8L_WINDOW_SIZE : Int32 = 32768
+
+pub fn avg2_u8(Int32, Int32) -> Byte
+
+pub fn avg3_u8(Int32, Int32, Int32) -> Byte
+
+pub fn fwht4x4(FixedArray[Int32], FixedArray[Int32]) -> Unit
+
+pub fn iwht4x4(FixedArray[Int32], FixedArray[Int32]) -> Unit
+
+pub fn pred4x4(Int32, FixedArray[Byte], Int32, Int32) -> Unit
+
+pub let prob_dct_cat3 : ReadOnlyArray[Int32]
+
+pub let prob_dct_cat4 : ReadOnlyArray[Int32]
+
+pub let prob_dct_cat5 : ReadOnlyArray[Int32]
+
+pub let prob_dct_cat6 : ReadOnlyArray[Int32]
+
+pub fn sse4x4(FixedArray[Byte], Int32, Int32, FixedArray[Byte], Int32, Int32) -> Int32
+
+pub let vp8_freq_sharpening : ReadOnlyArray[Int32]
+
+pub fn vp8l_abs_byte_cost(UInt32) -> Int32
+
+pub fn vp8l_abs_i32(Int32) -> Int32
+
+pub fn vp8l_add_pixels(UInt32, UInt32) -> UInt32
+
+pub fn vp8l_average2(UInt32, UInt32) -> UInt32
+
+pub fn vp8l_br_ensure(Vp8lBitReader, Bytes, Int32, Int32) -> Unit
+
+pub fn vp8l_br_fill_slow(Vp8lBitReader) -> Unit
+
+pub fn vp8l_clamp_add_sub_full(UInt32, UInt32, UInt32) -> UInt32
+
+pub fn vp8l_clamp_add_sub_half(UInt32, UInt32) -> UInt32
+
+pub fn vp8l_clamp_u8_i32(Int32) -> UInt32
+
+pub let vp8l_dist_map : FixedArray[Byte]
+
+pub fn vp8l_dist_to_plane_code(Int32, Int32) -> Int32
+
+pub fn vp8l_hash_pair(UInt32, UInt32) -> Int32
+
+pub let vp8l_inv_dist_map : FixedArray[Int32]
+
+pub fn vp8l_plane_code_to_dist(Int32, Int32) -> Int32
+
+pub fn vp8l_predictor(Int32, UInt32, UInt32, UInt32, UInt32) -> UInt32
+
+pub fn vp8l_prefix_code_of(Int32) -> Int32
+
+pub fn vp8l_prefix_eb_of(Int32) -> Int32
+
+pub fn vp8l_prefix_extra_of(Int32, Int32, Int32) -> Int32
+
+pub fn vp8l_select_is_left(UInt32, UInt32, UInt32) -> Bool
+
+pub fn vp8l_sub_pixels(UInt32, UInt32) -> UInt32
+
+pub fn vp8l_sub_sample_size(Int32, Int32) -> Int32
+
+pub let zigzag : ReadOnlyArray[Int32]
+
+// Errors
+
+// Types and methods
+pub(all) struct BoolDecoder {
+  data : Bytes
+  mut pos : Int32
+  end : Int32
+  mut value : UInt64
+  mut range : Int32
+  mut bits : Int32
+  mut eof : Bool
+}
+pub fn BoolDecoder::new_raw(Bytes, Int32, Int32) -> Self
+pub fn BoolDecoder::read_bit(Self, Int32) -> Int32
+pub fn BoolDecoder::read_flag(Self) -> Bool
+pub fn BoolDecoder::read_literal(Self, Int32) -> Int32
+pub fn BoolDecoder::read_optional_signed(Self, Int32) -> Int32
+pub fn BoolDecoder::read_tree(Self, ReadOnlyArray[Int32], Bytes, Int32) -> Int32
+pub fn BoolDecoder::read_tree_fixed(Self, ReadOnlyArray[Int32], FixedArray[Int32], Int32) -> Int32
+pub fn BoolDecoder::refill(Self) -> Unit
+
+pub(all) struct HuffTable {
+  trivial_sym : Int32
+  is_trivial : Bool
+  table : FixedArray[Int32]
+}
+
+pub(all) struct QuantMatrix {
+  q_dc : Int32
+  q_ac : Int32
+  iq_dc : Int32
+  iq_ac : Int32
+  bias_dc : Int32
+  bias_ac : Int32
+  sharpen : FixedArray[Int32]
+}
+pub fn QuantMatrix::new(Int32, Int32, Int32, Int32, Bool) -> Self
+
+pub(all) struct Vp8lBitReader {
+  data : Bytes
+  mut pos : Int32
+  end : Int32
+  mut buf : UInt64
+  mut bits : Int32
+}
+pub fn Vp8lBitReader::fill(Self) -> Unit
+pub fn Vp8lBitReader::new_raw(Bytes, Int32, Int32) -> Self
+pub fn Vp8lBitReader::read_bits_status(Self, Int32) -> Int32
+
+// Type aliases
+
+// Traits

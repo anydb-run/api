@@ -1,0 +1,28 @@
+pkgtype(kind: "library")
+
+supported_targets = "native+wasm+wasm-gc+js"
+
+import {
+  "anydb/api/simd/internal/scalar",
+}
+
+#cfg(target="native")
+import {
+  "anydb/api/simd/internal/native" @imp,
+}
+
+#cfg(any(target="wasm", target="wasm-gc"))
+import {
+  "anydb/api/simd/internal/wasm" @imp,
+}
+
+options(
+  targets: {
+    "level_native.mbt": [ "native" ],
+    "level_wasm.mbt": [ "wasm", "wasm-gc" ],
+    "level_js.mbt": [ "js" ],
+    "imp_nonjs.mbt": [ "native", "wasm", "wasm-gc" ],
+  },
+)
+
+warnings = "-unused_package"

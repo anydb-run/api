@@ -1,0 +1,17 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "anydb/api/captcha/internal/scalar"
+
+// Values
+pub fn sky_init_nodes(Int32, Int32, Int32, Int32, Float, Float, Float, Float, Float, Float, Float, FixedArray[Float]) -> Unit
+
+pub fn sky_paint(Int32, Int32, Int32, Int32, FixedArray[Float], FixedArray[UInt64], FixedArray[UInt64], Float, Float, FixedArray[Byte]) -> Unit
+
+pub fn splat_beads(FixedArray[Byte], Int32, Int32, Float, Float, Float, Int32, FixedArray[Float], FixedArray[Float], FixedArray[Float], FixedArray[Float], FixedArray[Float]) -> Unit
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

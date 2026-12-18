@@ -1,0 +1,10 @@
+pkgtype(kind: "library")
+
+supported_targets = "native+wasm+wasm-gc+js"
+
+import {
+  "anydb/api/hio/exec",
+  "anydb/api/hix/core",
+  "anydb/api/pg",
+  "anydb/api/vk",
+}

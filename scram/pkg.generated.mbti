@@ -1,0 +1,44 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "anydb/api/scram"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn sasl_escape(String) -> String
+
+pub fn start(String, username? : String, nonce? : String) -> (WaitServerFirst, String)
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub suberror ScramError {
+  InvalidMessage(String)
+  InvalidNonce(String)
+  InvalidIterations(Int32)
+  InvalidBase64(String)
+  ServerError(String)
+}
+pub fn ScramError::message(Self) -> String
+
+// Types and methods
+pub struct SaltedCache {
+  // private fields
+}
+pub fn SaltedCache::SaltedCache(capacity? : Int32) -> Self
+pub fn SaltedCache::clear(Self) -> Unit
+pub fn SaltedCache::length(Self) -> Int32
+
+pub struct WaitServerFinal {
+  // private fields
+}
+pub fn WaitServerFinal::verify(Self, String) -> Bool raise ScramError
+
+pub struct WaitServerFirst {
+  // private fields
+}
+pub fn WaitServerFirst::step(Self, String, max_iterations? : Int32, cache? : SaltedCache) -> (WaitServerFinal, String) raise ScramError
+
+// Type aliases
+
+// Traits

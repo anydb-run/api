@@ -1,0 +1,22 @@
+services:
+  peer-1:
+    image: valkey/valkey:9-alpine
+    ports:
+      - '16479:6379'
+    command: ['valkey-server', '--save', '', '--appendonly', 'no']
+    healthcheck:
+      test: ['CMD', 'valkey-cli', 'ping']
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+  peer-2:
+    image: valkey/valkey:9-alpine
+    ports:
+      - '16480:6379'
+    command: ['valkey-server', '--save', '', '--appendonly', 'no']
+    healthcheck:
+      test: ['CMD', 'valkey-cli', 'ping']
+      interval: 2s
+      timeout: 3s
+      retries: 15

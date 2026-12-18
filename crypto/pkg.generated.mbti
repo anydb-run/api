@@ -1,0 +1,57 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "anydb/api/crypto"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn base64_decode(StringView) -> Bytes raise CryptoError
+
+pub fn base64_encode(BytesView) -> String
+
+pub fn base64url_decode(StringView) -> Bytes raise CryptoError
+
+pub fn base64url_encode(BytesView) -> String
+
+pub fn constant_time_eq(BytesView, BytesView) -> Bool
+
+pub fn has_csprng() -> Bool
+
+pub fn hex_decode(StringView) -> Bytes raise CryptoError
+
+pub fn hex_encode(BytesView) -> String
+
+pub fn hmac_sha256(BytesView, BytesView) -> Bytes
+
+pub fn md5(BytesView) -> Bytes
+
+pub fn md5_hex(BytesView) -> String
+
+pub fn pbkdf2_hmac_sha256(BytesView, BytesView, Int32, dk_len? : Int32) -> Bytes
+
+pub fn random_bytes(Int32) -> Bytes
+
+pub fn set_random_hook((Int32) -> Bytes) -> Unit
+
+pub fn sha1(BytesView) -> Bytes
+
+pub fn sha1_hex(BytesView) -> String
+
+pub fn sha256(BytesView) -> Bytes
+
+pub fn sha256_hex(BytesView) -> String
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub suberror CryptoError {
+  InvalidBase64(String)
+  InvalidHex(String)
+}
+pub fn CryptoError::message(Self) -> String
+
+// Types and methods
+
+// Type aliases
+
+// Traits

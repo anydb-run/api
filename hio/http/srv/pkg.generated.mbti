@@ -1,0 +1,143 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "anydb/api/hio/http/srv"
+
+import {
+  "anydb/api/hio/http/base",
+  "moonbitlang/core/debug",
+  "moonbitlang/core/encoding/utf8",
+}
+
+// Values
+pub async fn collect_body(&BodyReader, max_len~ : Int32, reserve? : (Int32) -> Unit raise HttpError) -> Bytes raise HttpError
+
+pub async fn send_bytes(&RespSink, Int32, String, BytesView, headers? : @base.Headers) -> Unit raise HttpError
+
+pub async fn send_empty(&RespSink, Int32, headers? : @base.Headers) -> Unit raise HttpError
+
+pub async fn send_json(&RespSink, Int32, StringView, headers? : @base.Headers) -> Unit raise HttpError
+
+pub async fn send_text(&RespSink, Int32, StringView, headers? : @base.Headers) -> Unit raise HttpError
+
+pub async fn write_frames(&RespSink, ArrayView[Bytes]) -> Bool raise HttpError
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror HttpError {
+  BodyTooLarge(Int32)
+  BadRequest(String)
+  IoError(String)
+  Closed
+  HeadTimeout
+  ReadTimeout
+}
+pub fn HttpError::message(Self) -> String
+pub impl Show for HttpError
+
+// Types and methods
+pub struct BytesBody {
+  // private fields
+}
+pub fn BytesBody::BytesBody(Bytes) -> Self
+pub async fn BytesBody::read_all(Self, max_len~ : Int32) -> Bytes raise HttpError
+pub async fn BytesBody::read_chunk(Self) -> Bytes? raise HttpError
+pub impl BodyReader for BytesBody
+
+pub struct FnLayer {
+  // private fields
+}
+pub fn FnLayer::FnLayer((&Service) -> &Service) -> Self
+pub fn FnLayer::wrap(Self, &Service) -> &Service
+pub impl Layer for FnLayer
+
+pub struct FnService {
+  // private fields
+}
+pub fn FnService::FnService(async (Request, &RespSink) -> Unit) -> Self
+pub async fn FnService::handle(Self, Request, &RespSink) -> Unit
+pub impl Service for FnService
+
+pub struct HeadHookSink {
+  // private fields
+}
+pub fn HeadHookSink::HeadHookSink(&RespSink, (Int32, @base.Headers) -> Unit) -> Self
+pub async fn HeadHookSink::finish(Self) -> Unit raise HttpError
+pub fn HeadHookSink::is_closed(Self) -> Bool
+pub async fn HeadHookSink::send_full(Self, Int32, @base.Headers, BytesView) -> Unit raise HttpError
+pub async fn HeadHookSink::send_head(Self, Int32, @base.Headers) -> Unit raise HttpError
+pub async fn HeadHookSink::write_chunk(Self, BytesView) -> Bool raise HttpError
+pub impl RespSink for HeadHookSink
+
+pub struct MemSink {
+  // private fields
+}
+pub fn MemSink::MemSink() -> Self
+pub fn MemSink::body_bytes(Self) -> Bytes
+pub fn MemSink::body_text(Self) -> String raise @utf8.Malformed
+pub fn MemSink::chunks(Self) -> ArrayView[Bytes]
+pub async fn MemSink::finish(Self) -> Unit raise HttpError
+pub fn MemSink::force_close(Self) -> Unit
+pub fn MemSink::headers(Self) -> @base.Headers
+pub fn MemSink::is_closed(Self) -> Bool
+pub fn MemSink::is_finished(Self) -> Bool
+pub fn MemSink::is_head_sent(Self) -> Bool
+pub async fn MemSink::send_full(Self, Int32, @base.Headers, BytesView) -> Unit raise HttpError
+pub async fn MemSink::send_head(Self, Int32, @base.Headers) -> Unit raise HttpError
+pub fn MemSink::status(Self) -> Int32
+pub async fn MemSink::write_chunk(Self, BytesView) -> Bool raise HttpError
+pub impl RespSink for MemSink
+
+pub(all) struct Request {
+  meth : @base.Method
+  path : String
+  query : String
+  host : String
+  headers : @base.Headers
+  peer_ip : String
+  body : &BodyReader
+  attrs : @base.AttrMap
+  env : (String) -> String?
+}
+pub fn Request::Request(@base.Method, String, query? : String, host? : String, headers? : @base.Headers, peer_ip? : String, body? : &BodyReader, env? : (String) -> String?) -> Self
+pub fn Request::env_get(Self, String) -> String?
+pub fn Request::with_body(Self, &BodyReader) -> Self
+
+pub struct Router {
+  // private fields
+}
+pub fn Router::Router() -> Self
+pub fn Router::delete(Self, String, async (Request, &RespSink) -> Unit) -> Self
+pub fn Router::fallback(Self, &Service) -> Self
+pub fn Router::get(Self, String, async (Request, &RespSink) -> Unit) -> Self
+pub async fn Router::handle(Self, Request, &RespSink) -> Unit
+pub fn Router::layer(Self, &Layer) -> Self
+pub fn Router::merge(Self, Self) -> Self
+pub fn Router::options(Self, String, async (Request, &RespSink) -> Unit) -> Self
+pub fn Router::post(Self, String, async (Request, &RespSink) -> Unit) -> Self
+pub fn Router::prefix(Self, String, &Service) -> Self
+pub fn Router::put(Self, String, async (Request, &RespSink) -> Unit) -> Self
+pub fn Router::route(Self, @base.Method, String, &Service) -> Self
+pub impl Service for Router
+
+// Type aliases
+
+// Traits
+pub(open) trait BodyReader {
+  async fn read_chunk(Self) -> Bytes? raise HttpError
+  async fn read_all(Self, max_len~ : Int32) -> Bytes raise HttpError
+}
+
+pub(open) trait Layer {
+  fn wrap(Self, &Service) -> &Service
+}
+
+pub(open) trait RespSink {
+  async fn send_head(Self, Int32, @base.Headers) -> Unit raise HttpError
+  async fn write_chunk(Self, BytesView) -> Bool raise HttpError
+  async fn finish(Self) -> Unit raise HttpError
+  async fn send_full(Self, Int32, @base.Headers, BytesView) -> Unit raise HttpError = _
+  fn is_closed(Self) -> Bool
+}
+
+pub(open) trait Service {
+  async fn handle(Self, Request, &RespSink) -> Unit
+}

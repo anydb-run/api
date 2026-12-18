@@ -1,0 +1,13 @@
+pkgtype(kind: "library")
+
+supported_targets = "native"
+
+import {
+  "anydb/api/hio/trait",
+  "moonbitlang/core/encoding/utf8",
+}
+
+options(
+  "native-stub": [ "send.c", "posix_stub.c" ],
+  link: { "native": { "stub-cc-flags": "-O2" } },
+)

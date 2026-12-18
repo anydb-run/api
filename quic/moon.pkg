@@ -1,0 +1,20 @@
+pkgtype(kind: "library")
+
+supported_targets = "native"
+
+import {
+  "anydb/api/tls13",
+  "moonbitlang/core/encoding/utf8",
+}
+
+options(
+  "native-stub": [
+    "packet.c",
+    "frames.c",
+    "stream.c",
+    "recovery.c",
+    "path.c",
+    "endpoint.c",
+  ],
+  link: { "native": { "stub-cc-flags": "-O2" } },
+)

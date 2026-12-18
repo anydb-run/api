@@ -1,0 +1,8 @@
+pkgtype(kind: "library")
+
+supported_targets = "native"
+
+options(
+  "native-stub": [ "captcha_native.c" ],
+  link: { "native": { "stub-cc-flags": "-O3" } },
+)

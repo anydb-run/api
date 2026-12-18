@@ -1,0 +1,102 @@
+{
+  "updated_at": "2026-12-18T01:48:55.727Z",
+  "platform": "darwin-arm64",
+  "hix_native": [
+    {
+      "id": "frame_encode_16",
+      "us": 0.220916748046875
+    },
+    {
+      "id": "frame_encode_into_16",
+      "us": 0.1370849609375
+    },
+    {
+      "id": "frame_decode_16",
+      "us": 0.66303515625
+    },
+    {
+      "id": "frame_decode_view_16",
+      "us": 0.3442890625
+    },
+    {
+      "id": "call_li_roundtrip_8",
+      "us": 1.9932148437500001
+    },
+    {
+      "id": "b64url_roundtrip_64",
+      "us": 3.278849365234375
+    },
+    {
+      "id": "rpc_unary_1",
+      "us": 1.26481103515625
+    },
+    {
+      "id": "rpc_batch_8",
+      "us": 47.342536817102136
+    },
+    {
+      "id": "rpc_stream_16",
+      "us": 5.87772607421875
+    },
+    {
+      "id": "cookie_i_existing",
+      "us": 1.731201171875
+    }
+  ],
+  "hix_wasm_gc": [
+    {
+      "id": "frame_encode_16",
+      "us": 0.4190673828125
+    },
+    {
+      "id": "frame_encode_into_16",
+      "us": 0.412851806640625
+    },
+    {
+      "id": "frame_decode_16",
+      "us": 0.51158642578125
+    },
+    {
+      "id": "frame_decode_view_16",
+      "us": 0.319498779296875
+    },
+    {
+      "id": "call_li_roundtrip_8",
+      "us": 1.8663837890625
+    },
+    {
+      "id": "b64url_roundtrip_64",
+      "us": 6.2975444096133755
+    },
+    {
+      "id": "rpc_unary_1",
+      "us": 0.9754028320312499
+    },
+    {
+      "id": "rpc_batch_8",
+      "us": 3.1279501953124997
+    },
+    {
+      "id": "rpc_stream_16",
+      "us": 3.0017905273437497
+    },
+    {
+      "id": "cookie_i_existing",
+      "us": 1.2399091796875
+    }
+  ],
+  "hix_rust": [
+    {
+      "id": "frame_encode_16",
+      "us": 0.1408
+    },
+    {
+      "id": "frame_decode_16",
+      "us": 0.1754
+    },
+    {
+      "id": "call_li_roundtrip_8",
+      "us": 0.8402
+    }
+  ]
+}

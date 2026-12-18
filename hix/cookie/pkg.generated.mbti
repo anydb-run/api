@@ -1,0 +1,96 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "anydb/api/hix/cookie"
+
+import {
+  "anydb/api/hio/http/srv",
+  "anydb/api/hix/core",
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub const DEFAULT_COOKIE_NAME : String = "i"
+
+pub const DEFAULT_RENEW_SEC : UInt32 = 999_999
+
+pub const DEVICE_ID_LEN : Int32 = 16
+
+pub const MAX_AGE_SEC : Int32 = 34560000
+
+pub fn ascii_to_lower(StringView) -> String
+
+pub fn b64url_decode(StringView) -> Bytes?
+
+pub fn b64url_encode(BytesView) -> String
+
+pub fn extract_device(@core.Ctx) -> DeviceId
+
+pub async fn extract_guest_uid(@core.Ctx) -> GuestUid raise @core.StatusError
+
+pub async fn extract_uid(@core.Ctx) -> Uid raise @core.StatusError
+
+pub fn is_valid_cookie_domain(StringView) -> Bool
+
+pub fn parse_authority_host(StringView) -> StringView?
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror CookieError {
+  BadDomain
+  BadName
+}
+pub fn CookieError::message(Self) -> String
+pub impl Show for CookieError
+
+// Types and methods
+pub struct CookieDomain {
+  // private fields
+}
+pub fn CookieDomain::custom((StringView) -> String?) -> Self
+pub fn CookieDomain::fixed(String) -> Self raise CookieError
+pub fn CookieDomain::host_only() -> Self
+
+pub struct CookieI {
+  // private fields
+}
+pub fn CookieI::CookieI() -> Self
+pub fn CookieI::uid(async (DeviceId, String) -> UInt64 raise @core.StatusError) -> Self
+pub fn CookieI::uid_head(async (DeviceId, String, @srv.Request) -> UInt64 raise @core.StatusError) -> Self
+pub fn CookieI::with_clock(Self, () -> Int64) -> Self
+pub fn CookieI::with_domain(Self, CookieDomain) -> Self
+pub fn CookieI::with_name(Self, String) -> Self raise CookieError
+pub fn CookieI::with_renew_days(Self, Int32) -> Self
+pub fn CookieI::with_renew_sec(Self, UInt32) -> Self
+pub fn CookieI::with_secure(Self, Bool) -> Self
+pub fn CookieI::with_trusted_forwarded_host(Self, Bool) -> Self
+pub fn CookieI::with_uid_head(Self, async (DeviceId, String, @srv.Request) -> UInt64 raise @core.StatusError) -> Self
+pub fn CookieI::with_uid_lookup(Self, async (DeviceId, String) -> UInt64 raise @core.StatusError) -> Self
+pub fn CookieI::wrap(Self, &@srv.Service) -> &@srv.Service
+pub impl @srv.Layer for CookieI
+
+#derive(Eq, @debug.Debug)
+pub struct DeviceId {
+  // private fields
+}
+pub fn DeviceId::is_new(Self) -> Bool
+pub fn DeviceId::is_renewed(Self) -> Bool
+pub fn DeviceId::to_base64(Self) -> String
+pub fn DeviceId::to_bytes(Self) -> Bytes
+pub impl @core.Extract for DeviceId
+
+#derive(Eq, @debug.Debug)
+pub struct GuestUid {
+  val : UInt64
+}
+pub fn GuestUid::val(Self) -> UInt64
+pub impl @core.Extract for GuestUid
+
+#derive(Eq, @debug.Debug)
+pub struct Uid {
+  val : UInt64
+}
+pub fn Uid::val(Self) -> UInt64
+pub impl @core.Extract for Uid
+
+// Type aliases
+
+// Traits

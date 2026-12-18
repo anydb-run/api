@@ -1,0 +1,43 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "anydb/api/demo/mod/demo"
+
+import {
+  "anydb/api/hio/http/base",
+  "anydb/api/hix/captcha",
+  "anydb/api/hix/cookie",
+  "anydb/api/hix/core",
+  "moonbitlang/core/ref",
+}
+
+// Values
+pub fn check_title(String) -> String raise DemoErr
+
+pub fn echo(String, Array[UInt32]) -> (String, UInt32)
+
+pub fn guest_info(@core.Ext[@cookie.GuestUid]) -> UInt64
+
+pub fn login(@core.SetCookie, String) -> String
+
+pub async fn progress(@core.StreamTx[UInt32], UInt32, UInt32) -> Unit
+
+pub fn secret_action(@core.Ext[@captcha.Captcha], String) -> String raise DemoErr
+
+pub fn uid_lookup_count(@core.Ctx) -> UInt32
+
+pub let uid_lookup_key : @base.AttrKey[@ref.Ref[UInt32]]
+
+pub fn user_info(@core.Ext[@cookie.Uid]) -> UInt64
+
+pub fn who(@core.Ext[@cookie.DeviceId], @core.Ext[@core.ClientIp]) -> (String, String)
+
+// Errors
+pub suberror DemoErr {
+  EmptyTitle
+  NotFound
+}
+
+// Types and methods
+
+// Type aliases
+
+// Traits

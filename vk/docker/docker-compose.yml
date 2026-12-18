@@ -1,0 +1,231 @@
+services:
+  valkey-1:
+    image: valkey/valkey:9-alpine
+    ports:
+      - '16379:6379'
+    command:
+      [
+        'valkey-server',
+        '--requirepass',
+        'vkpass',
+        '--masterauth',
+        'vkpass',
+        '--save',
+        '',
+        '--appendonly',
+        'no'
+      ]
+    healthcheck:
+      test: ['CMD', 'valkey-cli', '-a', 'vkpass', '--no-auth-warning', 'ping']
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+  valkey-2:
+    image: valkey/valkey:9-alpine
+    ports:
+      - '16380:6379'
+    command:
+      [
+        'valkey-server',
+        '--requirepass',
+        'vkpass',
+        '--masterauth',
+        'vkpass',
+        '--save',
+        '',
+        '--appendonly',
+        'no'
+      ]
+    healthcheck:
+      test: ['CMD', 'valkey-cli', '-a', 'vkpass', '--no-auth-warning', 'ping']
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+  sentinel-master:
+    profiles: ['sentinel']
+    image: valkey/valkey:9-alpine
+    ports:
+      - '16391:16391'
+      - '16392:16392'
+      - '26379:26379'
+    command:
+      [
+        'valkey-server',
+        '--port',
+        '16391',
+        '--requirepass',
+        'vkpass',
+        '--masterauth',
+        'vkpass',
+        '--save',
+        '',
+        '--appendonly',
+        'no'
+      ]
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'valkey-cli',
+          '-p',
+          '16391',
+          '-a',
+          'vkpass',
+          '--no-auth-warning',
+          'ping'
+        ]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+  sentinel-replica:
+    profiles: ['sentinel']
+    image: valkey/valkey:9-alpine
+    network_mode: 'service:sentinel-master'
+    depends_on:
+      sentinel-master:
+        condition: service_healthy
+    command:
+      - 'valkey-server'
+      - '--port'
+      - '16392'
+      - '--replicaof'
+      - '127.0.0.1'
+      - '16391'
+      - '--masterauth'
+      - 'vkpass'
+      - '--requirepass'
+      - 'vkpass'
+      - '--replica-announce-ip'
+      - '127.0.0.1'
+      - '--replica-announce-port'
+      - '16392'
+      - '--save'
+      - ''
+      - '--appendonly'
+      - 'no'
+
+  sentinel:
+    profiles: ['sentinel']
+    image: valkey/valkey:9-alpine
+    network_mode: 'service:sentinel-master'
+    depends_on:
+      sentinel-master:
+        condition: service_healthy
+    entrypoint:
+      - 'sh'
+      - '-c'
+      - |
+        cat <<'EOF' > /tmp/sentinel.conf
+        port 26379
+        sentinel monitor mymaster 127.0.0.1 16391 1
+        sentinel auth-pass mymaster vkpass
+        sentinel down-after-milliseconds mymaster 2000
+        sentinel failover-timeout mymaster 10000
+        sentinel parallel-syncs mymaster 1
+        EOF
+        exec valkey-sentinel /tmp/sentinel.conf
+
+  cluster-1:
+    profiles: ['cluster']
+    image: valkey/valkey:9-alpine
+    ports:
+      - '17001:17001'
+      - '17002:17002'
+      - '17003:17003'
+      - '27001:27001'
+      - '27002:27002'
+      - '27003:27003'
+    command:
+      - 'valkey-server'
+      - '--port'
+      - '17001'
+      - '--cluster-enabled'
+      - 'yes'
+      - '--cluster-config-file'
+      - '/tmp/nodes-17001.conf'
+      - '--cluster-node-timeout'
+      - '5000'
+      - '--cluster-announce-ip'
+      - '127.0.0.1'
+      - '--cluster-announce-port'
+      - '17001'
+      - '--cluster-announce-bus-port'
+      - '27001'
+      - '--save'
+      - ''
+      - '--appendonly'
+      - 'no'
+
+  cluster-2:
+    profiles: ['cluster']
+    image: valkey/valkey:9-alpine
+    network_mode: 'service:cluster-1'
+    depends_on:
+      - cluster-1
+    command:
+      - 'valkey-server'
+      - '--port'
+      - '17002'
+      - '--cluster-enabled'
+      - 'yes'
+      - '--cluster-config-file'
+      - '/tmp/nodes-17002.conf'
+      - '--cluster-node-timeout'
+      - '5000'
+      - '--cluster-announce-ip'
+      - '127.0.0.1'
+      - '--cluster-announce-port'
+      - '17002'
+      - '--cluster-announce-bus-port'
+      - '27002'
+      - '--save'
+      - ''
+      - '--appendonly'
+      - 'no'
+
+  cluster-3:
+    profiles: ['cluster']
+    image: valkey/valkey:9-alpine
+    network_mode: 'service:cluster-1'
+    depends_on:
+      - cluster-1
+    command:
+      - 'valkey-server'
+      - '--port'
+      - '17003'
+      - '--cluster-enabled'
+      - 'yes'
+      - '--cluster-config-file'
+      - '/tmp/nodes-17003.conf'
+      - '--cluster-node-timeout'
+      - '5000'
+      - '--cluster-announce-ip'
+      - '127.0.0.1'
+      - '--cluster-announce-port'
+      - '17003'
+      - '--cluster-announce-bus-port'
+      - '27003'
+      - '--save'
+      - ''
+      - '--appendonly'
+      - 'no'
+
+  cluster-init:
+    profiles: ['cluster']
+    image: valkey/valkey:9-alpine
+    network_mode: 'service:cluster-1'
+    depends_on:
+      - cluster-1
+      - cluster-2
+      - cluster-3
+    entrypoint:
+      - 'sh'
+      - '-c'
+      - |
+        for p in 17001 17002 17003; do
+          until valkey-cli -p "$$p" ping 2>/dev/null | grep -q PONG; do sleep 0.2; done
+        done
+        valkey-cli --cluster create 127.0.0.1:17001 127.0.0.1:17002 127.0.0.1:17003 --cluster-replicas 0 --cluster-yes

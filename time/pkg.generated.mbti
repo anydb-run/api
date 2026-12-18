@@ -1,0 +1,53 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "anydb/api/time"
+
+// Values
+pub fn advance_virtual_ms(Int64) -> Unit
+
+pub fn clear_host() -> Unit
+
+pub fn clear_mock_clock() -> Unit
+
+pub fn coarse_mono_ms() -> Int64
+
+pub fn coarse_mono_ns() -> Int64
+
+pub fn coarse_wall_ms() -> Int64
+
+pub fn format_http_date(Int64) -> Bytes
+
+pub fn has_host() -> Bool
+
+pub fn http_date_bytes() -> BytesView
+
+pub fn mark_wall_stale() -> Unit
+
+pub fn mono_ms() -> Int64
+
+pub fn mono_ns() -> Int64
+
+pub fn mono_us() -> Int64
+
+pub fn recent_ms() -> Int64
+
+pub fn recent_ns() -> Int64
+
+pub fn recent_wall_ms() -> Int64
+
+pub fn recent_wall_sec() -> Int64
+
+pub fn register_host(mono_ms~ : () -> Int64, mono_us~ : () -> Int64, wall_ms~ : () -> Int64) -> Unit
+
+pub fn set_mock_clock(mono_ns~ : Int64, wall_ms~ : Int64) -> Unit
+
+pub fn set_virtual_ms(Int64) -> Unit
+
+pub fn update() -> Int64
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

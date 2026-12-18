@@ -1,0 +1,23 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "anydb/api/captcha/internal/core"
+
+// Values
+pub const PI : Double = 3.141592653589793
+
+pub const TAU : Double = 6.283185307179586
+
+pub fn fast_cos(Double) -> Double
+
+pub fn fast_exp(Double) -> Double
+
+pub fn fast_sin(Double) -> Double
+
+pub fn wheel_rgb(Double) -> (Float, Float, Float)
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

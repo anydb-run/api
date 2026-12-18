@@ -1,0 +1,6 @@
+supported_targets = "wasm-gc+js"
+
+import {
+  "anydb/api/buf",
+  "anydb/api/ihash/internal/portable",
+}

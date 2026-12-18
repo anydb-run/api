@@ -1,0 +1,51 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "anydb/api/blake3/internal/core"
+
+// Values
+pub const BATCH_CHUNK : Int32 = 64
+
+pub const BLOCK_LEN : Int32 = 64
+
+pub const CHUNK_END : UInt32 = 2
+
+pub const CHUNK_LEN : Int32 = 1024
+
+pub const CHUNK_START : UInt32 = 1
+
+pub const DERIVE_KEY_CONTEXT : UInt32 = 32
+
+pub const DERIVE_KEY_MATERIAL : UInt32 = 64
+
+pub const KEYED_HASH : UInt32 = 16
+
+pub const PARENT : UInt32 = 4
+
+pub const ROOT : UInt32 = 8
+
+pub const STACK_MAX : Int32 = 54
+
+pub fn compress_words(FixedArray[UInt32], Int32, FixedArray[UInt32], Int32, UInt64, UInt32, UInt32, FixedArray[UInt32], Int32, Bool) -> Unit
+
+pub fn cv_words_to_bytes(FixedArray[UInt32], Int32) -> Bytes
+
+pub fn fill_xof_node(FixedArray[UInt32], Int32, FixedArray[UInt32], Int32, UInt32, UInt32, Int32) -> Bytes
+
+pub fn finalize_cv_stack(FixedArray[UInt32], Int32, FixedArray[UInt32], UInt32, Bool, Int32) -> Bytes
+
+pub let iv_table : ReadOnlyArray[UInt32]
+
+pub fn make_iv_cv() -> FixedArray[UInt32]
+
+pub fn[Ctx] reduce_batch_cvs(FixedArray[UInt32], Int32, FixedArray[UInt32], UInt32, FixedArray[UInt32], Int32, Ctx, FixedArray[UInt32], FixedArray[UInt32], (FixedArray[UInt32], Int32, FixedArray[UInt32], UInt32, FixedArray[UInt32], Ctx, FixedArray[UInt32]) -> Unit) -> Unit
+
+pub fn rotr32(UInt32, Int32) -> UInt32
+
+pub fn stack_push_cv(FixedArray[UInt32], Int32, FixedArray[UInt32], Int32, UInt64, Bool, FixedArray[UInt32], UInt32, FixedArray[UInt32], FixedArray[UInt32]) -> Int32
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,12 @@
+pkgtype(kind: "library")
+
+supported_targets = "native+wasm+wasm-gc+js"
+
+import {
+  "anydb/api/hio/trait",
+  "anydb/api/hio/exec",
+}
+
+import {
+  "anydb/api/time",
+} for "test"

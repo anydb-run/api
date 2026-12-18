@@ -1,0 +1,12 @@
+pkgtype(kind: "library")
+
+supported_targets = "native"
+
+import {
+  "anydb/api/hix/gen/model",
+  "moonbitlang/core/async/fs",
+}
+
+options(
+  "allow-experimental-packages": true,
+)

@@ -1,0 +1,14 @@
+pkgtype(kind: "executable")
+
+supported_targets = "native"
+
+import {
+  "anydb/api/demo/gen/api",
+  "anydb/api/demo/mw",
+  "anydb/api/hio/http/base",
+  "anydb/api/hio/http/native" @http_native,
+  "anydb/api/hio/sys",
+  "anydb/api/log",
+  "anydb/api/time",
+  "moonbitlang/core/env",
+}

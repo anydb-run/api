@@ -1,0 +1,18 @@
+pkgtype(kind: "executable")
+
+supported_targets = "native+wasm-gc"
+
+import {
+  "anydb/api/bench" @bench_util,
+  "anydb/api/hio/exec",
+  "anydb/api/hio/http/base",
+  "anydb/api/hio/http/h1",
+  "anydb/api/hio/http/mw",
+  "anydb/api/hio/http/srv",
+  "anydb/api/hio/net",
+  "moonbitlang/core/encoding/utf8",
+}
+
+options(
+  targets: { "entry_native.mbt": [ "native" ], "entry_wasm.mbt": [ "wasm-gc" ] },
+)

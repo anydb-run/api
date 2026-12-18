@@ -1,0 +1,20 @@
+pkgtype(kind: "library")
+
+supported_targets = "native+wasm+wasm-gc+js"
+
+import {
+  "anydb/api/blake3",
+  "anydb/api/captcha/internal/core" @cap_math,
+  "anydb/api/time",
+  "anydb/api/webp",
+}
+
+#cfg(target="native")
+import {
+  "anydb/api/captcha/internal/native" @imp,
+}
+
+#cfg(not(target="native"))
+import {
+  "anydb/api/captcha/internal/scalar" @imp,
+}

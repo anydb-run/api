@@ -1,0 +1,11 @@
+pkgtype(kind: "library")
+
+supported_targets = "wasm-gc"
+
+import {
+  "anydb/api/buf",
+  "anydb/api/hio/cf",
+  "anydb/api/hio/exec",
+  "anydb/api/hio/trait",
+  "moonbitlang/core/deque",
+}

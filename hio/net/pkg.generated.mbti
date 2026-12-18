@@ -1,0 +1,36 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "anydb/api/hio/net"
+
+import {
+  "anydb/api/hio/trait",
+}
+
+// Values
+pub fn default_dialer() -> &@trait.Dialer
+
+pub async fn dial(String, Int32, tls? : @trait.TlsMode, tls_config? : @trait.TlsConfig, timeout_ms? : Int32, dialer? : &@trait.Dialer?) -> &@trait.Transport raise @trait.NetError
+
+pub async fn dial_budget(String, Int32, tls? : @trait.TlsMode, tls_config? : @trait.TlsConfig, timeout_ms? : Int32, dialer? : &@trait.Dialer?) -> (&@trait.Transport, Int32) raise @trait.NetError
+
+pub fn mock_pipe() -> (&@trait.Transport, &@trait.Transport)
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+pub using @trait {type NetError}
+
+pub using @trait {type TlsConfig}
+
+pub using @trait {type TlsMode}
+
+pub using @trait {trait Dialer}
+
+pub using @trait {trait Listener}
+
+pub using @trait {trait TlsAcceptor}
+
+pub using @trait {trait Transport}
+
+// Traits

@@ -1,0 +1,518 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "anydb/icode/lib"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/set",
+  "moonbitlang/core/sorted_map",
+  "moonbitlang/core/sorted_set",
+}
+
+// Values
+pub const DEFAULT_LIMIT : Int32 = 16777216
+
+pub fn[T : Decode] decode(Bytes) -> T raise IcodeError
+
+pub fn[T : Decode] decode_with_limit(Bytes, Int32) -> T raise IcodeError
+
+pub fn[T : Encode] encode(T) -> Bytes
+
+pub fn[T : Encode] encode_with_out(T, Out) -> Bytes
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror IcodeError {
+  Eof
+  Trailing
+  Packing
+  Utf8
+  Variant
+  BitPattern
+  Len
+  Meta
+  DuplicateKey
+}
+pub impl Show for IcodeError
+
+// Types and methods
+pub struct AnyDec[T] {
+  // private fields
+}
+pub fn[T] AnyDec::decode(Self[T]) -> T
+pub fn[T] AnyDec::new(populate~ : (In, Int32) -> Unit raise IcodeError, validate~ : () -> Unit raise IcodeError, decode~ : () -> T) -> Self[T]
+pub fn[T] AnyDec::populate(Self[T], In, Int32) -> Unit raise IcodeError
+pub fn[T] AnyDec::validate(Self[T]) -> Unit raise IcodeError
+
+pub struct AnyEnc[T] {
+  // private fields
+}
+pub fn[T] AnyEnc::collect(Self[T], Out) -> Unit
+pub fn[T] AnyEnc::encode(Self[T], T) -> Unit
+pub fn[T] AnyEnc::new(reserve~ : (Int32) -> Unit, encode~ : (T) -> Unit, collect~ : (Out) -> Unit) -> Self[T]
+pub fn[T] AnyEnc::reserve(Self[T], Int32) -> Unit
+
+pub struct ArrayDec[T] {
+  // private fields
+}
+pub fn[T] ArrayDec::decode(Self[T]) -> Array[T]
+pub fn[T] ArrayDec::new(AnyDec[T]) -> Self[T]
+pub fn[T] ArrayDec::populate(Self[T], In, Int32) -> Unit raise IcodeError
+pub fn[T] ArrayDec::validate(Self[T]) -> Unit raise IcodeError
+
+pub struct ArrayEnc[T] {
+  // private fields
+}
+pub fn[T] ArrayEnc::collect(Self[T], Out) -> Unit
+pub fn[T] ArrayEnc::encode(Self[T], Array[T]) -> Unit
+pub fn[T] ArrayEnc::new(AnyEnc[T]) -> Self[T]
+pub fn[T] ArrayEnc::reserve(Self[T], Int32) -> Unit
+
+pub struct BoolDec {
+  // private fields
+}
+pub fn BoolDec::decode(Self) -> Bool
+pub fn BoolDec::new() -> Self
+pub fn BoolDec::populate(Self, In, Int32) -> Unit raise IcodeError
+pub fn BoolDec::populate_count(Self, In, Int32) -> Int32 raise IcodeError
+pub fn BoolDec::validate(Self) -> Unit
+
+pub struct BoolEnc {
+  // private fields
+}
+pub fn BoolEnc::collect(Self, Out) -> Unit
+pub fn BoolEnc::encode(Self, Bool) -> Unit
+pub fn BoolEnc::new() -> Self
+pub fn BoolEnc::reserve(Self, Int32) -> Unit
+
+pub struct ByteDec {
+  // private fields
+}
+pub fn ByteDec::decode(Self) -> Byte
+pub fn ByteDec::new() -> Self
+pub fn ByteDec::populate(Self, In, Int32) -> Unit raise IcodeError
+pub fn ByteDec::validate(Self) -> Unit
+
+pub struct ByteEnc {
+  // private fields
+}
+pub fn ByteEnc::collect(Self, Out) -> Unit
+pub fn ByteEnc::encode(Self, Byte) -> Unit
+pub fn ByteEnc::new() -> Self
+pub fn ByteEnc::reserve(Self, Int32) -> Unit
+
+pub struct BytesDec {
+  // private fields
+}
+pub fn BytesDec::decode(Self) -> Bytes
+pub fn BytesDec::new() -> Self
+pub fn BytesDec::populate(Self, In, Int32) -> Unit raise IcodeError
+pub fn BytesDec::validate(Self) -> Unit
+
+pub struct BytesEnc {
+  // private fields
+}
+pub fn BytesEnc::collect(Self, Out) -> Unit
+pub fn BytesEnc::encode(Self, Bytes) -> Unit
+pub fn BytesEnc::new() -> Self
+pub fn BytesEnc::reserve(Self, Int32) -> Unit
+
+pub struct CharDec {
+  // private fields
+}
+pub fn CharDec::decode(Self) -> Char
+pub fn CharDec::new() -> Self
+pub fn CharDec::populate(Self, In, Int32) -> Unit raise IcodeError
+pub fn CharDec::validate(Self) -> Unit
+
+pub struct CharEnc {
+  // private fields
+}
+pub fn CharEnc::collect(Self, Out) -> Unit
+pub fn CharEnc::encode(Self, Char) -> Unit
+pub fn CharEnc::new() -> Self
+pub fn CharEnc::reserve(Self, Int32) -> Unit
+
+pub struct DoubleDec {
+  // private fields
+}
+pub fn DoubleDec::decode(Self) -> Double
+pub fn DoubleDec::new() -> Self
+pub fn DoubleDec::populate(Self, In, Int32) -> Unit raise IcodeError
+pub fn DoubleDec::validate(Self) -> Unit
+
+pub struct DoubleEnc {
+  // private fields
+}
+pub fn DoubleEnc::collect(Self, Out) -> Unit
+pub fn DoubleEnc::encode(Self, Double) -> Unit
+pub fn DoubleEnc::new() -> Self
+pub fn DoubleEnc::reserve(Self, Int32) -> Unit
+
+pub struct FixedArrayDec[T] {
+  // private fields
+}
+pub fn[T] FixedArrayDec::decode(Self[T]) -> FixedArray[T]
+pub fn[T] FixedArrayDec::new(AnyDec[T]) -> Self[T]
+pub fn[T] FixedArrayDec::populate(Self[T], In, Int32) -> Unit raise IcodeError
+pub fn[T] FixedArrayDec::validate(Self[T]) -> Unit raise IcodeError
+
+pub struct FixedArrayEnc[T] {
+  // private fields
+}
+pub fn[T] FixedArrayEnc::collect(Self[T], Out) -> Unit
+pub fn[T] FixedArrayEnc::encode(Self[T], FixedArray[T]) -> Unit
+pub fn[T] FixedArrayEnc::new(AnyEnc[T]) -> Self[T]
+pub fn[T] FixedArrayEnc::reserve(Self[T], Int32) -> Unit
+
+pub struct FloatDec {
+  // private fields
+}
+pub fn FloatDec::decode(Self) -> Float
+pub fn FloatDec::new() -> Self
+pub fn FloatDec::populate(Self, In, Int32) -> Unit raise IcodeError
+pub fn FloatDec::validate(Self) -> Unit
+
+pub struct FloatEnc {
+  // private fields
+}
+pub fn FloatEnc::collect(Self, Out) -> Unit
+pub fn FloatEnc::encode(Self, Float) -> Unit
+pub fn FloatEnc::new() -> Self
+pub fn FloatEnc::reserve(Self, Int32) -> Unit
+
+pub struct In {
+  // private fields
+}
+pub fn In::check_len(Self, Int32) -> Unit raise IcodeError
+pub fn In::finish(Self) -> Unit raise IcodeError
+pub fn In::finish_node(Self, Int32, Int32) -> Unit raise IcodeError
+pub fn In::frame(Bytes, Int32) -> Self raise IcodeError
+pub fn In::node(Self, Int32) -> (Self, Int32) raise IcodeError
+
+pub struct Int16Dec {
+  // private fields
+}
+pub fn Int16Dec::decode(Self) -> Int16
+pub fn Int16Dec::new() -> Self
+pub fn Int16Dec::populate(Self, In, Int32) -> Unit raise IcodeError
+pub fn Int16Dec::validate(Self) -> Unit
+
+pub struct Int16Enc {
+  // private fields
+}
+pub fn Int16Enc::collect(Self, Out) -> Unit
+pub fn Int16Enc::encode(Self, Int16) -> Unit
+pub fn Int16Enc::new() -> Self
+pub fn Int16Enc::reserve(Self, Int32) -> Unit
+
+pub struct Int64Dec {
+  // private fields
+}
+pub fn Int64Dec::decode(Self) -> Int64
+pub fn Int64Dec::new() -> Self
+pub fn Int64Dec::populate(Self, In, Int32) -> Unit raise IcodeError
+pub fn Int64Dec::validate(Self) -> Unit
+
+pub struct Int64Enc {
+  // private fields
+}
+pub fn Int64Enc::collect(Self, Out) -> Unit
+pub fn Int64Enc::encode(Self, Int64) -> Unit
+pub fn Int64Enc::new() -> Self
+pub fn Int64Enc::reserve(Self, Int32) -> Unit
+
+pub struct IntDec {
+  // private fields
+}
+pub fn IntDec::decode(Self) -> Int32
+pub fn IntDec::new() -> Self
+pub fn IntDec::populate(Self, In, Int32) -> Unit raise IcodeError
+pub fn IntDec::validate(Self) -> Unit
+
+pub struct IntEnc {
+  // private fields
+}
+pub fn IntEnc::collect(Self, Out) -> Unit
+pub fn IntEnc::encode(Self, Int32) -> Unit
+pub fn IntEnc::new() -> Self
+pub fn IntEnc::reserve(Self, Int32) -> Unit
+
+pub struct LenDec {
+  // private fields
+}
+pub fn LenDec::new() -> Self
+pub fn LenDec::next(Self) -> Int32
+pub fn LenDec::populate(Self, In, Int32) -> Unit raise IcodeError
+pub fn LenDec::sum(Self) -> Int32
+
+pub struct LenEnc {
+  // private fields
+}
+pub fn LenEnc::collect(Self, Out) -> Unit
+pub fn LenEnc::new() -> Self
+pub fn LenEnc::push(Self, Int32) -> Unit
+pub fn LenEnc::reserve(Self, Int32) -> Unit
+
+pub struct MapDec[K, V] {
+  // private fields
+}
+pub fn[K : Hash + Eq, V] MapDec::decode(Self[K, V]) -> Map[K, V]
+pub fn[K, V] MapDec::new(AnyDec[K], AnyDec[V]) -> Self[K, V]
+pub fn[K, V] MapDec::populate(Self[K, V], In, Int32) -> Unit raise IcodeError
+pub fn[K, V] MapDec::validate(Self[K, V]) -> Unit raise IcodeError
+
+pub struct MapEnc[K, V] {
+  // private fields
+}
+pub fn[K, V] MapEnc::collect(Self[K, V], Out) -> Unit
+pub fn[K, V] MapEnc::encode(Self[K, V], Map[K, V]) -> Unit
+pub fn[K, V] MapEnc::new(AnyEnc[K], AnyEnc[V]) -> Self[K, V]
+pub fn[K, V] MapEnc::reserve(Self[K, V], Int32) -> Unit
+
+pub struct OptDec[T] {
+  // private fields
+}
+pub fn[T] OptDec::decode(Self[T]) -> T?
+pub fn[T] OptDec::new(AnyDec[T]) -> Self[T]
+pub fn[T] OptDec::populate(Self[T], In, Int32) -> Unit raise IcodeError
+pub fn[T] OptDec::validate(Self[T]) -> Unit raise IcodeError
+
+pub struct OptEnc[T] {
+  // private fields
+}
+pub fn[T] OptEnc::collect(Self[T], Out) -> Unit
+pub fn[T] OptEnc::encode(Self[T], T?) -> Unit
+pub fn[T] OptEnc::new(AnyEnc[T]) -> Self[T]
+pub fn[T] OptEnc::reserve(Self[T], Int32) -> Unit
+
+pub struct Out {
+  // private fields
+}
+pub fn Out::clear(Self) -> Unit
+pub fn Out::finish(Self) -> Bytes
+pub fn Out::new() -> Self
+pub fn Out::node(Self, Int32) -> Int32
+pub fn Out::node_end(Self, Int32) -> Unit
+
+pub struct ResultDec[T, E] {
+  // private fields
+}
+pub fn[T, E] ResultDec::decode(Self[T, E]) -> Result[T, E]
+pub fn[T, E] ResultDec::new(AnyDec[T], AnyDec[E]) -> Self[T, E]
+pub fn[T, E] ResultDec::populate(Self[T, E], In, Int32) -> Unit raise IcodeError
+pub fn[T, E] ResultDec::validate(Self[T, E]) -> Unit raise IcodeError
+
+pub struct ResultEnc[T, E] {
+  // private fields
+}
+pub fn[T, E] ResultEnc::collect(Self[T, E], Out) -> Unit
+pub fn[T, E] ResultEnc::encode(Self[T, E], Result[T, E]) -> Unit
+pub fn[T, E] ResultEnc::new(AnyEnc[T], AnyEnc[E]) -> Self[T, E]
+pub fn[T, E] ResultEnc::reserve(Self[T, E], Int32) -> Unit
+
+pub struct SetDec[T] {
+  // private fields
+}
+pub fn[T : Hash + Eq] SetDec::decode(Self[T]) -> @set.Set[T]
+pub fn[T] SetDec::new(AnyDec[T]) -> Self[T]
+pub fn[T] SetDec::populate(Self[T], In, Int32) -> Unit raise IcodeError
+pub fn[T] SetDec::validate(Self[T]) -> Unit raise IcodeError
+
+pub struct SetEnc[T] {
+  // private fields
+}
+pub fn[T] SetEnc::collect(Self[T], Out) -> Unit
+pub fn[T] SetEnc::encode(Self[T], @set.Set[T]) -> Unit
+pub fn[T] SetEnc::new(AnyEnc[T]) -> Self[T]
+pub fn[T] SetEnc::reserve(Self[T], Int32) -> Unit
+
+pub struct SortedMapDec[K, V] {
+  // private fields
+}
+pub fn[K : Compare, V] SortedMapDec::decode(Self[K, V]) -> @sorted_map.SortedMap[K, V]
+pub fn[K, V] SortedMapDec::new(AnyDec[K], AnyDec[V]) -> Self[K, V]
+pub fn[K, V] SortedMapDec::populate(Self[K, V], In, Int32) -> Unit raise IcodeError
+pub fn[K, V] SortedMapDec::validate(Self[K, V]) -> Unit raise IcodeError
+
+pub struct SortedMapEnc[K, V] {
+  // private fields
+}
+pub fn[K, V] SortedMapEnc::collect(Self[K, V], Out) -> Unit
+pub fn[K, V] SortedMapEnc::encode(Self[K, V], @sorted_map.SortedMap[K, V]) -> Unit
+pub fn[K, V] SortedMapEnc::new(AnyEnc[K], AnyEnc[V]) -> Self[K, V]
+pub fn[K, V] SortedMapEnc::reserve(Self[K, V], Int32) -> Unit
+
+pub struct SortedSetDec[T] {
+  // private fields
+}
+pub fn[T : Compare] SortedSetDec::decode(Self[T]) -> @sorted_set.SortedSet[T]
+pub fn[T] SortedSetDec::new(AnyDec[T]) -> Self[T]
+pub fn[T] SortedSetDec::populate(Self[T], In, Int32) -> Unit raise IcodeError
+pub fn[T] SortedSetDec::validate(Self[T]) -> Unit raise IcodeError
+
+pub struct SortedSetEnc[T] {
+  // private fields
+}
+pub fn[T] SortedSetEnc::collect(Self[T], Out) -> Unit
+pub fn[T] SortedSetEnc::encode(Self[T], @sorted_set.SortedSet[T]) -> Unit
+pub fn[T] SortedSetEnc::new(AnyEnc[T]) -> Self[T]
+pub fn[T] SortedSetEnc::reserve(Self[T], Int32) -> Unit
+
+pub struct StrDec {
+  // private fields
+}
+pub fn StrDec::decode(Self) -> String
+pub fn StrDec::new() -> Self
+pub fn StrDec::populate(Self, In, Int32) -> Unit raise IcodeError
+pub fn StrDec::validate(Self) -> Unit
+
+pub struct StrEnc {
+  // private fields
+}
+pub fn StrEnc::collect(Self, Out) -> Unit
+pub fn StrEnc::encode(Self, String) -> Unit
+pub fn StrEnc::new() -> Self
+pub fn StrEnc::reserve(Self, Int32) -> Unit
+
+pub struct UInt16Dec {
+  // private fields
+}
+pub fn UInt16Dec::decode(Self) -> UInt16
+pub fn UInt16Dec::new() -> Self
+pub fn UInt16Dec::populate(Self, In, Int32) -> Unit raise IcodeError
+pub fn UInt16Dec::validate(Self) -> Unit
+
+pub struct UInt16Enc {
+  // private fields
+}
+pub fn UInt16Enc::collect(Self, Out) -> Unit
+pub fn UInt16Enc::encode(Self, UInt16) -> Unit
+pub fn UInt16Enc::new() -> Self
+pub fn UInt16Enc::reserve(Self, Int32) -> Unit
+
+pub struct UInt64Dec {
+  // private fields
+}
+pub fn UInt64Dec::decode(Self) -> UInt64
+pub fn UInt64Dec::new() -> Self
+pub fn UInt64Dec::populate(Self, In, Int32) -> Unit raise IcodeError
+pub fn UInt64Dec::validate(Self) -> Unit
+
+pub struct UInt64Enc {
+  // private fields
+}
+pub fn UInt64Enc::collect(Self, Out) -> Unit
+pub fn UInt64Enc::encode(Self, UInt64) -> Unit
+pub fn UInt64Enc::new() -> Self
+pub fn UInt64Enc::reserve(Self, Int32) -> Unit
+
+pub struct UIntDec {
+  // private fields
+}
+pub fn UIntDec::decode(Self) -> UInt32
+pub fn UIntDec::new() -> Self
+pub fn UIntDec::populate(Self, In, Int32) -> Unit raise IcodeError
+pub fn UIntDec::validate(Self) -> Unit
+
+pub struct UIntEnc {
+  // private fields
+}
+pub fn UIntEnc::collect(Self, Out) -> Unit
+pub fn UIntEnc::encode(Self, UInt32) -> Unit
+pub fn UIntEnc::new() -> Self
+pub fn UIntEnc::reserve(Self, Int32) -> Unit
+
+pub struct UnitDec {
+}
+pub fn UnitDec::decode(Self) -> Unit
+pub fn UnitDec::new() -> Self
+pub fn UnitDec::populate(Self, In, Int32) -> Unit
+pub fn UnitDec::validate(Self) -> Unit
+
+pub struct UnitEnc {
+}
+pub fn UnitEnc::collect(Self, Out) -> Unit
+pub fn UnitEnc::encode(Self, Unit) -> Unit
+pub fn UnitEnc::new() -> Self
+pub fn UnitEnc::reserve(Self, Int32) -> Unit
+
+pub struct VarDec {
+  // private fields
+}
+pub fn VarDec::count(Self, Int32) -> Int32
+pub fn VarDec::new() -> Self
+pub fn VarDec::pop_tag(Self) -> Int32
+pub fn VarDec::populate(Self, In, Int32, Int32, Bool) -> Unit raise IcodeError
+
+pub struct VarEnc {
+  // private fields
+}
+pub fn VarEnc::collect(Self, Out) -> Unit
+pub fn VarEnc::new() -> Self
+pub fn VarEnc::push(Self, Byte) -> Unit
+pub fn VarEnc::reserve(Self, Int32) -> Unit
+
+// Type aliases
+
+// Traits
+pub(open) trait Decode {
+  fn icode_dec() -> AnyDec[Self]
+}
+pub impl Decode for Unit
+pub impl Decode for Bool
+pub impl Decode for Byte
+pub impl Decode for Char
+pub impl Decode for Int32
+pub impl Decode for Int16
+pub impl Decode for Int64
+pub impl Decode for UInt32
+pub impl Decode for UInt16
+pub impl Decode for UInt64
+pub impl Decode for Float
+pub impl Decode for Double
+pub impl Decode for String
+pub impl[T : Decode] Decode for T?
+pub impl[T : Decode] Decode for FixedArray[T]
+pub impl Decode for Bytes
+pub impl[T : Decode] Decode for Array[T]
+pub impl[K : Decode + Hash + Eq, V : Decode] Decode for Map[K, V]
+pub impl[T : Decode, E : Decode] Decode for Result[T, E]
+pub impl[T : Decode + Hash + Eq] Decode for @set.Set[T]
+pub impl[K : Decode + Compare, V : Decode] Decode for @sorted_map.SortedMap[K, V]
+pub impl[T : Decode + Compare] Decode for @sorted_set.SortedSet[T]
+pub impl[A : Decode, B : Decode] Decode for (A, B)
+pub impl[A : Decode, B : Decode, C : Decode] Decode for (A, B, C)
+pub impl[A : Decode, B : Decode, C : Decode, D : Decode] Decode for (A, B, C, D)
+pub impl[A : Decode, B : Decode, C : Decode, D : Decode, E : Decode] Decode for (A, B, C, D, E)
+pub impl[A : Decode, B : Decode, C : Decode, D : Decode, E : Decode, F : Decode] Decode for (A, B, C, D, E, F)
+
+pub(open) trait Encode {
+  fn icode_enc() -> AnyEnc[Self]
+}
+pub impl Encode for Unit
+pub impl Encode for Bool
+pub impl Encode for Byte
+pub impl Encode for Char
+pub impl Encode for Int32
+pub impl Encode for Int16
+pub impl Encode for Int64
+pub impl Encode for UInt32
+pub impl Encode for UInt16
+pub impl Encode for UInt64
+pub impl Encode for Float
+pub impl Encode for Double
+pub impl Encode for String
+pub impl[T : Encode] Encode for T?
+pub impl[T : Encode] Encode for FixedArray[T]
+pub impl Encode for Bytes
+pub impl[T : Encode] Encode for Array[T]
+pub impl[K : Encode, V : Encode] Encode for Map[K, V]
+pub impl[T : Encode, E : Encode] Encode for Result[T, E]
+pub impl[T : Encode] Encode for @set.Set[T]
+pub impl[K : Encode, V : Encode] Encode for @sorted_map.SortedMap[K, V]
+pub impl[T : Encode] Encode for @sorted_set.SortedSet[T]
+pub impl[A : Encode, B : Encode] Encode for (A, B)
+pub impl[A : Encode, B : Encode, C : Encode] Encode for (A, B, C)
+pub impl[A : Encode, B : Encode, C : Encode, D : Encode] Encode for (A, B, C, D)
+pub impl[A : Encode, B : Encode, C : Encode, D : Encode, E : Encode] Encode for (A, B, C, D, E)
+pub impl[A : Encode, B : Encode, C : Encode, D : Encode, E : Encode, F : Encode] Encode for (A, B, C, D, E, F)

@@ -1,0 +1,15 @@
+import {
+  "anydb/api/bench" @bench_util,
+  "anydb/api/crypto",
+  "anydb/api/webp",
+  "moonbitlang/core/env",
+  "moonbitlang/core/math",
+  "moonbitstack/moonimage/raster" @miraster,
+  "moonbitstack/moonimage/webp" @miwebp,
+  "WENwenZU/moon-webp/webp" @wwebp,
+  "mizchi/image" @mimg,
+}
+
+pkgtype(kind: "executable")
+
+supported_targets = "native+wasm+wasm-gc+js"

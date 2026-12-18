@@ -1,0 +1,32 @@
+pkgtype(kind: "library")
+
+supported_targets = "native"
+
+import {
+  "anydb/api/hio/trait",
+  "anydb/api/hio/exec",
+  "anydb/api/hio/sys",
+  "anydb/api/hio/tls",
+  "anydb/api/hio/http/srv",
+  "anydb/api/hio/http/h1",
+  "anydb/api/hio/http/internal/mux",
+  "anydb/api/hio/http/h2",
+  "anydb/api/hio/http/h3",
+  "anydb/api/hio/http/base",
+  "anydb/api/hio/http/compress",
+  "moonbitlang/core/encoding/utf8",
+}
+
+import {
+  "anydb/api/hio/mock",
+  "anydb/api/simd",
+  "anydb/api/time",
+  "anydb/api/hio/net",
+  "anydb/api/zstd",
+  "anydb/api/zstd/core" @zstd_core,
+} for "test"
+
+options(
+  "native-stub": [ "native_stub.c" ],
+  link: { "native": { "stub-cc-flags": "-O2" } },
+)

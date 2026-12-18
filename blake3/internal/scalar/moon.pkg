@@ -1,0 +1,6 @@
+supported_targets = "wasm-gc+js"
+
+import {
+  "anydb/api/blake3/internal/core",
+  "anydb/api/blake3/internal/portable",
+}

@@ -1,0 +1,37 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "anydb/icode/lib/internal/simd_scalar"
+
+// Values
+pub fn simd_ascii_to_utf16le(FixedArray[Byte], Int32, Int32) -> Bytes?
+
+pub fn simd_is_ascii(FixedArray[Byte], Int32, Int32) -> Bool
+
+pub fn simd_merge_f32_rotr1(Int32, FixedArray[Byte], Int32, FixedArray[Byte], Int32, FixedArray[Byte], Int32, FixedArray[Byte], Int32, FixedArray[UInt32]) -> Unit
+
+pub fn simd_merge_u32_add(Int32, Int32, UInt32, FixedArray[Byte], Int32, FixedArray[Byte], Int32, FixedArray[Byte], Int32, FixedArray[Byte], Int32, FixedArray[UInt32]) -> Unit
+
+pub fn simd_minmax(FixedArray[Byte], Int32, Int32) -> (Byte, Byte)
+
+pub fn simd_pack_nibble(FixedArray[Byte], Int32, Byte, FixedArray[Byte], Int32, Int32) -> Unit
+
+pub fn simd_pack_pfor(FixedArray[Byte], Int32, Byte, FixedArray[Byte], Int32, Int32, FixedArray[Byte]) -> Int32
+
+pub fn simd_split_f32_planes(FixedArray[UInt32], Int32, FixedArray[Byte], Int32, FixedArray[Byte], Int32, FixedArray[Byte], Int32, FixedArray[Byte], Int32) -> Unit
+
+pub fn simd_split_u32_planes(FixedArray[UInt32], Int32, UInt32, Int32, FixedArray[Byte], Int32, FixedArray[Byte], Int32, FixedArray[Byte], Int32, FixedArray[Byte], Int32) -> Unit
+
+pub fn simd_sum_and_max(FixedArray[Byte], Int32, Int32) -> (UInt64, Byte)
+
+pub fn simd_unpack_nibble(FixedArray[Byte], Int32, Byte, FixedArray[Byte], Int32, Int32) -> Byte
+
+pub fn simd_unpfor_nibble(FixedArray[Byte], Int32, Byte, Int32, FixedArray[Byte], Int32, FixedArray[Byte], Int32, Int32) -> Int32
+
+pub fn simd_utf16_ascii_copy(String, FixedArray[Byte], Int32) -> Bool
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

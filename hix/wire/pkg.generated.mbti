@@ -1,0 +1,135 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "anydb/api/hix/wire"
+
+import {
+  "anydb/api/buf",
+  "anydb/icode/lib",
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub const DEFAULT_BATCH_LIMIT : Int32 = 64
+
+pub const DEFAULT_MAX_ARG_LEN : Int32 = 1048576
+
+pub const DEFAULT_MAX_BODY_LEN : Int32 = 16777216
+
+pub const EXTRA_CAPTCHA_ANSWER : Byte = b'\x01'
+
+pub fn decode_frames(BytesView) -> Array[Frame] raise FrameError
+
+pub fn iter_frames_view(BytesView, (UInt32, State, BytesView) -> Bool) -> Unit raise FrameError
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror FrameError {
+  Truncated
+  Overflow
+  NonMinimalVarint
+  BadState(Byte)
+}
+pub fn FrameError::message(Self) -> String
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct CallExtra {
+  kind : Byte
+  data : Bytes
+}
+pub fn CallExtra::CallExtra(ExtraKind, Bytes) -> Self
+pub fn CallExtra::icode_decode(Bytes, limit? : Int32) -> Self raise @lib.IcodeError
+pub fn CallExtra::icode_encode(Self) -> Bytes
+pub impl @lib.Decode for CallExtra
+pub impl @lib.Encode for CallExtra
+
+pub struct CallExtraDec {
+  // private fields
+}
+pub fn CallExtraDec::decode(Self) -> CallExtra
+pub fn CallExtraDec::new() -> Self
+pub fn CallExtraDec::populate(Self, @lib.In, Int32) -> Unit raise @lib.IcodeError
+pub fn CallExtraDec::validate(Self) -> Unit raise @lib.IcodeError
+
+pub struct CallExtraEnc {
+  // private fields
+}
+pub fn CallExtraEnc::collect(Self, @lib.Out) -> Unit
+pub fn CallExtraEnc::encode(Self, CallExtra) -> Unit
+pub fn CallExtraEnc::encode_arr(Self, Array[CallExtra]) -> Unit
+pub fn CallExtraEnc::new() -> Self
+pub fn CallExtraEnc::reserve(Self, Int32) -> Unit
+
+#derive(Eq, @debug.Debug)
+pub(all) struct CallLi {
+  id_li : Array[UInt32]
+  uri_li : Array[String]
+  arg_li : Array[Bytes]
+  extra_li : Array[CallExtra]
+}
+pub fn CallLi::CallLi(Array[UInt32], Array[String], Array[Bytes], extra_li? : Array[CallExtra]) -> Self
+pub fn CallLi::check(Self, batch_limit? : Int32, max_arg_len? : Int32, max_body_len? : Int32) -> State?
+pub fn CallLi::icode_decode(Bytes, limit? : Int32) -> Self raise @lib.IcodeError
+pub fn CallLi::icode_encode(Self) -> Bytes
+pub impl @lib.Decode for CallLi
+pub impl @lib.Encode for CallLi
+
+pub struct CallLiDec {
+  // private fields
+}
+pub fn CallLiDec::decode(Self) -> CallLi
+pub fn CallLiDec::new() -> Self
+pub fn CallLiDec::populate(Self, @lib.In, Int32) -> Unit raise @lib.IcodeError
+pub fn CallLiDec::validate(Self) -> Unit raise @lib.IcodeError
+
+pub struct CallLiEnc {
+  // private fields
+}
+pub fn CallLiEnc::collect(Self, @lib.Out) -> Unit
+pub fn CallLiEnc::encode(Self, CallLi) -> Unit
+pub fn CallLiEnc::encode_arr(Self, Array[CallLi]) -> Unit
+pub fn CallLiEnc::new() -> Self
+pub fn CallLiEnc::reserve(Self, Int32) -> Unit
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ExtraKind {
+  CaptchaAnswer
+}
+pub fn ExtraKind::to_byte(Self) -> Byte
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Frame {
+  call_id : UInt32
+  state : State
+  payload : Bytes
+}
+pub fn Frame::Frame(UInt32, State, Bytes) -> Self
+pub fn Frame::decode(BytesView, Int32) -> (Self, Int32) raise FrameError
+pub fn Frame::decode_view(BytesView, Int32) -> (UInt32, State, BytesView, Int32) raise FrameError
+pub fn Frame::encode(Self) -> Bytes
+pub fn Frame::encode_into(Self, @buf.ByteBuf) -> Unit
+
+#derive(Eq, @debug.Debug)
+pub(all) enum State {
+  Ok
+  StreamItem
+  StreamEnd
+  Err
+  Captcha
+  NeedSignin
+  NoPermission
+  RateLimit
+  Timeout
+  MissFunc
+  ArgsInvalid
+  BatchLimit
+  Internal
+  MiddlewareErr
+}
+pub fn State::from_byte(Byte) -> Self?
+pub fn State::is_terminal(Self) -> Bool
+pub fn State::to_byte(Self) -> Byte
+pub impl Show for State
+
+// Type aliases
+
+// Traits

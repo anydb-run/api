@@ -1,0 +1,124 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "anydb/api/vk_proto"
+
+import {
+  "anydb/api/buf",
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub const SLOT_COUNT : Int32 = 16384
+
+pub fn arg_text_upper(Arg) -> String?
+
+pub fn auth_args(username? : String?, password~ : String) -> Array[Arg]
+
+pub fn cmd_name(ArrayView[Arg]) -> String
+
+pub fn encode_command_into(@buf.ByteBuf, ArrayView[Arg]) -> Unit
+
+pub fn encode_pipeline_into(@buf.ByteBuf, ArrayView[Array[Arg]]) -> Unit
+
+pub fn hello_args(username? : String?, password? : String?, client_name? : String?) -> Array[Arg]
+
+pub fn is_control_cmd(ArrayView[Arg]) -> Bool
+
+pub fn is_control_named(String, ArrayView[Arg]) -> Bool
+
+pub fn is_pipeline_control_cmd(ArrayView[Array[Arg]]) -> Bool
+
+pub fn is_pipeline_readonly(ArrayView[Array[Arg]]) -> Bool
+
+pub fn is_pubsub_or_tx_cmd(ArrayView[Arg]) -> Bool
+
+pub fn is_readonly(ArrayView[Arg]) -> Bool
+
+pub fn is_readonly_named(String, ArrayView[Arg]) -> Bool
+
+pub fn key_slot(StringView) -> Int32
+
+pub fn key_slot_arg(Arg) -> Int32
+
+pub fn key_slot_bytes(BytesView) -> Int32
+
+pub fn select_args(Int32) -> Array[Arg]
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror RespError {
+  RespError(String)
+}
+pub fn RespError::message(Self) -> String
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum Arg {
+  Text(String)
+  Bytes(Bytes)
+  Int(Int64)
+  Double(Double)
+  Bool(Bool)
+}
+pub impl ToArg for Arg
+
+pub struct Decoder {
+  // private fields
+}
+pub fn Decoder::Decoder() -> Self
+pub fn Decoder::clear(Self) -> Unit
+pub fn Decoder::feed(Self, BytesView) -> Array[Resp] raise RespError
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Resp {
+  Simple(String)
+  Bulk(Bytes)
+  Int(Int64)
+  Double(Double)
+  Bool(Bool)
+  Null
+  Array(Array[Resp])
+  Map(Array[(Resp, Resp)])
+  Set(Array[Resp])
+  Error(String)
+  BlobError(Bytes)
+  Verbatim(String, Bytes)
+  Push(Array[Resp])
+  Big(String)
+}
+pub fn Resp::as_bool(Self) -> Bool?
+pub fn Resp::as_bytes(Self) -> Bytes?
+pub fn Resp::as_double(Self) -> Double?
+pub fn Resp::as_int(Self) -> Int64?
+pub fn Resp::as_text(Self) -> String?
+pub fn Resp::error_message(Self) -> String?
+pub fn Resp::is_error(Self) -> Bool
+pub fn Resp::is_null(Self) -> Bool
+pub impl FromResp for Resp
+
+// Type aliases
+
+// Traits
+pub(open) trait FromResp {
+  fn from_resp(Resp) -> Self raise RespError
+}
+pub impl FromResp for Bool
+pub impl FromResp for Int32
+pub impl FromResp for Int64
+pub impl FromResp for Double
+pub impl FromResp for String
+pub impl[T : FromResp] FromResp for T?
+pub impl FromResp for Bytes
+pub impl[T : FromResp] FromResp for Array[T]
+pub impl[K : FromResp + Eq + Hash, V : FromResp] FromResp for Map[K, V]
+
+pub(open) trait ToArg {
+  fn to_arg(Self) -> Arg
+}
+pub impl ToArg for Bool
+pub impl ToArg for Int32
+pub impl ToArg for Int64
+pub impl ToArg for Double
+pub impl ToArg for String
+pub impl ToArg for Bytes
+pub impl ToArg for BytesView
+pub impl ToArg for StringView

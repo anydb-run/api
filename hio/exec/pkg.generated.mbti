@@ -1,0 +1,147 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "anydb/api/hio/exec"
+
+import {
+  "anydb/api/hio/trait",
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub async fn[X] all(ArrayView[async () -> X], max_concurrency? : Int32) -> Array[X]
+
+pub fn clear_driver_hooks() -> Unit
+
+pub fn clear_timer_host() -> Unit
+
+pub fn driver_hooks() -> DriverHooks?
+
+pub async fn[X] handle_cancellation(async () -> X) -> X?
+
+pub fn is_being_cancelled() -> Bool
+
+pub fn is_hio_loop_active() -> Bool
+
+pub async fn[A, B] join2(async () -> A, async () -> B) -> (A, B)
+
+pub async fn[A, B, C] join3(async () -> A, async () -> B, async () -> C) -> (A, B, C)
+
+pub async fn[T, R] map_concurrent(ArrayView[T], max_concurrency? : Int32, async (T) -> R) -> Array[R]
+
+pub fn on_timer_fired(Int32) -> Unit
+
+pub async fn pause() -> Unit noraise
+
+pub async fn[X] protect_from_cancel(async () -> X) -> X nocancel
+
+pub fn pump() -> Unit
+
+pub async fn[X] race(ArrayView[async () -> X], allow_failure? : Bool) -> X
+
+pub async fn[A, B] race2(async () -> A, async () -> B) -> Either[A, B]
+
+pub fn register_driver_hooks(DriverHooks) -> Unit
+
+pub fn register_timer_host(set_timer~ : (Int32, Int32) -> Unit, cancel_timer~ : (Int32) -> Unit) -> Unit
+
+pub async fn[T] retry(max_attempts? : Int32, base_ms? : Int32, max_ms? : Int32, should_retry? : (Error) -> Bool, async () -> T) -> T
+
+pub fn run_test(async () -> Unit) -> Unit raise
+
+pub fn run_with_driver(&@trait.IoDriver, async () -> Unit) -> Unit raise
+
+pub async fn sleep(Int32) -> Unit noraise
+
+pub fn spawn_root(async () -> Unit, on_ok~ : () -> Unit, on_err~ : (Error) -> Unit) -> Unit
+
+pub async fn with_task_group(async (TaskGroup) -> Unit) -> Unit
+
+pub async fn[X] with_timeout(Int32, async () -> X) -> X
+
+pub async fn[X] with_timeout_opt(Int32, async () -> X) -> X?
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub suberror QueueClosed
+pub fn QueueClosed::message(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub suberror TimeoutError
+pub fn TimeoutError::message(Self) -> String
+
+// Types and methods
+pub struct Cond {
+  // private fields
+}
+pub fn Cond::Cond() -> Self
+pub fn Cond::broadcast(Self) -> Unit
+pub fn Cond::signal(Self) -> Unit
+pub async fn Cond::wait(Self) -> Unit noraise
+
+pub(all) struct DriverHooks {
+  is_active : () -> Bool
+  dial : async (String, Int32, @trait.TlsMode, @trait.TlsConfig) -> &@trait.Transport raise @trait.NetError
+  listen : (String, Int32, @trait.SockCfg) -> &@trait.Listener raise @trait.IoError
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Either[A, B] {
+  Left(A)
+  Right(B)
+}
+
+pub struct Mutex {
+  // private fields
+}
+pub fn Mutex::Mutex() -> Self
+pub async fn Mutex::acquire(Self) -> Unit noraise
+pub fn Mutex::release(Self) -> Unit
+pub fn Mutex::try_acquire(Self) -> Bool
+pub async fn[X] Mutex::with_lock(Self, async () -> X) -> X
+
+pub struct Queue[X] {
+  // private fields
+}
+pub fn[X] Queue::Queue() -> Self[X]
+pub fn[X] Queue::close(Self[X]) -> Unit
+pub async fn[X] Queue::get(Self[X]) -> X
+pub fn[X] Queue::is_closed(Self[X]) -> Bool
+pub fn[X] Queue::is_empty(Self[X]) -> Bool
+pub fn[X] Queue::length(Self[X]) -> Int32
+pub fn[X] Queue::put(Self[X], X) -> Unit
+pub fn[X] Queue::try_get(Self[X]) -> X?
+
+pub struct Semaphore {
+  // private fields
+}
+pub fn Semaphore::Semaphore(Int32, initial_value? : Int32) -> Self
+pub async fn Semaphore::acquire(Self) -> Unit noraise
+pub fn Semaphore::release(Self) -> Unit
+pub fn Semaphore::try_acquire(Self) -> Bool
+
+pub struct Task[X] {
+  // private fields
+}
+pub fn[X] Task::cancel(Self[X]) -> Unit
+pub fn[X] Task::try_wait(Self[X]) -> X? raise
+pub async fn[X] Task::wait(Self[X]) -> X
+
+pub struct TaskGroup {
+  // private fields
+}
+pub fn TaskGroup::add_defer(Self, async () -> Unit nocancel) -> Unit
+pub async fn TaskGroup::return_immediately(Self) -> Unit noraise
+pub fn[X] TaskGroup::spawn(Self, async () -> X, no_wait? : Bool, allow_failure? : Bool) -> Task[X]
+pub fn TaskGroup::spawn_bg(Self, async () -> Unit, no_wait? : Bool, allow_failure? : Bool) -> Unit
+
+pub struct Waiter[X] {
+  // private fields
+}
+pub fn[X] Waiter::Waiter() -> Self[X]
+pub fn[X] Waiter::is_done(Self[X]) -> Bool
+pub fn[X] Waiter::reject(Self[X], Error) -> Unit
+pub fn[X] Waiter::resolve(Self[X], X) -> Unit
+pub async fn[X] Waiter::wait(Self[X]) -> X
+
+// Type aliases
+
+// Traits

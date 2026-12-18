@@ -1,0 +1,15 @@
+pkgtype(kind: "library")
+
+supported_targets = "native+wasm+wasm-gc+js"
+
+import {
+  "anydb/api/captcha" @cap_core,
+  "anydb/api/crypto",
+  "anydb/api/demo/mod/demo" @mod_demo,
+  "anydb/api/hio/http/base",
+  "anydb/api/hio/http/mw" @http_mw,
+  "anydb/api/hio/http/srv",
+  "anydb/api/hix/captcha",
+  "anydb/api/hix/cookie",
+  "anydb/api/hix/core",
+}

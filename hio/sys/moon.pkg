@@ -1,0 +1,19 @@
+pkgtype(kind: "library")
+
+supported_targets = "native"
+
+import {
+  "anydb/api/hio/trait",
+  "anydb/api/time",
+  "anydb/api/hio/exec",
+  "anydb/api/hio/sys/internal/posix",
+  "anydb/api/hio/sys/linux",
+  "anydb/api/hio/sys/mac",
+  "anydb/api/hio/sys/win",
+}
+
+import {
+  "anydb/api/hio/mock",
+} for "test"
+
+warnings = "-unused_package"

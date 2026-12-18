@@ -1,0 +1,7 @@
+pkgtype(kind: "library")
+
+supported_targets = "native+wasm+wasm-gc+js"
+
+import {
+  "moonbitlang/parser/syntax",
+}

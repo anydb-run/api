@@ -1,0 +1,17 @@
+pkgtype(kind: "foreign_library")
+
+supported_targets = "wasm-gc"
+
+import {
+  "anydb/api/buf",
+  "anydb/api/captcha",
+}
+
+options(
+  link: {
+    "wasm-gc": {
+      "use-js-builtin-string": true,
+      "imported-string-constants": "wasm:js/string-constants",
+    },
+  },
+)

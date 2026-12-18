@@ -1,0 +1,7 @@
+bench/
+_build/
+.mooncakes/
+README.mdt
+**/README.mdt
+i18n
+**/i18n

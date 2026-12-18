@@ -1,0 +1,19 @@
+pkgtype(kind: "executable")
+
+supported_targets = "native+wasm-gc"
+
+import {
+  "anydb/api/bench" @bench_util,
+  "anydb/api/buf",
+  "anydb/api/hix/cookie",
+  "anydb/api/hix/core",
+  "anydb/api/hix/wire",
+  "anydb/api/hio/exec",
+  "anydb/api/hio/http/base",
+  "anydb/api/hio/http/srv",
+  "anydb/icode/lib" @icode,
+}
+
+options(
+  targets: { "entry_native.mbt": [ "native" ], "entry_wasm.mbt": [ "wasm-gc" ] },
+)

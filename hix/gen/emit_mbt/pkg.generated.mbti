@@ -1,0 +1,22 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "anydb/api/hix/gen/emit_mbt"
+
+import {
+  "anydb/api/hix/gen/model",
+}
+
+// Values
+pub fn emit_api(@model.ApiPlan, icode_alias? : String) -> MbtOutput raise @model.HixGenError
+
+// Errors
+
+// Types and methods
+pub(all) struct MbtOutput {
+  moon_pkg : String
+  handler_mbt : String
+  mod_files : Array[(String, String, String?)]
+}
+
+// Type aliases
+
+// Traits

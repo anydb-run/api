@@ -1,0 +1,22 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "anydb/api/hix/gen/emit_site"
+
+import {
+  "anydb/api/hix/gen/model",
+}
+
+// Values
+pub fn emit_site(@model.ApiPlan, String, String) -> SiteOutput
+
+// Errors
+
+// Types and methods
+pub(all) struct SiteOutput {
+  native_files : Array[(String, String)]
+  cf_files : Array[(String, String)]
+  default_mw_files : Array[(String, String)]
+}
+
+// Type aliases
+
+// Traits

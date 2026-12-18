@@ -1,0 +1,86 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "anydb/api/psl"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn domain(StringView) -> Domain?
+
+pub fn domain_bytes(BytesView) -> DomainBytes?
+
+pub fn domain_str(StringView) -> String?
+
+pub fn domain_view(StringView) -> StringView?
+
+pub fn host_port_tld(StringView) -> StringView
+
+pub fn icann_table() -> PslTable
+
+pub fn is_public_suffix(StringView) -> Bool
+
+pub fn registrable(StringView) -> StringView?
+
+pub fn suffix(StringView) -> Suffix?
+
+pub fn suffix_bytes(BytesView) -> SuffixBytes?
+
+pub fn suffix_str(StringView) -> String?
+
+pub fn tld(StringView) -> StringView
+
+pub fn url_host_port(StringView) -> StringView
+
+pub fn url_tld(StringView) -> StringView
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub struct Domain {
+  value : String
+  suffix : Suffix
+}
+pub fn Domain::suffix(Self) -> Suffix
+pub fn Domain::to_string(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub struct DomainBytes {
+  value : BytesView
+  suffix : SuffixBytes
+}
+pub fn DomainBytes::suffix(Self) -> SuffixBytes
+pub fn DomainBytes::view(Self) -> BytesView
+
+pub struct PslTable {
+  // private fields
+}
+pub fn PslTable::domain(Self, StringView) -> Domain?
+pub fn PslTable::domain_bytes(Self, BytesView) -> DomainBytes?
+pub fn PslTable::suffix(Self, StringView) -> Suffix?
+pub fn PslTable::suffix_bytes(Self, BytesView) -> SuffixBytes?
+
+#derive(Eq, @debug.Debug)
+pub struct Suffix {
+  value : String
+  is_icann : Bool
+  is_fqdn : Bool
+}
+pub fn Suffix::is_fqdn(Self) -> Bool
+pub fn Suffix::is_icann(Self) -> Bool
+pub fn Suffix::to_string(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub struct SuffixBytes {
+  value : BytesView
+  is_icann : Bool
+  is_fqdn : Bool
+}
+pub fn SuffixBytes::is_fqdn(Self) -> Bool
+pub fn SuffixBytes::is_icann(Self) -> Bool
+pub fn SuffixBytes::view(Self) -> BytesView
+
+// Type aliases
+
+// Traits

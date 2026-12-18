@@ -1,0 +1,11 @@
+import {
+  "anydb/icode/lib" @icode,
+  "moonbitlang/protobuf",
+  "moonbitlang/core/bench" @mbench,
+  "moonbitlang/core/json",
+  "moonbitlang/core/encoding/utf8",
+  "moonbitlang/core/buffer",
+  "moonbitlang/core/string",
+}
+
+pkgtype(kind: "executable")

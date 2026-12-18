@@ -1,0 +1,93 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "anydb/api/webp/internal/scalar"
+
+import {
+  "anydb/api/webp/internal/core",
+}
+
+// Values
+pub fn anim_blend_rect(FixedArray[Byte], FixedArray[Byte], Int32, Int32, Int32, Int32, Int32, Bool) -> Unit
+
+pub fn anim_diff_bbox_rgba(FixedArray[Byte], FixedArray[Byte], Int32, Int32, FixedArray[Int32]) -> Unit
+
+pub fn extract_alpha_plane(FixedArray[Byte], Int32, FixedArray[Byte]) -> Bool
+
+pub fn fdct4x4(FixedArray[Byte], Int32, Int32, FixedArray[Byte], Int32, Int32, FixedArray[Int32], Int32) -> Unit
+
+pub fn filter_h_edge(FixedArray[Byte], Int32, Int32, Int32, Bool, Int32, Int32, Int32) -> Unit
+
+pub fn filter_v_edge(FixedArray[Byte], Int32, Int32, Int32, Bool, Int32, Int32, Int32) -> Unit
+
+pub fn idct4x4_add(FixedArray[Int32], Int32, FixedArray[Byte], Int32, Int32) -> Unit
+
+pub fn idct4x4_dc_add(Int32, FixedArray[Byte], Int32, Int32) -> Unit
+
+pub fn pred16x16(Int32, FixedArray[Byte], Int32, Int32, Bool, Bool) -> Unit
+
+pub fn pred8x8(Int32, FixedArray[Byte], Int32, Int32, Bool, Bool) -> Unit
+
+pub fn quantize_block(FixedArray[Int32], Int32, @core.QuantMatrix, FixedArray[Int32], Int32, FixedArray[Int32], Int32) -> Int32
+
+pub fn simple_filter_h_edge(FixedArray[Byte], Int32, Int32, Int32) -> Unit
+
+pub fn simple_filter_v_edge(FixedArray[Byte], Int32, Int32, Int32) -> Unit
+
+pub fn sse16x16(FixedArray[Byte], Int32, Int32, FixedArray[Byte], Int32, Int32) -> Int32
+
+pub fn sse8x8(FixedArray[Byte], Int32, Int32, FixedArray[Byte], Int32, Int32) -> Int32
+
+pub fn vp8_decode_mb(@core.BoolDecoder, FixedArray[Int32], FixedArray[Int32], Int32, Int32, Bool, Bool, Bool, Int32, FixedArray[Int32], FixedArray[Int32], FixedArray[Int32], FixedArray[Int32], FixedArray[Int32], FixedArray[Byte], Int32, Int32, FixedArray[Byte], FixedArray[Byte], Int32, Int32) -> Int32
+
+pub fn vp8_encode_mb(Int32, Int32, Int32, Bool, Int32, Int32, Int32, FixedArray[Byte], FixedArray[Byte], FixedArray[Byte], Int32, Int32, FixedArray[Byte], FixedArray[Byte], FixedArray[Byte], FixedArray[Byte], FixedArray[Byte], FixedArray[Byte], @core.QuantMatrix, @core.QuantMatrix, @core.QuantMatrix, FixedArray[Int32], FixedArray[Int32], FixedArray[Int32], FixedArray[Int32], FixedArray[Int32], FixedArray[Int32], FixedArray[Int32], FixedArray[Int32], FixedArray[Int32], FixedArray[Int32], FixedArray[Byte], FixedArray[Byte], FixedArray[Byte], FixedArray[Byte], FixedArray[Byte], FixedArray[Int32], FixedArray[Int32], FixedArray[Int32], FixedArray[Int32], FixedArray[Int32], FixedArray[Int32], FixedArray[Int32]) -> Unit
+
+pub fn vp8_filter_mb_row(FixedArray[Byte], FixedArray[Byte], FixedArray[Byte], FixedArray[Int32], FixedArray[Int32], Int32, Int32, Int32, Int32, Bool) -> Unit
+
+pub fn vp8_read_coeffs(@core.BoolDecoder, FixedArray[Int32], Int32, Int32, Int32, Int32, Int32, FixedArray[Int32], Int32) -> Int32
+
+pub fn vp8l_apply_alpha_filter(FixedArray[Byte], Int32, Int32, Int32) -> Unit
+
+pub fn vp8l_apply_cross_color(FixedArray[UInt32], Int32, Int32, Int32, Int32, FixedArray[UInt32]) -> Unit
+
+pub fn vp8l_apply_predictor(FixedArray[UInt32], Int32, Int32, Int32, Int32, FixedArray[UInt32]) -> Unit
+
+pub fn vp8l_apply_subtract_green_fwd_span(FixedArray[UInt32], Int32) -> Unit
+
+pub fn vp8l_apply_subtract_green_span(FixedArray[UInt32], Int32) -> Unit
+
+pub fn vp8l_argb_to_out(FixedArray[UInt32], Int32, FixedArray[Byte], Bool) -> Unit
+
+pub fn vp8l_decode_alpha_fast(@core.Vp8lBitReader, @core.HuffTable, @core.HuffTable, Int32, Int32, FixedArray[Byte]) -> Int32
+
+pub fn vp8l_decode_multi_group(@core.Vp8lBitReader, Int32, Int32, Bool, Int32, Int32, FixedArray[UInt32], FixedArray[UInt32], Int32, Int32, FixedArray[UInt32], FixedArray[Int32], FixedArray[Int32]) -> Int32
+
+pub fn vp8l_decode_single_group(@core.Vp8lBitReader, Int32, Int32, Bool, Int32, Int32, FixedArray[UInt32], FixedArray[UInt32], @core.HuffTable, @core.HuffTable, @core.HuffTable, @core.HuffTable, @core.HuffTable) -> Int32
+
+pub fn vp8l_enc_apply_predictor(FixedArray[UInt32], FixedArray[UInt32], Int32, Int32, Int32, Int32, FixedArray[UInt32]) -> Unit
+
+pub fn vp8l_enc_pred_mode0_span(FixedArray[UInt32], FixedArray[UInt32], Int32, Int32, Int32) -> Unit
+
+pub fn vp8l_enc_pred_mode11_span(FixedArray[UInt32], FixedArray[UInt32], Int32, Int32, Int32, Int32) -> Unit
+
+pub fn vp8l_enc_pred_mode12_span(FixedArray[UInt32], FixedArray[UInt32], Int32, Int32, Int32, Int32) -> Unit
+
+pub fn vp8l_enc_pred_mode1_span(FixedArray[UInt32], FixedArray[UInt32], Int32, Int32, Int32) -> Unit
+
+pub fn vp8l_enc_pred_mode2_span(FixedArray[UInt32], FixedArray[UInt32], Int32, Int32, Int32, Int32) -> Unit
+
+pub fn vp8l_enc_pred_mode7_span(FixedArray[UInt32], FixedArray[UInt32], Int32, Int32, Int32, Int32) -> Unit
+
+pub fn vp8l_eval_pred_tile_costs(FixedArray[UInt32], Int32, Int32, Int32, Int32, Int32, Int32, Int32, FixedArray[Int32]) -> Unit
+
+pub fn vp8l_lz77_collect(FixedArray[UInt32], Int32, Int32, Int32, Bool, Int32, FixedArray[Int32], Int32, FixedArray[Int32], FixedArray[UInt32], FixedArray[Byte], FixedArray[Int32], FixedArray[UInt32], FixedArray[Int32], FixedArray[Int32], FixedArray[Int32], FixedArray[Int32], FixedArray[Int32], FixedArray[Int32], FixedArray[Int32]) -> Int32
+
+pub fn vp8l_rgb_to_argb(FixedArray[Byte], Int32, Bool, Int32, Int32, FixedArray[UInt32]) -> Bool
+
+pub fn vp8l_write_tokens(Int32, FixedArray[Int32], FixedArray[UInt32], FixedArray[Int32], FixedArray[Int32], FixedArray[Int32], FixedArray[UInt32], FixedArray[Int32], FixedArray[UInt32], FixedArray[Int32], FixedArray[UInt32], FixedArray[Int32], FixedArray[UInt32], FixedArray[Int32], FixedArray[UInt32], FixedArray[Byte], FixedArray[Int32], FixedArray[UInt64]) -> Unit
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

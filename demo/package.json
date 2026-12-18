@@ -1,0 +1,14 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "gen": "./gen.js",
+    "docker": "./docker/run.sh",
+    "dev": "bun run gen && moon run --target native ./gen/native",
+    "dev:cf": "bun run gen && bun gen/cf/dev.js",
+    "build": "bun run gen && moon build --target native --release --strip ./gen/native",
+    "build:cf": "bun run gen && bun gen/cf/dev.js --build",
+    "deploy:cf": "bun run gen && bun gen/cf/dist.js",
+    "test": "bun run gen && bun test ./test"
+  }
+}

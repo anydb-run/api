@@ -1,0 +1,51 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "anydb/api/uri"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn percent_decode(StringView, plus_as_space? : Bool) -> String raise UriError
+
+pub fn percent_encode(StringView) -> String
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub suberror UriError {
+  InvalidUri(String)
+  InvalidHostPort(String)
+  InvalidPercentEncoding(String)
+}
+pub fn UriError::message(Self) -> String
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct HostPort {
+  host : String
+  port : Int32?
+}
+pub fn HostPort::parse(StringView, default_port? : Int32) -> Self raise UriError
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Uri {
+  scheme : String
+  username : String?
+  password : String?
+  hosts : Array[HostPort]
+  path : String
+  query : Array[(String, String)]
+  fragment : String?
+}
+pub fn Uri::host(Self) -> String
+pub fn Uri::parse(StringView) -> Self raise UriError
+pub fn Uri::parse_peers(StringView) -> Self raise UriError
+pub fn Uri::port(Self, default~ : Int32) -> Int32
+pub fn Uri::query_all(Self, String) -> Array[String]
+pub fn Uri::query_bool(Self, String) -> Bool?
+pub fn Uri::query_get(Self, String) -> String?
+pub fn Uri::query_int(Self, String) -> Int32?
+
+// Type aliases
+
+// Traits

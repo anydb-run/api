@@ -1,0 +1,121 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "anydb/api/webp"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn decode(BytesView, layout? : PixelLayout) -> DecodedImage raise WebpError
+
+pub fn decode_rgb(BytesView) -> DecodedImage raise WebpError
+
+pub fn decode_rgba(BytesView) -> DecodedImage raise WebpError
+
+pub fn encode_rgb(BytesView, Int32, Int32, config? : EncodeConfig) -> Bytes raise WebpError
+
+pub fn encode_rgb_fixedarray(FixedArray[Byte], Int32, Int32, config? : EncodeConfig) -> Bytes raise WebpError
+
+pub fn encode_rgba(BytesView, Int32, Int32, config? : EncodeConfig) -> Bytes raise WebpError
+
+pub fn encode_rgba_fixedarray(FixedArray[Byte], Int32, Int32, config? : EncodeConfig) -> Bytes raise WebpError
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub suberror WebpError {
+  InvalidHeader
+  InvalidBitstream
+  InvalidDimensions
+  UnsupportedFeature
+  InvalidConfig
+  TruncatedInput
+}
+pub fn WebpError::message(Self) -> String
+
+// Types and methods
+pub struct AnimDecoder {
+  // private fields
+}
+pub fn AnimDecoder::AnimDecoder(BytesView, layout? : PixelLayout) -> Self raise WebpError
+pub fn AnimDecoder::frame_count(Self) -> Int32
+pub fn AnimDecoder::height(Self) -> Int32
+pub fn AnimDecoder::loop_count(Self) -> Int32
+pub fn AnimDecoder::next_frame(Self) -> DecodedFrame? raise WebpError
+pub fn AnimDecoder::reset(Self) -> Unit
+pub fn AnimDecoder::width(Self) -> Int32
+
+pub struct AnimEncoder {
+  // private fields
+}
+pub fn AnimEncoder::AnimEncoder(Int32, Int32, loop_count? : Int32, bg_color? : UInt32, minimize_size? : Bool, config? : EncodeConfig) -> Self raise WebpError
+pub fn AnimEncoder::add_frame(Self, BytesView, PixelLayout, Int32) -> Unit raise WebpError
+pub fn AnimEncoder::add_frame_fixedarray(Self, FixedArray[Byte], PixelLayout, Int32) -> Unit raise WebpError
+pub fn AnimEncoder::finalize(Self) -> Bytes raise WebpError
+
+#derive(Eq, @debug.Debug)
+pub struct AnimFrameInfo {
+  x : Int32
+  y : Int32
+  width : Int32
+  height : Int32
+  duration_ms : Int32
+  blend : Bool
+  dispose_bg : Bool
+  bitstream : BytesView
+}
+
+#derive(Eq, @debug.Debug)
+pub struct DecodedFrame {
+  duration_ms : Int32
+  pixels : Bytes
+}
+
+#derive(Eq, @debug.Debug)
+pub struct DecodedImage {
+  width : Int32
+  height : Int32
+  has_alpha : Bool
+  pixels : Bytes
+}
+
+pub struct Demuxer {
+  width : Int32
+  height : Int32
+  has_alpha : Bool
+  is_animated : Bool
+  loop_count : Int32
+  bg_color : UInt32
+  // private fields
+}
+pub fn Demuxer::Demuxer(BytesView) -> Self raise WebpError
+pub fn Demuxer::decode_frame_pixels(Self, Int32, PixelLayout) -> DecodedImage raise WebpError
+pub fn Demuxer::frame_count(Self) -> Int32
+pub fn Demuxer::frame_info(Self, Int32) -> AnimFrameInfo raise WebpError
+
+#derive(Eq, @debug.Debug)
+pub struct EncodeConfig {
+  quality : Int32
+  effort : Int32
+  lossless : Bool
+}
+pub fn EncodeConfig::default() -> Self
+pub fn EncodeConfig::lossless(effort? : Int32) -> Self
+pub fn EncodeConfig::lossy(quality? : Int32, effort? : Int32) -> Self
+pub impl Default for EncodeConfig
+
+#derive(Eq, @debug.Debug)
+pub(all) enum PixelLayout {
+  Rgb8
+  Rgba8
+}
+
+pub struct Vp8AnimEncoder {
+  // private fields
+}
+pub fn Vp8AnimEncoder::Vp8AnimEncoder(Int32, Int32, quality? : Int32, effort? : Int32, loop_count? : Int32, bg_color? : UInt32) -> Self raise WebpError
+pub fn Vp8AnimEncoder::add_frame_rgb_fixedarray(Self, FixedArray[Byte], Int32) -> Unit raise WebpError
+pub fn Vp8AnimEncoder::finalize(Self) -> Bytes raise WebpError
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,22 @@
+pkgtype(kind: "library")
+
+supported_targets = "native"
+
+import {
+  "anydb/api/x509",
+  "anydb/api/crypto/native" @primitives,
+  "moonbitlang/core/encoding/utf8",
+}
+
+options(
+  "native-stub": [
+    "handshake.c",
+    "identity.c",
+    "name.c",
+    "generate.c",
+    "record.c",
+    "source_files.c",
+    "source_pem.c",
+  ],
+  link: { "native": { "stub-cc-flags": "-O2" } },
+)

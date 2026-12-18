@@ -1,0 +1,14 @@
+pkgtype(kind: "library")
+
+supported_targets = "native+wasm+wasm-gc+js"
+
+import {
+  "anydb/api/hix/gen/model",
+}
+
+import {
+  "anydb/api/hix/gen/emit_js",
+  "anydb/api/hix/gen/emit_mbt",
+  "anydb/api/hix/gen/scan",
+  "anydb/api/hix/gen/schema",
+} for "test"

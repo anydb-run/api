@@ -1,0 +1,13 @@
+pkgtype(kind: "library")
+
+supported_targets = "native+wasm-gc"
+
+import {
+  "anydb/api/captcha" @cap_core,
+  "anydb/api/crypto",
+  "anydb/api/vk" @vk_client,
+}
+
+import {
+  "anydb/api/vk_proto",
+} for "test"

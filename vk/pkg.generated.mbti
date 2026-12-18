@@ -1,0 +1,405 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "anydb/api/vk"
+
+import {
+  "anydb/api/hio/trait",
+  "anydb/api/peer",
+  "anydb/api/vk_proto",
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub async fn[E : Executor] append(E, &@vk_proto.ToArg, &@vk_proto.ToArg) -> Int64 raise VkError
+
+pub async fn[E : Executor, T : @vk_proto.FromResp] cmd_as(E, Array[&@vk_proto.ToArg]) -> T raise VkError
+
+pub async fn[E : Executor] dbsize(E) -> Int64 raise VkError
+
+pub async fn[E : Executor] decr(E, &@vk_proto.ToArg) -> Int64 raise VkError
+
+pub async fn[E : Executor] decrby(E, &@vk_proto.ToArg, Int64) -> Int64 raise VkError
+
+pub async fn[E : Executor, K : @vk_proto.ToArg] del(E, ArrayView[K]) -> Int64 raise VkError
+
+pub async fn[E : Executor] del_one(E, &@vk_proto.ToArg) -> Bool raise VkError
+
+pub async fn[E : Executor] echo(E, &@vk_proto.ToArg) -> String raise VkError
+
+pub async fn[E : Executor] eval_ro(E, String, keys? : Array[&@vk_proto.ToArg], args? : Array[&@vk_proto.ToArg]) -> @vk_proto.Resp raise VkError
+
+pub async fn[E : Executor] eval_script(E, String, keys? : Array[&@vk_proto.ToArg], args? : Array[&@vk_proto.ToArg]) -> @vk_proto.Resp raise VkError
+
+pub async fn[E : Executor] evalsha(E, String, keys? : Array[&@vk_proto.ToArg], args? : Array[&@vk_proto.ToArg]) -> @vk_proto.Resp raise VkError
+
+pub async fn[E : Executor] evalsha_ro(E, String, keys? : Array[&@vk_proto.ToArg], args? : Array[&@vk_proto.ToArg]) -> @vk_proto.Resp raise VkError
+
+pub async fn[E : Executor, K : @vk_proto.ToArg] exists(E, ArrayView[K]) -> Int64 raise VkError
+
+pub async fn[E : Executor] expire(E, &@vk_proto.ToArg, Int64) -> Bool raise VkError
+
+pub async fn[E : Executor] geoadd(E, &@vk_proto.ToArg, Array[(Double, Double, &@vk_proto.ToArg)]) -> Int64 raise VkError
+
+pub async fn[E : Executor] geodist(E, &@vk_proto.ToArg, &@vk_proto.ToArg, &@vk_proto.ToArg, unit? : String) -> Double? raise VkError
+
+pub async fn[E : Executor] geopos(E, &@vk_proto.ToArg, Array[&@vk_proto.ToArg]) -> Array[(Double, Double)?] raise VkError
+
+pub async fn[E : Executor] geosearch(E, &@vk_proto.ToArg, lon~ : Double, lat~ : Double, radius~ : Double, unit? : String, asc? : Bool, count? : Int64?) -> Array[String] raise VkError
+
+pub async fn[E : Executor, T : @vk_proto.FromResp] get(E, &@vk_proto.ToArg) -> T? raise VkError
+
+pub async fn[E : Executor, T : @vk_proto.FromResp] getdel(E, &@vk_proto.ToArg) -> T? raise VkError
+
+pub async fn[E : Executor, F : @vk_proto.ToArg] hdel(E, &@vk_proto.ToArg, ArrayView[F]) -> Int64 raise VkError
+
+pub async fn[E : Executor] hexists(E, &@vk_proto.ToArg, &@vk_proto.ToArg) -> Bool raise VkError
+
+pub async fn[E : Executor, T : @vk_proto.FromResp] hget(E, &@vk_proto.ToArg, &@vk_proto.ToArg) -> T? raise VkError
+
+pub async fn[E : Executor, K : @vk_proto.FromResp + Hash + Eq, V : @vk_proto.FromResp] hgetall(E, &@vk_proto.ToArg) -> Map[K, V] raise VkError
+
+pub async fn[E : Executor] hincrby(E, &@vk_proto.ToArg, &@vk_proto.ToArg, Int64) -> Int64 raise VkError
+
+pub async fn[E : Executor, T : @vk_proto.FromResp] hkeys(E, &@vk_proto.ToArg) -> Array[T] raise VkError
+
+pub async fn[E : Executor] hlen(E, &@vk_proto.ToArg) -> Int64 raise VkError
+
+pub async fn[E : Executor, F : @vk_proto.ToArg, T : @vk_proto.FromResp] hmget(E, &@vk_proto.ToArg, ArrayView[F]) -> Array[T?] raise VkError
+
+pub async fn[E : Executor, K : @vk_proto.FromResp + Hash + Eq, V : @vk_proto.FromResp] hscan(E, &@vk_proto.ToArg, &@vk_proto.ToArg, pattern? : &@vk_proto.ToArg?, count? : Int64?) -> (String, Map[K, V]) raise VkError
+
+pub async fn[E : Executor, K : @vk_proto.FromResp + Hash + Eq, V : @vk_proto.FromResp] hscan_all(E, &@vk_proto.ToArg, pattern? : &@vk_proto.ToArg?, count? : Int64?) -> Map[K, V] raise VkError
+
+pub async fn[E : Executor, F : @vk_proto.ToArg, V : @vk_proto.ToArg] hset(E, &@vk_proto.ToArg, ArrayView[(F, V)]) -> Int64 raise VkError
+
+pub async fn[E : Executor] hset_one(E, &@vk_proto.ToArg, &@vk_proto.ToArg, &@vk_proto.ToArg) -> Bool raise VkError
+
+pub async fn[E : Executor, T : @vk_proto.FromResp] hvals(E, &@vk_proto.ToArg) -> Array[T] raise VkError
+
+pub async fn[E : Executor] incr(E, &@vk_proto.ToArg) -> Int64 raise VkError
+
+pub async fn[E : Executor] incrby(E, &@vk_proto.ToArg, Int64) -> Int64 raise VkError
+
+pub async fn[E : Executor] info(E, section? : String?) -> String raise VkError
+
+pub async fn[E : Executor] key_type(E, &@vk_proto.ToArg) -> String raise VkError
+
+pub async fn[E : Executor, T : @vk_proto.FromResp] lindex(E, &@vk_proto.ToArg, Int64) -> T? raise VkError
+
+pub async fn[E : Executor] llen(E, &@vk_proto.ToArg) -> Int64 raise VkError
+
+pub async fn[E : Executor, T : @vk_proto.FromResp] lpop(E, &@vk_proto.ToArg) -> T? raise VkError
+
+pub async fn[E : Executor, V : @vk_proto.ToArg] lpush(E, &@vk_proto.ToArg, ArrayView[V]) -> Int64 raise VkError
+
+pub async fn[E : Executor, T : @vk_proto.FromResp] lrange(E, &@vk_proto.ToArg, Int64, Int64) -> Array[T] raise VkError
+
+pub async fn[E : Executor] ltrim(E, &@vk_proto.ToArg, Int64, Int64) -> Bool raise VkError
+
+pub async fn[E : Executor, K : @vk_proto.ToArg, T : @vk_proto.FromResp] mget(E, ArrayView[K]) -> Array[T?] raise VkError
+
+pub async fn[E : Executor, K : @vk_proto.ToArg, V : @vk_proto.ToArg] mset(E, ArrayView[(K, V)]) -> Bool raise VkError
+
+pub async fn[E : Executor] persist(E, &@vk_proto.ToArg) -> Bool raise VkError
+
+pub async fn[E : Executor] pexpire(E, &@vk_proto.ToArg, Int64) -> Bool raise VkError
+
+pub async fn[E : Executor] ping(E) -> String raise VkError
+
+pub async fn[E : Executor] pttl(E, &@vk_proto.ToArg) -> Int64 raise VkError
+
+pub async fn[E : Executor] rename(E, &@vk_proto.ToArg, &@vk_proto.ToArg) -> Bool raise VkError
+
+pub async fn[E : Executor, T : @vk_proto.FromResp] rpop(E, &@vk_proto.ToArg) -> T? raise VkError
+
+pub async fn[E : Executor, V : @vk_proto.ToArg] rpush(E, &@vk_proto.ToArg, ArrayView[V]) -> Int64 raise VkError
+
+pub async fn[E : Executor, M : @vk_proto.ToArg] sadd(E, &@vk_proto.ToArg, ArrayView[M]) -> Int64 raise VkError
+
+pub async fn[E : Executor, T : @vk_proto.FromResp] scan(E, &@vk_proto.ToArg, pattern? : &@vk_proto.ToArg?, count? : Int64?, key_type? : String?) -> (String, Array[T]) raise VkError
+
+pub async fn[E : Executor, T : @vk_proto.FromResp] scan_all(E, pattern? : &@vk_proto.ToArg?, count? : Int64?, key_type? : String?) -> Array[T] raise VkError
+
+pub async fn[E : Executor] scard(E, &@vk_proto.ToArg) -> Int64 raise VkError
+
+pub async fn[E : Executor] script_load(E, String) -> String raise VkError
+
+pub async fn[E : Executor] server_version(E) -> String raise VkError
+
+pub async fn[E : Executor, T : @vk_proto.FromResp] set(E, &@vk_proto.ToArg, &@vk_proto.ToArg, ex? : Int64?, px? : Int64?, nx? : Bool, xx? : Bool, keep_ttl? : Bool, get? : Bool) -> T? raise VkError
+
+pub async fn[E : Executor] set_ok(E, &@vk_proto.ToArg, &@vk_proto.ToArg, ex? : Int64?, px? : Int64?, nx? : Bool, xx? : Bool, keep_ttl? : Bool) -> Bool raise VkError
+
+pub async fn[E : Executor] setnx(E, &@vk_proto.ToArg, &@vk_proto.ToArg) -> Bool raise VkError
+
+pub async fn[E : Executor] sismember(E, &@vk_proto.ToArg, &@vk_proto.ToArg) -> Bool raise VkError
+
+pub async fn[E : Executor, T : @vk_proto.FromResp] smembers(E, &@vk_proto.ToArg) -> Array[T] raise VkError
+
+pub async fn[E : Executor, T : @vk_proto.FromResp] spop(E, &@vk_proto.ToArg) -> T? raise VkError
+
+pub async fn[E : Executor, M : @vk_proto.ToArg] srem(E, &@vk_proto.ToArg, ArrayView[M]) -> Int64 raise VkError
+
+pub async fn[E : Executor, T : @vk_proto.FromResp] sscan(E, &@vk_proto.ToArg, &@vk_proto.ToArg, pattern? : &@vk_proto.ToArg?, count? : Int64?) -> (String, Array[T]) raise VkError
+
+pub async fn[E : Executor, T : @vk_proto.FromResp] sscan_all(E, &@vk_proto.ToArg, pattern? : &@vk_proto.ToArg?, count? : Int64?) -> Array[T] raise VkError
+
+pub async fn[E : Executor] strlen(E, &@vk_proto.ToArg) -> Int64 raise VkError
+
+pub async fn[E : Executor] ttl(E, &@vk_proto.ToArg) -> Int64 raise VkError
+
+pub async fn[E : Executor, K : @vk_proto.ToArg] unlink(E, ArrayView[K]) -> Int64 raise VkError
+
+pub async fn[T] with_client(Config, async (Client) -> T) -> T
+
+pub async fn[T] with_cluster(ClusterConfig, async (Cluster) -> T) -> T
+
+pub async fn[T] with_peer(PeerConfig, async (PeerClient) -> T) -> T
+
+pub async fn[T] with_sentinel(SentinelConfig, async (Sentinel) -> T) -> T
+
+pub async fn[T] with_url(StringView, async (PeerClient) -> T) -> T
+
+pub async fn[E : Executor] xack(E, &@vk_proto.ToArg, String, Array[String]) -> Int64 raise VkError
+
+pub async fn[E : Executor] xadd(E, &@vk_proto.ToArg, Array[(&@vk_proto.ToArg, Bytes)], id? : String, max_len? : Int64?, approximate? : Bool) -> String raise VkError
+
+pub async fn[E : Executor] xdel(E, &@vk_proto.ToArg, Array[String]) -> Int64 raise VkError
+
+pub async fn[E : Executor] xgroup_create(E, &@vk_proto.ToArg, String, id? : String, mkstream? : Bool) -> Bool raise VkError
+
+pub async fn[E : Executor] xlen(E, &@vk_proto.ToArg) -> Int64 raise VkError
+
+pub async fn[E : Executor] xrange(E, &@vk_proto.ToArg, start? : String, stop? : String, count? : Int64?) -> Array[StreamEntry] raise VkError
+
+pub async fn[E : Executor] xread(E, Array[(String, String)], count? : Int64?, block_ms? : Int64?) -> Map[String, Array[StreamEntry]] raise VkError
+
+pub async fn[E : Executor] xreadgroup(E, String, String, Array[(String, String)], count? : Int64?, block_ms? : Int64?, noack? : Bool) -> Map[String, Array[StreamEntry]] raise VkError
+
+pub async fn[E : Executor, M : @vk_proto.ToArg] zadd(E, &@vk_proto.ToArg, ArrayView[(Double, M)]) -> Int64 raise VkError
+
+pub async fn[E : Executor] zcard(E, &@vk_proto.ToArg) -> Int64 raise VkError
+
+pub async fn[E : Executor] zcount(E, &@vk_proto.ToArg, &@vk_proto.ToArg, &@vk_proto.ToArg) -> Int64 raise VkError
+
+pub async fn[E : Executor] zincrby(E, &@vk_proto.ToArg, Double, &@vk_proto.ToArg) -> Double raise VkError
+
+pub async fn[E : Executor, T : @vk_proto.FromResp] zrange(E, &@vk_proto.ToArg, Int64, Int64) -> Array[T] raise VkError
+
+pub async fn[E : Executor, T : @vk_proto.FromResp] zrange_with_scores(E, &@vk_proto.ToArg, Int64, Int64) -> Array[(T, Double)] raise VkError
+
+pub async fn[E : Executor] zrank(E, &@vk_proto.ToArg, &@vk_proto.ToArg) -> Int64? raise VkError
+
+pub async fn[E : Executor, M : @vk_proto.ToArg] zrem(E, &@vk_proto.ToArg, ArrayView[M]) -> Int64 raise VkError
+
+pub async fn[E : Executor, T : @vk_proto.FromResp] zrevrange(E, &@vk_proto.ToArg, Int64, Int64) -> Array[T] raise VkError
+
+pub async fn[E : Executor, T : @vk_proto.FromResp] zscan(E, &@vk_proto.ToArg, &@vk_proto.ToArg, pattern? : &@vk_proto.ToArg?, count? : Int64?) -> (String, Array[(T, Double)]) raise VkError
+
+pub async fn[E : Executor, T : @vk_proto.FromResp] zscan_all(E, &@vk_proto.ToArg, pattern? : &@vk_proto.ToArg?, count? : Int64?) -> Array[(T, Double)] raise VkError
+
+pub async fn[E : Executor] zscore(E, &@vk_proto.ToArg, &@vk_proto.ToArg) -> Double? raise VkError
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror VkError {
+  Transport(String)
+  Protocol(String)
+  Server(String)
+  Decode(String)
+  Timeout
+  Closed
+}
+pub fn VkError::is_transport(Self) -> Bool
+pub fn VkError::message(Self) -> String
+
+// Types and methods
+pub struct Client {
+  // private fields
+}
+pub fn Client::auto_pipeline_enabled(Self) -> Bool
+pub fn Client::close(Self) -> Unit
+pub async fn Client::cmd(Self, Array[&@vk_proto.ToArg]) -> @vk_proto.Resp raise VkError
+pub async fn Client::connect(Config) -> Self raise VkError
+pub async fn Client::connect_with(&@trait.Transport, Config) -> Self raise VkError
+pub fn Client::flush_count(Self) -> Int64
+pub fn Client::is_closed(Self) -> Bool
+pub async fn Client::next_push(Self) -> @vk_proto.Resp raise VkError
+pub async fn Client::pipeline(Self, Array[Array[&@vk_proto.ToArg]]) -> Array[@vk_proto.Resp] raise VkError
+pub fn Client::try_next_push(Self) -> @vk_proto.Resp?
+pub async fn Client::tx_batch(Self, Array[Array[&@vk_proto.ToArg]]) -> Array[@vk_proto.Resp]? raise VkError
+pub async fn Client::with_tx(Self, async (Tx) -> Unit) -> Array[@vk_proto.Resp]?
+pub impl Executor for Client
+
+pub struct Cluster {
+  // private fields
+}
+pub fn Cluster::close(Self) -> Unit
+pub async fn Cluster::cmd(Self, Array[&@vk_proto.ToArg]) -> @vk_proto.Resp raise VkError
+pub async fn Cluster::cmd_for_key(Self, String, Array[&@vk_proto.ToArg]) -> @vk_proto.Resp raise VkError
+pub async fn Cluster::cmd_for_key_bytes(Self, BytesView, Array[&@vk_proto.ToArg]) -> @vk_proto.Resp raise VkError
+pub async fn Cluster::connect(ClusterConfig) -> Self raise VkError
+pub fn Cluster::is_closed(Self) -> Bool
+pub async fn Cluster::mget(Self, Array[String]) -> Array[String?] raise VkError
+pub async fn Cluster::mget_bytes(Self, Array[Bytes]) -> Array[Bytes?] raise VkError
+pub fn Cluster::node_count(Self) -> Int32
+pub async fn Cluster::pipeline(Self, Array[Array[&@vk_proto.ToArg]]) -> Array[@vk_proto.Resp] raise VkError
+pub async fn Cluster::pipeline_by_key(Self, Array[(String, Array[&@vk_proto.ToArg])]) -> Array[@vk_proto.Resp] raise VkError
+pub async fn Cluster::pipeline_by_key_bytes(Self, Array[(Bytes, Array[&@vk_proto.ToArg])]) -> Array[@vk_proto.Resp] raise VkError
+pub async fn Cluster::refresh_slots(Self) -> Unit raise VkError
+pub fn Cluster::slot_node(Self, Int32) -> (String, Int32)?
+pub async fn Cluster::tx_batch_for_key(Self, &@vk_proto.ToArg, Array[Array[&@vk_proto.ToArg]]) -> Array[@vk_proto.Resp]? raise VkError
+pub impl Executor for Cluster
+
+pub struct ClusterConfig {
+  seeds : Array[@peer.Peer]
+  max_redirections : Int32
+  read_mode : ClusterReadMode
+  on_redirect : ((Bool, Int32, String) -> Unit)?
+  node : Config
+}
+pub fn ClusterConfig::ClusterConfig(Array[@peer.Peer], node? : Config, max_redirections? : Int32, read_mode? : ClusterReadMode, on_redirect? : ((Bool, Int32, String) -> Unit)?) -> Self
+pub fn ClusterConfig::from_seeds(Array[String], node? : Config, max_redirections? : Int32, read_mode? : ClusterReadMode, on_redirect? : ((Bool, Int32, String) -> Unit)?) -> Self raise VkError
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ClusterReadMode {
+  PrimaryOnly
+  PreferReplica
+  ReplicaOnly
+}
+
+pub struct Config {
+  host : String
+  port : Int32
+  username : String?
+  password : String?
+  database : Int32?
+  client_name : String?
+  tls : @trait.TlsMode
+  tls_config : @trait.TlsConfig
+  connect_timeout_ms : Int32
+  cmd_timeout_ms : Int32
+  auto_pipeline : Bool
+  auto_pipeline_limit : Int32
+  on_cmd : ((String, Int64, Bool) -> Unit)?
+  dialer : &@trait.Dialer?
+}
+pub fn Config::Config(String, port? : Int32, username? : String?, password? : String?, database? : Int32?, client_name? : String?, tls? : @trait.TlsMode, tls_config? : @trait.TlsConfig, connect_timeout_ms? : Int32, cmd_timeout_ms? : Int32, auto_pipeline? : Bool, auto_pipeline_limit? : Int32, on_cmd? : ((String, Int64, Bool) -> Unit)?, dialer? : &@trait.Dialer?) -> Self
+pub fn Config::default() -> Self
+pub fn Config::from_url(StringView, on_cmd? : ((String, Int64, Bool) -> Unit)?) -> Self raise VkError
+
+pub struct PeerClient {
+  // private fields
+}
+pub fn PeerClient::active_peer(Self) -> @peer.Peer?
+pub fn PeerClient::close(Self) -> Unit
+pub async fn PeerClient::cmd(Self, Array[&@vk_proto.ToArg]) -> @vk_proto.Resp raise VkError
+pub async fn PeerClient::connect(PeerConfig) -> Self raise VkError
+pub fn PeerClient::is_closed(Self) -> Bool
+pub async fn PeerClient::pipeline(Self, Array[Array[&@vk_proto.ToArg]]) -> Array[@vk_proto.Resp] raise VkError
+pub async fn PeerClient::reconnect(Self) -> Unit raise VkError
+pub async fn PeerClient::tx_batch(Self, Array[Array[&@vk_proto.ToArg]]) -> Array[@vk_proto.Resp]? raise VkError
+pub async fn PeerClient::with_tx(Self, async (Tx) -> Unit) -> Array[@vk_proto.Resp]?
+pub impl Executor for PeerClient
+
+pub struct PeerConfig {
+  peers : Array[@peer.Peer]
+  balance : @peer.Balance
+  base_cooldown_ms : Int32
+  max_cooldown_ms : Int32
+  hedge_ms : Int32
+  node : Config
+}
+pub fn PeerConfig::PeerConfig(Array[@peer.Peer], node? : Config, balance? : @peer.Balance, base_cooldown_ms? : Int32, max_cooldown_ms? : Int32, hedge_ms? : Int32) -> Self
+pub fn PeerConfig::from_hosts(Array[String], node? : Config, balance? : @peer.Balance, base_cooldown_ms? : Int32, max_cooldown_ms? : Int32, hedge_ms? : Int32) -> Self raise VkError
+pub fn PeerConfig::from_url(StringView) -> Self raise VkError
+
+pub struct PubSub {
+  // private fields
+}
+pub fn PubSub::close(Self) -> Unit
+pub async fn PubSub::connect(Config, auto_reconnect? : Bool) -> Self raise VkError
+pub async fn PubSub::connect_with(&@trait.Transport, Config, auto_reconnect? : Bool) -> Self raise VkError
+pub fn PubSub::is_closed(Self) -> Bool
+pub async fn PubSub::next_message(Self) -> PubSubMessage raise VkError
+pub async fn PubSub::psubscribe(Self, Array[String]) -> Unit raise VkError
+pub async fn PubSub::psubscribe_bytes(Self, Array[Bytes]) -> Unit raise VkError
+pub async fn PubSub::punsubscribe(Self, Array[String]) -> Unit raise VkError
+pub async fn PubSub::punsubscribe_bytes(Self, Array[Bytes]) -> Unit raise VkError
+pub async fn PubSub::ssubscribe(Self, Array[String]) -> Unit raise VkError
+pub async fn PubSub::ssubscribe_bytes(Self, Array[Bytes]) -> Unit raise VkError
+pub async fn PubSub::subscribe(Self, Array[String]) -> Unit raise VkError
+pub async fn PubSub::subscribe_bytes(Self, Array[Bytes]) -> Unit raise VkError
+pub async fn PubSub::sunsubscribe(Self, Array[String]) -> Unit raise VkError
+pub async fn PubSub::sunsubscribe_bytes(Self, Array[Bytes]) -> Unit raise VkError
+pub async fn PubSub::unsubscribe(Self, Array[String]) -> Unit raise VkError
+pub async fn PubSub::unsubscribe_bytes(Self, Array[Bytes]) -> Unit raise VkError
+
+#derive(Eq, @debug.Debug)
+pub struct PubSubMessage {
+  channel : Bytes
+  pattern : Bytes?
+  payload : Bytes
+}
+pub fn PubSubMessage::channel_text(Self) -> String
+pub fn PubSubMessage::pattern_text(Self) -> String?
+pub fn PubSubMessage::payload_text(Self) -> String
+
+pub struct Script {
+  // private fields
+}
+pub fn Script::Script(String) -> Self
+pub async fn[E : Executor] Script::invoke(Self, E, keys? : Array[&@vk_proto.ToArg], args? : Array[&@vk_proto.ToArg], read_only? : Bool) -> @vk_proto.Resp raise VkError
+
+pub struct Sentinel {
+  // private fields
+}
+pub fn Sentinel::active_addr(Self) -> String?
+pub fn Sentinel::close(Self) -> Unit
+pub async fn Sentinel::cmd(Self, Array[&@vk_proto.ToArg]) -> @vk_proto.Resp raise VkError
+pub async fn Sentinel::connect(SentinelConfig) -> Self raise VkError
+pub fn Sentinel::is_closed(Self) -> Bool
+pub async fn Sentinel::pipeline(Self, Array[Array[&@vk_proto.ToArg]]) -> Array[@vk_proto.Resp] raise VkError
+pub async fn Sentinel::refresh(Self) -> Unit raise VkError
+pub async fn Sentinel::tx_batch(Self, Array[Array[&@vk_proto.ToArg]]) -> Array[@vk_proto.Resp]? raise VkError
+pub async fn Sentinel::watch_failover(Self, on_switch? : ((String, String) -> Unit)?) -> Unit noraise
+pub async fn Sentinel::with_tx(Self, async (Tx) -> Unit) -> Array[@vk_proto.Resp]?
+pub impl Executor for Sentinel
+
+pub struct SentinelConfig {
+  sentinels : Array[@peer.Peer]
+  master_name : String
+  role : SentinelRole
+  sentinel_username : String?
+  sentinel_password : String?
+  fallback_to_primary : Bool
+  node : Config
+}
+pub fn SentinelConfig::SentinelConfig(Array[@peer.Peer], master_name~ : String, role? : SentinelRole, sentinel_username? : String?, sentinel_password? : String?, fallback_to_primary? : Bool, node? : Config) -> Self
+pub fn SentinelConfig::from_sentinels(Array[String], master_name~ : String, role? : SentinelRole, sentinel_username? : String?, sentinel_password? : String?, fallback_to_primary? : Bool, node? : Config) -> Self raise VkError
+
+#derive(Eq, @debug.Debug)
+pub(all) enum SentinelRole {
+  Primary
+  Replica
+}
+
+#derive(Eq, @debug.Debug)
+pub struct StreamEntry {
+  id : String
+  fields : Array[(Bytes, Bytes)]
+}
+
+pub struct Tx {
+  // private fields
+}
+pub async fn Tx::cmd(Self, Array[&@vk_proto.ToArg]) -> @vk_proto.Resp raise VkError
+pub async fn Tx::pipeline(Self, Array[Array[&@vk_proto.ToArg]]) -> Array[@vk_proto.Resp] raise VkError
+pub impl Executor for Tx
+
+// Type aliases
+
+// Traits
+pub(open) trait Executor {
+  async fn cmd(Self, Array[&@vk_proto.ToArg]) -> @vk_proto.Resp raise VkError
+  async fn pipeline(Self, Array[Array[&@vk_proto.ToArg]]) -> Array[@vk_proto.Resp] raise VkError
+}

@@ -1,0 +1,42 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "anydb/api/hio/http/h1"
+
+import {
+  "anydb/api/hio/exec",
+  "anydb/api/hio/http/srv",
+  "anydb/api/hio/trait",
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub const DEFAULT_HEAD_TIMEOUT_MS : Int32 = 10000
+
+pub const DEFAULT_MAX_BODY_LEN : Int32 = 16777216
+
+pub const DEFAULT_MAX_HEADER_CNT : Int32 = 100
+
+pub const DEFAULT_MAX_HEAD_LEN : Int32 = 16384
+
+pub const DEFAULT_READ_TIMEOUT_MS : Int32 = 30000
+
+pub async fn serve_conn(&@trait.Transport, String, &@srv.Service, cfg? : H1Config, is_draining? : () -> Bool, drain_cond? : @exec.Cond, env? : (String) -> String?, on_req_start? : () -> Unit, on_req_end? : () -> Unit) -> Unit
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct H1Config {
+  max_head_len : Int32
+  max_header_cnt : Int32
+  max_body_len : Int32
+  keep_alive : Bool
+  head_timeout_ms : Int32
+  read_timeout_ms : Int32
+  emit_date : Bool
+}
+pub fn H1Config::default() -> Self
+pub impl Default for H1Config
+
+// Type aliases
+
+// Traits

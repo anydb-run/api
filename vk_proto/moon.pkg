@@ -1,0 +1,11 @@
+pkgtype(kind: "library")
+
+supported_targets = "native+wasm+wasm-gc+js"
+
+import {
+  "anydb/api/buf",
+  "anydb/api/crc",
+  "moonbitlang/core/encoding/utf8",
+  "moonbitlang/core/hashset",
+  "moonbitlang/core/string",
+}

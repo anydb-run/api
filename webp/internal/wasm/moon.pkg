@@ -1,0 +1,11 @@
+supported_targets = "wasm+wasm-gc"
+
+import {
+  "moonbitlang/core/simd",
+  "anydb/api/webp/internal/core",
+  "anydb/api/webp/internal/portable",
+}
+
+options(
+  "allow-experimental-packages": [ "moonbitlang/core/simd" ],
+)

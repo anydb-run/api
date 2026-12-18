@@ -1,0 +1,18 @@
+pkgtype(kind: "executable")
+
+supported_targets = "native"
+
+import {
+  "anydb/api/hix/gen/emit_js",
+  "anydb/api/hix/gen/emit_mbt",
+  "anydb/api/hix/gen/emit_site",
+  "anydb/api/hix/gen/model",
+  "anydb/api/hix/gen/scan",
+  "anydb/api/hix/gen/schema",
+  "moonbitlang/core/async/fs",
+  "moonbitlang/core/env",
+}
+
+options(
+  "allow-experimental-packages": true,
+)

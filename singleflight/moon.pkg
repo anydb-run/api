@@ -1,0 +1,15 @@
+pkgtype(kind: "library")
+
+supported_targets = "native+wasm+wasm-gc+js"
+
+import {
+  "anydb/api/hio/exec",
+}
+
+import {
+  "anydb/api/hio/exec",
+} for "test"
+
+options(
+  "allow-experimental-packages": true,
+)

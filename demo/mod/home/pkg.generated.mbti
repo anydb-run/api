@@ -1,0 +1,23 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "anydb/api/demo/mod/home"
+
+import {
+  "anydb/api/hix/core",
+}
+
+// Values
+pub const STATE_FOUND : Byte = b'\x00'
+
+pub const STATE_NOT_CONFIGURED : Byte = b'\x01'
+
+pub const STATE_UNAVAILABLE : Byte = b'\x02'
+
+pub async fn versions(@core.Ctx, UInt32) -> (Byte, String, Byte, String)
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

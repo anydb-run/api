@@ -1,0 +1,9 @@
+import {
+  "anydb/api/bench" @bench_util,
+  "anydb/api/rand",
+  "moonbitlang/core/random",
+}
+
+pkgtype(kind: "executable")
+
+supported_targets = "native+wasm+wasm-gc+js"

@@ -1,0 +1,993 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "anydb/icode_bench"
+
+import {
+  "anydb/icode/lib",
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+  "moonbitlang/protobuf",
+}
+
+// Values
+pub fn gen_logs(Int32) -> Logs
+
+pub fn gen_mesh(Int32) -> Mesh
+
+pub fn gen_mk48(Int32) -> Updates
+
+pub fn gen_players(Int32) -> Players
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub struct Abilities {
+  walk_speed : Float
+  fly_speed : Float
+  may_fly : Bool
+  flying : Bool
+  invulnerable : Bool
+  may_build : Bool
+  instabuild : Bool
+}
+pub fn Abilities::icode_decode(Bytes, limit? : Int32) -> Self raise @lib.IcodeError
+pub fn Abilities::icode_encode(Self) -> Bytes
+pub impl @lib.Decode for Abilities
+pub impl @lib.Encode for Abilities
+pub impl Default for Abilities
+pub impl @json.FromJson for Abilities
+pub impl @json.ToJson for Abilities
+pub impl @protobuf.Read for Abilities
+pub impl @protobuf.Sized for Abilities
+pub impl @protobuf.Write for Abilities
+
+pub struct AbilitiesDec {
+  // private fields
+}
+pub fn AbilitiesDec::decode(Self) -> Abilities
+pub fn AbilitiesDec::new() -> Self
+pub fn AbilitiesDec::populate(Self, @lib.In, Int32) -> Unit raise @lib.IcodeError
+pub fn AbilitiesDec::validate(Self) -> Unit raise @lib.IcodeError
+
+pub struct AbilitiesEnc {
+  // private fields
+}
+pub fn AbilitiesEnc::collect(Self, @lib.Out) -> Unit
+pub fn AbilitiesEnc::encode(Self, Abilities) -> Unit
+pub fn AbilitiesEnc::encode_arr(Self, Array[Abilities]) -> Unit
+pub fn AbilitiesEnc::new() -> Self
+pub fn AbilitiesEnc::reserve(Self, Int32) -> Unit
+
+#derive(Eq, @debug.Debug)
+pub struct Address {
+  x0 : Byte
+  x1 : Byte
+  x2 : Byte
+  x3 : Byte
+}
+pub fn Address::icode_decode(Bytes, limit? : Int32) -> Self raise @lib.IcodeError
+pub fn Address::icode_encode(Self) -> Bytes
+pub impl @lib.Decode for Address
+pub impl @lib.Encode for Address
+pub impl Default for Address
+pub impl @json.FromJson for Address
+pub impl @json.ToJson for Address
+pub impl @protobuf.Read for Address
+pub impl @protobuf.Sized for Address
+pub impl @protobuf.Write for Address
+
+pub struct AddressDec {
+  // private fields
+}
+pub fn AddressDec::decode(Self) -> Address
+pub fn AddressDec::new() -> Self
+pub fn AddressDec::populate(Self, @lib.In, Int32) -> Unit raise @lib.IcodeError
+pub fn AddressDec::validate(Self) -> Unit raise @lib.IcodeError
+
+pub struct AddressEnc {
+  // private fields
+}
+pub fn AddressEnc::collect(Self, @lib.Out) -> Unit
+pub fn AddressEnc::encode(Self, Address) -> Unit
+pub fn AddressEnc::encode_arr(Self, Array[Address]) -> Unit
+pub fn AddressEnc::new() -> Self
+pub fn AddressEnc::reserve(Self, Int32) -> Unit
+
+#derive(Eq, @debug.Debug)
+pub enum Color {
+  Red
+  Green
+  Blue
+}
+pub fn Color::icode_decode(Bytes, limit? : Int32) -> Self raise @lib.IcodeError
+pub fn Color::icode_encode(Self) -> Bytes
+pub impl @lib.Decode for Color
+pub impl @lib.Encode for Color
+
+pub struct ColorDec {
+  // private fields
+}
+pub fn ColorDec::decode(Self) -> Color
+pub fn ColorDec::new() -> Self
+pub fn ColorDec::populate(Self, @lib.In, Int32) -> Unit raise @lib.IcodeError
+pub fn ColorDec::validate(Self) -> Unit raise @lib.IcodeError
+
+pub struct ColorEnc {
+  // private fields
+}
+pub fn ColorEnc::collect(Self, @lib.Out) -> Unit
+pub fn ColorEnc::encode(Self, Color) -> Unit
+pub fn ColorEnc::new() -> Self
+pub fn ColorEnc::reserve(Self, Int32) -> Unit
+
+#derive(Eq, @debug.Debug)
+pub struct Contact {
+  damage : Byte
+  entity_id : UInt32
+  entity_type : EntityType?
+  guidance : Guidance
+  player_id : UInt16?
+  reloads : Array[Bool]
+  transform : Transform
+  turret_angles : Array[UInt16]
+}
+pub fn Contact::icode_decode(Bytes, limit? : Int32) -> Self raise @lib.IcodeError
+pub fn Contact::icode_encode(Self) -> Bytes
+pub impl @lib.Decode for Contact
+pub impl @lib.Encode for Contact
+pub impl Default for Contact
+pub impl @json.FromJson for Contact
+pub impl @json.ToJson for Contact
+pub impl @protobuf.Read for Contact
+pub impl @protobuf.Sized for Contact
+pub impl @protobuf.Write for Contact
+
+pub struct ContactDec {
+  // private fields
+}
+pub fn ContactDec::decode(Self) -> Contact
+pub fn ContactDec::new() -> Self
+pub fn ContactDec::populate(Self, @lib.In, Int32) -> Unit raise @lib.IcodeError
+pub fn ContactDec::validate(Self) -> Unit raise @lib.IcodeError
+
+pub struct ContactEnc {
+  // private fields
+}
+pub fn ContactEnc::collect(Self, @lib.Out) -> Unit
+pub fn ContactEnc::encode(Self, Contact) -> Unit
+pub fn ContactEnc::encode_arr(Self, Array[Contact]) -> Unit
+pub fn ContactEnc::new() -> Self
+pub fn ContactEnc::reserve(Self, Int32) -> Unit
+
+#derive(Eq, @debug.Debug)
+pub struct Entity {
+  id : String
+  pos : (Double, Double, Double)
+  motion : (Double, Double, Double)
+  rotation : (Float, Float)
+  fall_distance : Float
+  fire : UInt16
+  air : UInt16
+  on_ground : Bool
+  no_gravity : Bool
+  invulnerable : Bool
+  portal_cooldown : Int32
+  uuid : (UInt32, UInt32, UInt32, UInt32)
+  custom_name : String?
+  custom_name_visible : Bool
+  silent : Bool
+  glowing : Bool
+}
+pub fn Entity::icode_decode(Bytes, limit? : Int32) -> Self raise @lib.IcodeError
+pub fn Entity::icode_encode(Self) -> Bytes
+pub impl @lib.Decode for Entity
+pub impl @lib.Encode for Entity
+pub impl Default for Entity
+pub impl @json.FromJson for Entity
+pub impl @json.ToJson for Entity
+pub impl @protobuf.Read for Entity
+pub impl @protobuf.Sized for Entity
+pub impl @protobuf.Write for Entity
+
+pub struct EntityDec {
+  // private fields
+}
+pub fn EntityDec::decode(Self) -> Entity
+pub fn EntityDec::new() -> Self
+pub fn EntityDec::populate(Self, @lib.In, Int32) -> Unit raise @lib.IcodeError
+pub fn EntityDec::validate(Self) -> Unit raise @lib.IcodeError
+
+pub struct EntityEnc {
+  // private fields
+}
+pub fn EntityEnc::collect(Self, @lib.Out) -> Unit
+pub fn EntityEnc::encode(Self, Entity) -> Unit
+pub fn EntityEnc::encode_arr(Self, Array[Entity]) -> Unit
+pub fn EntityEnc::new() -> Self
+pub fn EntityEnc::reserve(Self, Int32) -> Unit
+
+#derive(Eq, @debug.Debug)
+pub enum EntityType {
+  ArleighBurke
+  Bismarck
+  Clemenceau
+  Fletcher
+  G5
+  Iowa
+  Kolkata
+  Osa
+  Yasen
+  Zubr
+}
+pub fn EntityType::icode_decode(Bytes, limit? : Int32) -> Self raise @lib.IcodeError
+pub fn EntityType::icode_encode(Self) -> Bytes
+pub impl @lib.Decode for EntityType
+pub impl @lib.Encode for EntityType
+pub impl @json.FromJson for EntityType
+pub impl @json.ToJson for EntityType
+
+pub struct EntityTypeDec {
+  // private fields
+}
+pub fn EntityTypeDec::decode(Self) -> EntityType
+pub fn EntityTypeDec::new() -> Self
+pub fn EntityTypeDec::populate(Self, @lib.In, Int32) -> Unit raise @lib.IcodeError
+pub fn EntityTypeDec::validate(Self) -> Unit raise @lib.IcodeError
+
+pub struct EntityTypeEnc {
+  // private fields
+}
+pub fn EntityTypeEnc::collect(Self, @lib.Out) -> Unit
+pub fn EntityTypeEnc::encode(Self, EntityType) -> Unit
+pub fn EntityTypeEnc::new() -> Self
+pub fn EntityTypeEnc::reserve(Self, Int32) -> Unit
+
+#derive(Eq, @debug.Debug)
+pub struct EvoV1 {
+  a : Int32
+  b : String
+}
+pub fn EvoV1::icode_decode(Bytes, limit? : Int32) -> Self raise @lib.IcodeError
+pub fn EvoV1::icode_encode(Self) -> Bytes
+pub impl @lib.Decode for EvoV1
+pub impl @lib.Encode for EvoV1
+
+pub struct EvoV1Dec {
+  // private fields
+}
+pub fn EvoV1Dec::decode(Self) -> EvoV1
+pub fn EvoV1Dec::new() -> Self
+pub fn EvoV1Dec::populate(Self, @lib.In, Int32) -> Unit raise @lib.IcodeError
+pub fn EvoV1Dec::validate(Self) -> Unit raise @lib.IcodeError
+
+pub struct EvoV1Enc {
+  // private fields
+}
+pub fn EvoV1Enc::collect(Self, @lib.Out) -> Unit
+pub fn EvoV1Enc::encode(Self, EvoV1) -> Unit
+pub fn EvoV1Enc::encode_arr(Self, Array[EvoV1]) -> Unit
+pub fn EvoV1Enc::new() -> Self
+pub fn EvoV1Enc::reserve(Self, Int32) -> Unit
+
+#derive(Eq, @debug.Debug)
+pub struct EvoV2 {
+  a : Int32
+  b : String
+  extra : Array[Int32]
+}
+pub fn EvoV2::icode_decode(Bytes, limit? : Int32) -> Self raise @lib.IcodeError
+pub fn EvoV2::icode_encode(Self) -> Bytes
+pub impl @lib.Decode for EvoV2
+pub impl @lib.Encode for EvoV2
+
+pub struct EvoV2Dec {
+  // private fields
+}
+pub fn EvoV2Dec::decode(Self) -> EvoV2
+pub fn EvoV2Dec::new() -> Self
+pub fn EvoV2Dec::populate(Self, @lib.In, Int32) -> Unit raise @lib.IcodeError
+pub fn EvoV2Dec::validate(Self) -> Unit raise @lib.IcodeError
+
+pub struct EvoV2Enc {
+  // private fields
+}
+pub fn EvoV2Enc::collect(Self, @lib.Out) -> Unit
+pub fn EvoV2Enc::encode(Self, EvoV2) -> Unit
+pub fn EvoV2Enc::encode_arr(Self, Array[EvoV2]) -> Unit
+pub fn EvoV2Enc::new() -> Self
+pub fn EvoV2Enc::reserve(Self, Int32) -> Unit
+
+#derive(Eq, @debug.Debug)
+pub enum GameType {
+  Survival
+  Creative
+  Adventure
+  Spectator
+}
+pub fn GameType::icode_decode(Bytes, limit? : Int32) -> Self raise @lib.IcodeError
+pub fn GameType::icode_encode(Self) -> Bytes
+pub impl @lib.Decode for GameType
+pub impl @lib.Encode for GameType
+pub impl @json.FromJson for GameType
+pub impl @json.ToJson for GameType
+
+pub struct GameTypeDec {
+  // private fields
+}
+pub fn GameTypeDec::decode(Self) -> GameType
+pub fn GameTypeDec::new() -> Self
+pub fn GameTypeDec::populate(Self, @lib.In, Int32) -> Unit raise @lib.IcodeError
+pub fn GameTypeDec::validate(Self) -> Unit raise @lib.IcodeError
+
+pub struct GameTypeEnc {
+  // private fields
+}
+pub fn GameTypeEnc::collect(Self, @lib.Out) -> Unit
+pub fn GameTypeEnc::encode(Self, GameType) -> Unit
+pub fn GameTypeEnc::new() -> Self
+pub fn GameTypeEnc::reserve(Self, Int32) -> Unit
+
+#derive(Eq, @debug.Debug)
+pub struct Guidance {
+  angle : UInt16
+  submerge : Bool
+  velocity : Int16
+}
+pub fn Guidance::icode_decode(Bytes, limit? : Int32) -> Self raise @lib.IcodeError
+pub fn Guidance::icode_encode(Self) -> Bytes
+pub impl @lib.Decode for Guidance
+pub impl @lib.Encode for Guidance
+pub impl Default for Guidance
+pub impl @json.FromJson for Guidance
+pub impl @json.ToJson for Guidance
+pub impl @protobuf.Read for Guidance
+pub impl @protobuf.Sized for Guidance
+pub impl @protobuf.Write for Guidance
+
+pub struct GuidanceDec {
+  // private fields
+}
+pub fn GuidanceDec::decode(Self) -> Guidance
+pub fn GuidanceDec::new() -> Self
+pub fn GuidanceDec::populate(Self, @lib.In, Int32) -> Unit raise @lib.IcodeError
+pub fn GuidanceDec::validate(Self) -> Unit raise @lib.IcodeError
+
+pub struct GuidanceEnc {
+  // private fields
+}
+pub fn GuidanceEnc::collect(Self, @lib.Out) -> Unit
+pub fn GuidanceEnc::encode(Self, Guidance) -> Unit
+pub fn GuidanceEnc::encode_arr(Self, Array[Guidance]) -> Unit
+pub fn GuidanceEnc::new() -> Self
+pub fn GuidanceEnc::reserve(Self, Int32) -> Unit
+
+#derive(Eq, @debug.Debug)
+pub struct InnerR {
+  x : Int32
+  y : Int32
+}
+pub fn InnerR::icode_decode(Bytes, limit? : Int32) -> Self raise @lib.IcodeError
+pub fn InnerR::icode_encode(Self) -> Bytes
+pub impl @lib.Decode for InnerR
+pub impl @lib.Encode for InnerR
+
+pub struct InnerRDec {
+  // private fields
+}
+pub fn InnerRDec::decode(Self) -> InnerR
+pub fn InnerRDec::new() -> Self
+pub fn InnerRDec::populate(Self, @lib.In, Int32) -> Unit raise @lib.IcodeError
+pub fn InnerRDec::validate(Self) -> Unit raise @lib.IcodeError
+
+pub struct InnerREnc {
+  // private fields
+}
+pub fn InnerREnc::collect(Self, @lib.Out) -> Unit
+pub fn InnerREnc::encode(Self, InnerR) -> Unit
+pub fn InnerREnc::encode_arr(Self, Array[InnerR]) -> Unit
+pub fn InnerREnc::new() -> Self
+pub fn InnerREnc::reserve(Self, Int32) -> Unit
+
+#derive(Eq, @debug.Debug)
+pub struct Item {
+  count : Int16
+  slot : Byte
+  id : String
+}
+pub fn Item::icode_decode(Bytes, limit? : Int32) -> Self raise @lib.IcodeError
+pub fn Item::icode_encode(Self) -> Bytes
+pub impl @lib.Decode for Item
+pub impl @lib.Encode for Item
+pub impl Default for Item
+pub impl @json.FromJson for Item
+pub impl @json.ToJson for Item
+pub impl @protobuf.Read for Item
+pub impl @protobuf.Sized for Item
+pub impl @protobuf.Write for Item
+
+pub struct ItemDec {
+  // private fields
+}
+pub fn ItemDec::decode(Self) -> Item
+pub fn ItemDec::new() -> Self
+pub fn ItemDec::populate(Self, @lib.In, Int32) -> Unit raise @lib.IcodeError
+pub fn ItemDec::validate(Self) -> Unit raise @lib.IcodeError
+
+pub struct ItemEnc {
+  // private fields
+}
+pub fn ItemEnc::collect(Self, @lib.Out) -> Unit
+pub fn ItemEnc::encode(Self, Item) -> Unit
+pub fn ItemEnc::encode_arr(Self, Array[Item]) -> Unit
+pub fn ItemEnc::new() -> Self
+pub fn ItemEnc::reserve(Self, Int32) -> Unit
+
+#derive(Eq, @debug.Debug)
+pub struct Log {
+  address : Address
+  identity : String
+  userid : String
+  date : String
+  request : String
+  code : UInt16
+  size : UInt64
+}
+pub fn Log::icode_decode(Bytes, limit? : Int32) -> Self raise @lib.IcodeError
+pub fn Log::icode_encode(Self) -> Bytes
+pub impl @lib.Decode for Log
+pub impl @lib.Encode for Log
+pub impl Default for Log
+pub impl @json.FromJson for Log
+pub impl @json.ToJson for Log
+pub impl @protobuf.Read for Log
+pub impl @protobuf.Sized for Log
+pub impl @protobuf.Write for Log
+
+pub struct LogDec {
+  // private fields
+}
+pub fn LogDec::decode(Self) -> Log
+pub fn LogDec::new() -> Self
+pub fn LogDec::populate(Self, @lib.In, Int32) -> Unit raise @lib.IcodeError
+pub fn LogDec::validate(Self) -> Unit raise @lib.IcodeError
+
+pub struct LogEnc {
+  // private fields
+}
+pub fn LogEnc::collect(Self, @lib.Out) -> Unit
+pub fn LogEnc::encode(Self, Log) -> Unit
+pub fn LogEnc::encode_arr(Self, Array[Log]) -> Unit
+pub fn LogEnc::new() -> Self
+pub fn LogEnc::reserve(Self, Int32) -> Unit
+
+#derive(Eq, @debug.Debug)
+pub struct Logs {
+  logs : Array[Log]
+}
+pub fn Logs::icode_decode(Bytes, limit? : Int32) -> Self raise @lib.IcodeError
+pub fn Logs::icode_encode(Self) -> Bytes
+pub impl @lib.Decode for Logs
+pub impl @lib.Encode for Logs
+pub impl Default for Logs
+pub impl @json.FromJson for Logs
+pub impl @json.ToJson for Logs
+pub impl @protobuf.Read for Logs
+pub impl @protobuf.Sized for Logs
+pub impl @protobuf.Write for Logs
+
+pub struct LogsDec {
+  // private fields
+}
+pub fn LogsDec::decode(Self) -> Logs
+pub fn LogsDec::new() -> Self
+pub fn LogsDec::populate(Self, @lib.In, Int32) -> Unit raise @lib.IcodeError
+pub fn LogsDec::validate(Self) -> Unit raise @lib.IcodeError
+
+pub struct LogsEnc {
+  // private fields
+}
+pub fn LogsEnc::collect(Self, @lib.Out) -> Unit
+pub fn LogsEnc::encode(Self, Logs) -> Unit
+pub fn LogsEnc::encode_arr(Self, Array[Logs]) -> Unit
+pub fn LogsEnc::new() -> Self
+pub fn LogsEnc::reserve(Self, Int32) -> Unit
+
+#derive(Eq, @debug.Debug)
+pub struct Mesh {
+  triangles : Array[Triangle]
+}
+pub fn Mesh::icode_decode(Bytes, limit? : Int32) -> Self raise @lib.IcodeError
+pub fn Mesh::icode_encode(Self) -> Bytes
+pub impl @lib.Decode for Mesh
+pub impl @lib.Encode for Mesh
+pub impl Default for Mesh
+pub impl @json.FromJson for Mesh
+pub impl @json.ToJson for Mesh
+pub impl @protobuf.Read for Mesh
+pub impl @protobuf.Sized for Mesh
+pub impl @protobuf.Write for Mesh
+
+pub struct MeshDec {
+  // private fields
+}
+pub fn MeshDec::decode(Self) -> Mesh
+pub fn MeshDec::new() -> Self
+pub fn MeshDec::populate(Self, @lib.In, Int32) -> Unit raise @lib.IcodeError
+pub fn MeshDec::validate(Self) -> Unit raise @lib.IcodeError
+
+pub struct MeshEnc {
+  // private fields
+}
+pub fn MeshEnc::collect(Self, @lib.Out) -> Unit
+pub fn MeshEnc::encode(Self, Mesh) -> Unit
+pub fn MeshEnc::encode_arr(Self, Array[Mesh]) -> Unit
+pub fn MeshEnc::new() -> Self
+pub fn MeshEnc::reserve(Self, Int32) -> Unit
+
+#derive(Eq, @debug.Debug)
+pub struct OuterR {
+  inner : InnerR
+  flag : Bool
+  items : Array[Int32]
+}
+pub fn OuterR::icode_decode(Bytes, limit? : Int32) -> Self raise @lib.IcodeError
+pub fn OuterR::icode_encode(Self) -> Bytes
+pub impl @lib.Decode for OuterR
+pub impl @lib.Encode for OuterR
+
+pub struct OuterRDec {
+  // private fields
+}
+pub fn OuterRDec::decode(Self) -> OuterR
+pub fn OuterRDec::new() -> Self
+pub fn OuterRDec::populate(Self, @lib.In, Int32) -> Unit raise @lib.IcodeError
+pub fn OuterRDec::validate(Self) -> Unit raise @lib.IcodeError
+
+pub struct OuterREnc {
+  // private fields
+}
+pub fn OuterREnc::collect(Self, @lib.Out) -> Unit
+pub fn OuterREnc::encode(Self, OuterR) -> Unit
+pub fn OuterREnc::encode_arr(Self, Array[OuterR]) -> Unit
+pub fn OuterREnc::new() -> Self
+pub fn OuterREnc::reserve(Self, Int32) -> Unit
+
+#derive(Eq, @debug.Debug)
+pub struct PairT(Int32, String)
+pub fn PairT::icode_decode(Bytes, limit? : Int32) -> Self raise @lib.IcodeError
+pub fn PairT::icode_encode(Self) -> Bytes
+pub impl @lib.Decode for PairT
+pub impl @lib.Encode for PairT
+
+pub struct PairTDec {
+  // private fields
+}
+pub fn PairTDec::decode(Self) -> PairT
+pub fn PairTDec::new() -> Self
+pub fn PairTDec::populate(Self, @lib.In, Int32) -> Unit raise @lib.IcodeError
+pub fn PairTDec::validate(Self) -> Unit raise @lib.IcodeError
+
+pub struct PairTEnc {
+  // private fields
+}
+pub fn PairTEnc::collect(Self, @lib.Out) -> Unit
+pub fn PairTEnc::encode(Self, PairT) -> Unit
+pub fn PairTEnc::encode_arr(Self, Array[PairT]) -> Unit
+pub fn PairTEnc::new() -> Self
+pub fn PairTEnc::reserve(Self, Int32) -> Unit
+
+#derive(Eq, @debug.Debug)
+pub struct Player {
+  game_type : GameType
+  previous_game_type : GameType
+  score : Int64
+  dimension : String
+  selected_item_slot : UInt32
+  selected_item : Item
+  spawn_dimension : String?
+  spawn_x : Int64
+  spawn_y : Int64
+  spawn_z : Int64
+  spawn_forced : Bool?
+  sleep_timer : UInt16
+  food_exhaustion_level : Float
+  food_saturation_level : Float
+  food_tick_timer : UInt32
+  xp_level : UInt32
+  xp_p : Float
+  xp_total : Int32
+  xp_seed : Int32
+  inventory : Array[Item]
+  ender_items : Array[Item]
+  abilities : Abilities
+  entered_nether_position : (Double, Double, Double)?
+  root_vehicle : ((UInt32, UInt32, UInt32, UInt32), Entity)?
+  shoulder_entity_left : Entity?
+  shoulder_entity_right : Entity?
+  seen_credits : Bool
+  recipe_book : RecipeBook
+}
+pub fn Player::icode_decode(Bytes, limit? : Int32) -> Self raise @lib.IcodeError
+pub fn Player::icode_encode(Self) -> Bytes
+pub impl @lib.Decode for Player
+pub impl @lib.Encode for Player
+pub impl Default for Player
+pub impl @json.FromJson for Player
+pub impl @json.ToJson for Player
+pub impl @protobuf.Read for Player
+pub impl @protobuf.Sized for Player
+pub impl @protobuf.Write for Player
+
+pub struct PlayerDec {
+  // private fields
+}
+pub fn PlayerDec::decode(Self) -> Player
+pub fn PlayerDec::new() -> Self
+pub fn PlayerDec::populate(Self, @lib.In, Int32) -> Unit raise @lib.IcodeError
+pub fn PlayerDec::validate(Self) -> Unit raise @lib.IcodeError
+
+pub struct PlayerEnc {
+  // private fields
+}
+pub fn PlayerEnc::collect(Self, @lib.Out) -> Unit
+pub fn PlayerEnc::encode(Self, Player) -> Unit
+pub fn PlayerEnc::encode_arr(Self, Array[Player]) -> Unit
+pub fn PlayerEnc::new() -> Self
+pub fn PlayerEnc::reserve(Self, Int32) -> Unit
+
+#derive(Eq, @debug.Debug)
+pub struct Players {
+  players : Array[Player]
+}
+pub fn Players::icode_decode(Bytes, limit? : Int32) -> Self raise @lib.IcodeError
+pub fn Players::icode_encode(Self) -> Bytes
+pub impl @lib.Decode for Players
+pub impl @lib.Encode for Players
+pub impl Default for Players
+pub impl @json.FromJson for Players
+pub impl @json.ToJson for Players
+pub impl @protobuf.Read for Players
+pub impl @protobuf.Sized for Players
+pub impl @protobuf.Write for Players
+
+pub struct PlayersDec {
+  // private fields
+}
+pub fn PlayersDec::decode(Self) -> Players
+pub fn PlayersDec::new() -> Self
+pub fn PlayersDec::populate(Self, @lib.In, Int32) -> Unit raise @lib.IcodeError
+pub fn PlayersDec::validate(Self) -> Unit raise @lib.IcodeError
+
+pub struct PlayersEnc {
+  // private fields
+}
+pub fn PlayersEnc::collect(Self, @lib.Out) -> Unit
+pub fn PlayersEnc::encode(Self, Players) -> Unit
+pub fn PlayersEnc::encode_arr(Self, Array[Players]) -> Unit
+pub fn PlayersEnc::new() -> Self
+pub fn PlayersEnc::reserve(Self, Int32) -> Unit
+
+#derive(Eq, @debug.Debug)
+pub struct RecipeBook {
+  recipes : Array[String]
+  to_be_displayed : Array[String]
+  is_filtering_craftable : Bool
+  is_gui_open : Bool
+  is_furnace_filtering_craftable : Bool
+  is_furnace_gui_open : Bool
+  is_blasting_furnace_filtering_craftable : Bool
+  is_blasting_furnace_gui_open : Bool
+  is_smoker_filtering_craftable : Bool
+  is_smoker_gui_open : Bool
+}
+pub fn RecipeBook::icode_decode(Bytes, limit? : Int32) -> Self raise @lib.IcodeError
+pub fn RecipeBook::icode_encode(Self) -> Bytes
+pub impl @lib.Decode for RecipeBook
+pub impl @lib.Encode for RecipeBook
+pub impl Default for RecipeBook
+pub impl @json.FromJson for RecipeBook
+pub impl @json.ToJson for RecipeBook
+pub impl @protobuf.Read for RecipeBook
+pub impl @protobuf.Sized for RecipeBook
+pub impl @protobuf.Write for RecipeBook
+
+pub struct RecipeBookDec {
+  // private fields
+}
+pub fn RecipeBookDec::decode(Self) -> RecipeBook
+pub fn RecipeBookDec::new() -> Self
+pub fn RecipeBookDec::populate(Self, @lib.In, Int32) -> Unit raise @lib.IcodeError
+pub fn RecipeBookDec::validate(Self) -> Unit raise @lib.IcodeError
+
+pub struct RecipeBookEnc {
+  // private fields
+}
+pub fn RecipeBookEnc::collect(Self, @lib.Out) -> Unit
+pub fn RecipeBookEnc::encode(Self, RecipeBook) -> Unit
+pub fn RecipeBookEnc::encode_arr(Self, Array[RecipeBook]) -> Unit
+pub fn RecipeBookEnc::new() -> Self
+pub fn RecipeBookEnc::reserve(Self, Int32) -> Unit
+
+#derive(Eq, @debug.Debug)
+pub enum Shape {
+  Dot
+  Circle(r~ : Double)
+  Rect(Int32, Int32)
+}
+pub fn Shape::icode_decode(Bytes, limit? : Int32) -> Self raise @lib.IcodeError
+pub fn Shape::icode_encode(Self) -> Bytes
+pub impl @lib.Decode for Shape
+pub impl @lib.Encode for Shape
+
+pub struct ShapeDec {
+  // private fields
+}
+pub fn ShapeDec::decode(Self) -> Shape
+pub fn ShapeDec::new() -> Self
+pub fn ShapeDec::populate(Self, @lib.In, Int32) -> Unit raise @lib.IcodeError
+pub fn ShapeDec::validate(Self) -> Unit raise @lib.IcodeError
+
+pub struct ShapeEnc {
+  // private fields
+}
+pub fn ShapeEnc::collect(Self, @lib.Out) -> Unit
+pub fn ShapeEnc::encode(Self, Shape) -> Unit
+pub fn ShapeEnc::new() -> Self
+pub fn ShapeEnc::reserve(Self, Int32) -> Unit
+
+#derive(Eq, @debug.Debug)
+pub enum SingleE {
+  Only(Int32)
+}
+pub fn SingleE::icode_decode(Bytes, limit? : Int32) -> Self raise @lib.IcodeError
+pub fn SingleE::icode_encode(Self) -> Bytes
+pub impl @lib.Decode for SingleE
+pub impl @lib.Encode for SingleE
+
+pub struct SingleEDec {
+  // private fields
+}
+pub fn SingleEDec::decode(Self) -> SingleE
+pub fn SingleEDec::new() -> Self
+pub fn SingleEDec::populate(Self, @lib.In, Int32) -> Unit raise @lib.IcodeError
+pub fn SingleEDec::validate(Self) -> Unit raise @lib.IcodeError
+
+pub struct SingleEEnc {
+  // private fields
+}
+pub fn SingleEEnc::collect(Self, @lib.Out) -> Unit
+pub fn SingleEEnc::encode(Self, SingleE) -> Unit
+pub fn SingleEEnc::new() -> Self
+pub fn SingleEEnc::reserve(Self, Int32) -> Unit
+
+#derive(Eq, @debug.Debug)
+pub struct TerrainUpdate {
+  chunk_id : (Int16, Int16)
+  data : Bytes
+}
+pub fn TerrainUpdate::icode_decode(Bytes, limit? : Int32) -> Self raise @lib.IcodeError
+pub fn TerrainUpdate::icode_encode(Self) -> Bytes
+pub impl @lib.Decode for TerrainUpdate
+pub impl @lib.Encode for TerrainUpdate
+pub impl Default for TerrainUpdate
+pub impl @json.FromJson for TerrainUpdate
+pub impl @json.ToJson for TerrainUpdate
+pub impl @protobuf.Read for TerrainUpdate
+pub impl @protobuf.Sized for TerrainUpdate
+pub impl @protobuf.Write for TerrainUpdate
+
+pub struct TerrainUpdateDec {
+  // private fields
+}
+pub fn TerrainUpdateDec::decode(Self) -> TerrainUpdate
+pub fn TerrainUpdateDec::new() -> Self
+pub fn TerrainUpdateDec::populate(Self, @lib.In, Int32) -> Unit raise @lib.IcodeError
+pub fn TerrainUpdateDec::validate(Self) -> Unit raise @lib.IcodeError
+
+pub struct TerrainUpdateEnc {
+  // private fields
+}
+pub fn TerrainUpdateEnc::collect(Self, @lib.Out) -> Unit
+pub fn TerrainUpdateEnc::encode(Self, TerrainUpdate) -> Unit
+pub fn TerrainUpdateEnc::encode_arr(Self, Array[TerrainUpdate]) -> Unit
+pub fn TerrainUpdateEnc::new() -> Self
+pub fn TerrainUpdateEnc::reserve(Self, Int32) -> Unit
+
+#derive(Eq, @debug.Debug)
+pub struct Transform {
+  altitude : Int16
+  angle : UInt16
+  position : (Float, Float)
+  velocity : Int16
+}
+pub fn Transform::icode_decode(Bytes, limit? : Int32) -> Self raise @lib.IcodeError
+pub fn Transform::icode_encode(Self) -> Bytes
+pub impl @lib.Decode for Transform
+pub impl @lib.Encode for Transform
+pub impl Default for Transform
+pub impl @json.FromJson for Transform
+pub impl @json.ToJson for Transform
+pub impl @protobuf.Read for Transform
+pub impl @protobuf.Sized for Transform
+pub impl @protobuf.Write for Transform
+
+pub struct TransformDec {
+  // private fields
+}
+pub fn TransformDec::decode(Self) -> Transform
+pub fn TransformDec::new() -> Self
+pub fn TransformDec::populate(Self, @lib.In, Int32) -> Unit raise @lib.IcodeError
+pub fn TransformDec::validate(Self) -> Unit raise @lib.IcodeError
+
+pub struct TransformEnc {
+  // private fields
+}
+pub fn TransformEnc::collect(Self, @lib.Out) -> Unit
+pub fn TransformEnc::encode(Self, Transform) -> Unit
+pub fn TransformEnc::encode_arr(Self, Array[Transform]) -> Unit
+pub fn TransformEnc::new() -> Self
+pub fn TransformEnc::reserve(Self, Int32) -> Unit
+
+#derive(Eq, @debug.Debug)
+pub struct Triangle {
+  v0 : Vector3
+  v1 : Vector3
+  v2 : Vector3
+  normal : Vector3
+}
+pub fn Triangle::icode_decode(Bytes, limit? : Int32) -> Self raise @lib.IcodeError
+pub fn Triangle::icode_encode(Self) -> Bytes
+pub impl @lib.Decode for Triangle
+pub impl @lib.Encode for Triangle
+pub impl Default for Triangle
+pub impl @json.FromJson for Triangle
+pub impl @json.ToJson for Triangle
+pub impl @protobuf.Read for Triangle
+pub impl @protobuf.Sized for Triangle
+pub impl @protobuf.Write for Triangle
+
+pub struct TriangleDec {
+  // private fields
+}
+pub fn TriangleDec::decode(Self) -> Triangle
+pub fn TriangleDec::new() -> Self
+pub fn TriangleDec::populate(Self, @lib.In, Int32) -> Unit raise @lib.IcodeError
+pub fn TriangleDec::validate(Self) -> Unit raise @lib.IcodeError
+
+pub struct TriangleEnc {
+  // private fields
+}
+pub fn TriangleEnc::collect(Self, @lib.Out) -> Unit
+pub fn TriangleEnc::encode(Self, Triangle) -> Unit
+pub fn TriangleEnc::encode_arr(Self, Array[Triangle]) -> Unit
+pub fn TriangleEnc::new() -> Self
+pub fn TriangleEnc::reserve(Self, Int32) -> Unit
+
+#derive(Eq, @debug.Debug)
+pub struct UnitS {
+}
+pub fn UnitS::icode_decode(Bytes, limit? : Int32) -> Self raise @lib.IcodeError
+pub fn UnitS::icode_encode(Self) -> Bytes
+pub impl @lib.Decode for UnitS
+pub impl @lib.Encode for UnitS
+
+pub struct UnitSDec {
+}
+pub fn UnitSDec::decode(Self) -> UnitS
+pub fn UnitSDec::new() -> Self
+pub fn UnitSDec::populate(Self, @lib.In, Int32) -> Unit raise @lib.IcodeError
+pub fn UnitSDec::validate(Self) -> Unit raise @lib.IcodeError
+
+pub struct UnitSEnc {
+  // private fields
+}
+pub fn UnitSEnc::collect(Self, @lib.Out) -> Unit
+pub fn UnitSEnc::encode(Self, UnitS) -> Unit
+pub fn UnitSEnc::encode_arr(Self, Array[UnitS]) -> Unit
+pub fn UnitSEnc::new() -> Self
+pub fn UnitSEnc::reserve(Self, Int32) -> Unit
+
+#derive(Eq, @debug.Debug)
+pub struct Update {
+  contacts : Array[Contact]
+  score : UInt32
+  world_radius : Float
+  terrain_updates : Array[TerrainUpdate]
+}
+pub fn Update::icode_decode(Bytes, limit? : Int32) -> Self raise @lib.IcodeError
+pub fn Update::icode_encode(Self) -> Bytes
+pub impl @lib.Decode for Update
+pub impl @lib.Encode for Update
+pub impl Default for Update
+pub impl @json.FromJson for Update
+pub impl @json.ToJson for Update
+pub impl @protobuf.Read for Update
+pub impl @protobuf.Sized for Update
+pub impl @protobuf.Write for Update
+
+pub struct UpdateDec {
+  // private fields
+}
+pub fn UpdateDec::decode(Self) -> Update
+pub fn UpdateDec::new() -> Self
+pub fn UpdateDec::populate(Self, @lib.In, Int32) -> Unit raise @lib.IcodeError
+pub fn UpdateDec::validate(Self) -> Unit raise @lib.IcodeError
+
+pub struct UpdateEnc {
+  // private fields
+}
+pub fn UpdateEnc::collect(Self, @lib.Out) -> Unit
+pub fn UpdateEnc::encode(Self, Update) -> Unit
+pub fn UpdateEnc::encode_arr(Self, Array[Update]) -> Unit
+pub fn UpdateEnc::new() -> Self
+pub fn UpdateEnc::reserve(Self, Int32) -> Unit
+
+#derive(Eq, @debug.Debug)
+pub struct Updates {
+  updates : Array[Update]
+}
+pub fn Updates::icode_decode(Bytes, limit? : Int32) -> Self raise @lib.IcodeError
+pub fn Updates::icode_encode(Self) -> Bytes
+pub impl @lib.Decode for Updates
+pub impl @lib.Encode for Updates
+pub impl Default for Updates
+pub impl @json.FromJson for Updates
+pub impl @json.ToJson for Updates
+pub impl @protobuf.Read for Updates
+pub impl @protobuf.Sized for Updates
+pub impl @protobuf.Write for Updates
+
+pub struct UpdatesDec {
+  // private fields
+}
+pub fn UpdatesDec::decode(Self) -> Updates
+pub fn UpdatesDec::new() -> Self
+pub fn UpdatesDec::populate(Self, @lib.In, Int32) -> Unit raise @lib.IcodeError
+pub fn UpdatesDec::validate(Self) -> Unit raise @lib.IcodeError
+
+pub struct UpdatesEnc {
+  // private fields
+}
+pub fn UpdatesEnc::collect(Self, @lib.Out) -> Unit
+pub fn UpdatesEnc::encode(Self, Updates) -> Unit
+pub fn UpdatesEnc::encode_arr(Self, Array[Updates]) -> Unit
+pub fn UpdatesEnc::new() -> Self
+pub fn UpdatesEnc::reserve(Self, Int32) -> Unit
+
+#derive(Eq, @debug.Debug)
+pub struct Vector3 {
+  x : Float
+  y : Float
+  z : Float
+}
+pub fn Vector3::icode_decode(Bytes, limit? : Int32) -> Self raise @lib.IcodeError
+pub fn Vector3::icode_encode(Self) -> Bytes
+pub impl @lib.Decode for Vector3
+pub impl @lib.Encode for Vector3
+pub impl Default for Vector3
+pub impl @json.FromJson for Vector3
+pub impl @json.ToJson for Vector3
+pub impl @protobuf.Read for Vector3
+pub impl @protobuf.Sized for Vector3
+pub impl @protobuf.Write for Vector3
+
+pub struct Vector3Dec {
+  // private fields
+}
+pub fn Vector3Dec::decode(Self) -> Vector3
+pub fn Vector3Dec::new() -> Self
+pub fn Vector3Dec::populate(Self, @lib.In, Int32) -> Unit raise @lib.IcodeError
+pub fn Vector3Dec::validate(Self) -> Unit raise @lib.IcodeError
+
+pub struct Vector3Enc {
+  // private fields
+}
+pub fn Vector3Enc::collect(Self, @lib.Out) -> Unit
+pub fn Vector3Enc::encode(Self, Vector3) -> Unit
+pub fn Vector3Enc::encode_arr(Self, Array[Vector3]) -> Unit
+pub fn Vector3Enc::new() -> Self
+pub fn Vector3Enc::reserve(Self, Int32) -> Unit
+
+// Type aliases
+
+// Traits

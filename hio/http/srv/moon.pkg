@@ -1,0 +1,14 @@
+pkgtype(kind: "library")
+
+supported_targets = "native+wasm+wasm-gc+js"
+
+import {
+  "anydb/api/hio/http/base",
+  "moonbitlang/core/encoding/utf8",
+}
+
+import {
+  "anydb/api/hio/exec",
+  "anydb/api/hio/mock",
+  "anydb/api/hio/trait",
+} for "test"

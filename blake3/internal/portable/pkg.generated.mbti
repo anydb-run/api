@@ -1,0 +1,15 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "anydb/api/blake3/internal/portable"
+
+// Values
+pub fn chunk_cv_scalar(Bytes, Int32, Int32, UInt64, FixedArray[UInt32], UInt32, FixedArray[UInt32], Int32, Bool, FixedArray[UInt32]) -> Unit
+
+pub fn[Ctx] subtree_hash_common(Bytes, Int32, Int32, UInt64, FixedArray[UInt32], UInt32, Bool, Int32, Ctx, (Bytes, Int32, UInt64, FixedArray[UInt32], UInt32, FixedArray[UInt32], Int32, Ctx, FixedArray[UInt32]) -> Unit, (FixedArray[UInt32], Int32, FixedArray[UInt32], UInt32, FixedArray[UInt32], Ctx, FixedArray[UInt32]) -> Unit) -> Bytes
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,73 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "anydb/api/blake3"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub const CHUNK_LEN : Int32 = 1024
+
+pub const KEY_LEN : Int32 = 32
+
+pub const MIN_SIZE : Int32 = 1048576
+
+pub const OUT_LEN : Int32 = 32
+
+pub fn derive_key(StringView, BytesView) -> Bytes
+
+pub fn empty_hash() -> Bytes
+
+pub fn hash(BytesView) -> Bytes
+
+pub fn hash_blocks(BytesView, block_size? : Int32) -> (Bytes, Array[Bytes]) raise Blake3Error
+
+pub fn hash_uint64_block(UInt32, UInt32, UInt32, UInt32, UInt32, UInt32, UInt32, UInt32, UInt32, UInt32, UInt32, UInt32, UInt32, UInt32, UInt32, UInt32, Int32) -> UInt64
+
+pub fn hash_with(BytesView, (Int64, Int32, Bytes) -> Unit, block_size? : Int32) -> Bytes raise Blake3Error
+
+pub fn hash_xof(BytesView, Int32) -> Bytes raise Blake3Error
+
+pub fn keyed_hash(BytesView, BytesView) -> Bytes raise Blake3Error
+
+pub fn merge_root(ArrayView[Bytes]) -> Bytes raise Blake3Error
+
+pub fn part_hash(Int64, Bool, BytesView, block_size? : Int32) -> Bytes raise Blake3Error
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub suberror Blake3Error {
+  InvalidBlockSize
+  InvalidOffset
+  InvalidLength
+}
+pub fn Blake3Error::message(Self) -> String
+
+// Types and methods
+pub struct Hasher {
+  // private fields
+}
+pub fn Hasher::Hasher(block_size? : Int32) -> Self raise Blake3Error
+pub fn Hasher::count(Self) -> Int64
+pub fn Hasher::derive_key(StringView, block_size? : Int32) -> Self raise Blake3Error
+pub fn Hasher::finalize(Self) -> Bytes
+pub fn Hasher::finalize_xof(Self, Int32) -> Bytes raise Blake3Error
+pub fn Hasher::is_empty(Self) -> Bool
+pub fn Hasher::keyed(BytesView, block_size? : Int32) -> Self raise Blake3Error
+pub fn Hasher::reset(Self) -> Unit
+pub fn Hasher::update(Self, BytesView) -> Unit
+pub fn Hasher::with_callback((Int64, Int32, Bytes) -> Unit, block_size? : Int32) -> Self raise Blake3Error
+
+pub struct Merger {
+  // private fields
+}
+pub fn Merger::Merger() -> Self
+pub fn Merger::count(Self) -> Int64
+pub fn Merger::finalize(Self) -> Bytes
+pub fn Merger::is_empty(Self) -> Bool
+pub fn Merger::push(Self, Bytes) -> Unit raise Blake3Error
+pub fn Merger::reset(Self) -> Unit
+
+// Type aliases
+
+// Traits

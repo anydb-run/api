@@ -1,0 +1,49 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "anydb/api/lb"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn uniform_shuffle(Array[Int32], (Int32) -> Int32, start? : Int32, end? : Int32) -> Unit
+
+pub fn weighted_shuffle(Array[Int32], (Int32) -> Int32, (Int64) -> Int64, start? : Int32, end? : Int32) -> Unit
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub suberror LbError {
+  InvalidBackoff(String)
+  InvalidWeights(String)
+}
+pub fn LbError::message(Self) -> String
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub struct Backoff {
+  base_ms : Int32
+  max_ms : Int32
+  jitter : Jitter
+}
+pub fn Backoff::Backoff(base_ms? : Int32, max_ms? : Int32, jitter? : Jitter) -> Self raise LbError
+pub fn Backoff::delay_ms(Self, Int32, rand_uint64? : () -> UInt64) -> Int32
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Jitter {
+  None
+  Full
+  Equal
+}
+
+pub struct Swrr {
+  // private fields
+}
+pub fn Swrr::Swrr(Array[Int32]) -> Self raise LbError
+pub fn Swrr::is_all_unit_weight(Self) -> Bool
+pub fn Swrr::next(Self, eligible? : (Int32) -> Bool) -> Int32?
+pub fn Swrr::order_subset(Self, Array[Int32], start? : Int32, end? : Int32) -> Unit
+pub fn Swrr::reset(Self) -> Unit
+
+// Type aliases
+
+// Traits

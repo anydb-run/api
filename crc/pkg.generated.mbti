@@ -1,0 +1,42 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "anydb/api/crc"
+
+// Values
+pub fn crc16_ccitt(BytesView) -> UInt16
+
+pub fn crc16_xmodem(BytesView) -> UInt16
+
+pub fn crc16_xmodem_ascii(StringView) -> UInt16
+
+pub fn crc32(BytesView) -> UInt32
+
+pub fn crc32_combine(UInt32, UInt32, Int32) -> UInt32
+
+pub fn crc32c(BytesView) -> UInt32
+
+pub fn crc32c_combine(UInt32, UInt32, Int32) -> UInt32
+
+// Errors
+
+// Types and methods
+pub struct Crc16 {
+  // private fields
+}
+pub fn Crc16::ccitt() -> Self
+pub fn Crc16::finalize(Self) -> UInt16
+pub fn Crc16::reset(Self) -> Unit
+pub fn Crc16::update(Self, BytesView) -> Unit
+pub fn Crc16::xmodem() -> Self
+
+pub struct Crc32 {
+  // private fields
+}
+pub fn Crc32::castagnoli() -> Self
+pub fn Crc32::finalize(Self) -> UInt32
+pub fn Crc32::ieee() -> Self
+pub fn Crc32::reset(Self) -> Unit
+pub fn Crc32::update(Self, BytesView) -> Unit
+
+// Type aliases
+
+// Traits

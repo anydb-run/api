@@ -1,0 +1,123 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "anydb/api/log"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn bool(String, Bool) -> Field
+
+pub fn clear_clock() -> Unit
+
+pub fn clear_scope_levels() -> Unit
+
+pub fn debug(String, ArrayView[Field]) -> Unit
+
+pub fn emit(Level, String, ArrayView[Field]) -> Unit
+
+pub fn error(String, ArrayView[Field]) -> Unit
+
+pub fn format_line(Level, String, ArrayView[Field]) -> String
+
+pub fn format_ms(Double) -> String
+
+pub fn get_format() -> Format
+
+pub fn get_level() -> Level
+
+pub fn info(String, ArrayView[Field]) -> Unit
+
+pub fn init_from_env((String) -> String?, default_level? : Level, default_format? : Format) -> Unit
+
+pub fn int(String, Int32) -> Field
+
+pub fn int64(String, Int64) -> Field
+
+pub fn is_enabled(Level) -> Bool
+
+pub fn is_scope_enabled(String, Level) -> Bool
+
+pub fn log_http(meth~ : String, path~ : String, query? : String, status~ : Int32, peer_ip? : String, duration_ms~ : Double) -> Unit
+
+pub fn log_pg(host? : String, db? : String, sql~ : String, params? : String, ok~ : Bool, err? : String, duration_ms~ : Double) -> Unit
+
+pub fn log_rpc(meth? : String, path~ : String, func_name~ : String, func_id~ : UInt32, call_id~ : UInt32, args? : String, state~ : String, state_code~ : Int32, ok~ : Bool, err? : String, peer_ip? : String, duration_ms~ : Double) -> Unit
+
+pub fn log_vk(host? : String, cmd~ : String, args? : String, ok~ : Bool, err? : String, duration_ms~ : Double) -> Unit
+
+pub fn ms(Double) -> Field
+
+pub fn reset() -> Unit
+
+pub fn reset_sink() -> Unit
+
+pub fn set_clock(() -> Int64) -> Unit
+
+pub fn set_format(Format) -> Unit
+
+pub fn set_level(Level) -> Unit
+
+pub fn set_max_value_len(Int32) -> Unit
+
+pub fn set_scope_level(String, Level) -> Unit
+
+pub fn set_sink((Level, String) -> Unit) -> Unit
+
+pub fn set_slow_ms(String, Double) -> Unit
+
+pub fn setup(level? : Level, format? : Format) -> Unit
+
+pub fn slow_threshold_ms(String) -> Double
+
+pub fn str(String, String) -> Field
+
+pub fn truncate(String, max_len? : Int32) -> String
+
+pub fn uint(String, UInt32) -> Field
+
+pub fn us_to_ms(Int64) -> Double
+
+pub fn warn(String, ArrayView[Field]) -> Unit
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct Field {
+  key : String
+  val : Val
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Format {
+  Text
+  Json
+}
+pub fn Format::from_str(String) -> Self?
+
+#derive(Compare, Eq, @debug.Debug)
+pub(all) enum Level {
+  Debug
+  Info
+  Warn
+  Error
+  Off
+}
+pub fn Level::from_str(String) -> Self?
+pub fn Level::to_int(Self) -> Int32
+pub fn Level::to_lower(Self) -> String
+pub fn Level::to_string(Self) -> String
+pub impl Show for Level
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Val {
+  Str(String)
+  Int(Int64)
+  Float1(Double)
+  Bool(Bool)
+}
+
+// Type aliases
+
+// Traits

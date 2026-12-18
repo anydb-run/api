@@ -1,0 +1,7 @@
+pkgtype(kind: "library")
+
+supported_targets = "native"
+
+import {
+  "anydb/api/crypto/native",
+}

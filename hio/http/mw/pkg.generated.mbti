@@ -1,0 +1,72 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "anydb/api/hio/http/mw"
+
+import {
+  "anydb/api/hio/http/base",
+  "anydb/api/hio/http/srv",
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub let real_ip_key : @base.AttrKey[String]
+
+pub fn real_ip_of(@srv.Request) -> String
+
+// Errors
+
+// Types and methods
+pub struct BodyLimit {
+  // private fields
+}
+pub fn BodyLimit::BodyLimit(Int32) -> Self
+pub fn BodyLimit::wrap(Self, &@srv.Service) -> &@srv.Service
+pub impl @srv.Layer for BodyLimit
+
+pub struct Cors {
+  // private fields
+}
+pub fn Cors::Cors() -> Self
+pub fn Cors::with_credential(Self, Bool) -> Self
+pub fn Cors::with_headers(Self, String) -> Self
+pub fn Cors::with_max_age(Self, Int32) -> Self
+pub fn Cors::with_methods(Self, String) -> Self
+pub fn Cors::with_origin(Self, CorsOrigin) -> Self
+pub fn Cors::wrap(Self, &@srv.Service) -> &@srv.Service
+pub impl @srv.Layer for Cors
+
+#derive(Eq, @debug.Debug)
+pub(all) enum CorsOrigin {
+  Any
+  Fixed(Array[String])
+}
+
+pub struct RealIp {
+  // private fields
+}
+pub fn RealIp::RealIp() -> Self
+pub fn RealIp::trusted(Self) -> Self
+pub fn RealIp::with_trusted_proxies(Self, Array[String]) -> Self
+pub fn RealIp::wrap(Self, &@srv.Service) -> &@srv.Service
+pub impl @srv.Layer for RealIp
+
+pub struct TraceLog {
+  // private fields
+}
+pub fn TraceLog::TraceLog(on_log? : (TraceRecord) -> Unit) -> Self
+pub fn TraceLog::with_log() -> Self
+pub fn TraceLog::wrap(Self, &@srv.Service) -> &@srv.Service
+pub impl @srv.Layer for TraceLog
+
+#derive(Eq, @debug.Debug)
+pub(all) struct TraceRecord {
+  meth : String
+  path : String
+  query : String
+  status : Int32
+  peer_ip : String
+  duration_ms : Double
+}
+
+// Type aliases
+
+// Traits

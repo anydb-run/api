@@ -1,0 +1,83 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "anydb/api/ihash/internal/portable"
+
+// Values
+pub const M_CTR : UInt64 = 0xD1B5_4A32_D192_ED03
+
+pub fn aes_enc_words_scalar(FixedArray[UInt32], FixedArray[UInt32], FixedArray[UInt32], FixedArray[UInt32], UInt32, UInt32, UInt32, UInt32) -> (UInt32, UInt32, UInt32, UInt32)
+
+pub fn ctr_fill_u64_fast_impl(FixedArray[Byte], UInt64, FixedArray[UInt64], Int32, Int32) -> Bool
+
+pub let empty_bytes_dummy : Bytes
+
+pub let empty_fixed_dummy : FixedArray[Byte]
+
+pub let tbls : IhashTables
+
+pub fn w_add64(Word4, Word4) -> Word4
+
+pub fn w_compress_short(Bool, Bytes, FixedArray[Byte], Int32, Int32, UInt64, Bool) -> (Word4, Word4)
+
+pub fn w_dup32(UInt32) -> Word4
+
+pub fn w_expand_seed(UInt64) -> Word4
+
+pub fn w_finalize4(Word4, Word4, Word4, Word4, Word4, Bool) -> (Word4, Word4)
+
+pub fn w_finalize_hi(Word4, Word4, Word4, Bool) -> Word4
+
+pub fn w_lane_key(FixedArray[UInt32], Int32, Bool, Word4) -> Word4
+
+pub fn w_ld_bytes(Bytes, Int32) -> Word4
+
+pub fn w_ld_fixed(FixedArray[Byte], Int32) -> Word4
+
+pub fn w_ld_tbl(FixedArray[UInt32], Int32) -> Word4
+
+pub fn w_load_short_bytes(Bytes, Int32, Int32) -> Word4
+
+pub fn w_load_short_fixed(FixedArray[Byte], Int32, Int32) -> Word4
+
+pub fn w_pair64(UInt64, UInt64) -> Word4
+
+pub fn w_pre_fl(Word4, Word4) -> Word4
+
+pub fn w_pre_r1(Word4, Word4) -> Word4
+
+pub fn w_st_fixed(FixedArray[Byte], Int32, Word4) -> Unit
+
+pub fn w_to_u64(Word4) -> UInt64
+
+pub fn w_xor(Word4, Word4) -> Word4
+
+pub let w_zero : Word4
+
+pub fn w_zip8(Word4) -> Word4
+
+// Errors
+
+// Types and methods
+pub(all) struct IhashTables {
+  sv0 : FixedArray[UInt32]
+  lane : FixedArray[UInt32]
+  lane_sv0 : FixedArray[UInt32]
+  fin : FixedArray[UInt32]
+  stream_key : FixedArray[UInt32]
+  stream_fin : FixedArray[UInt32]
+  sbox : FixedArray[Byte]
+  t0 : FixedArray[UInt32]
+  t1 : FixedArray[UInt32]
+  t2 : FixedArray[UInt32]
+  t3 : FixedArray[UInt32]
+}
+
+pub(all) struct Word4 {
+  w0 : UInt32
+  w1 : UInt32
+  w2 : UInt32
+  w3 : UInt32
+}
+
+// Type aliases
+
+// Traits

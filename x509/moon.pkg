@@ -1,0 +1,17 @@
+pkgtype(kind: "library")
+
+supported_targets = "native"
+
+import {
+  "anydb/api/crypto/native" @primitives,
+  "moonbitlang/core/encoding/utf8",
+}
+
+import {
+  "moonbitlang/core/encoding/base64",
+} for "test"
+
+options(
+  "native-stub": [ "store.c", "platform.c", "p384.c", "p521.c" ],
+  link: { "native": { "stub-cc-flags": "-O2" } },
+)

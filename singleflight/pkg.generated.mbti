@@ -1,0 +1,38 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "anydb/api/singleflight"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub suberror FlightError {
+  FlightCancelled
+}
+pub fn FlightError::message(Self) -> String
+
+// Types and methods
+pub struct Flight[T] {
+  // private fields
+}
+pub fn[T] Flight::Flight() -> Self[T]
+pub fn[T] Flight::forget(Self[T]) -> Unit
+pub fn[T] Flight::is_active(Self[T]) -> Bool
+pub async fn[T] Flight::run(Self[T], async () -> T) -> T
+
+pub struct Group[K, V] {
+  // private fields
+}
+pub fn[K : Eq + Hash, V] Group::Group() -> Self[K, V]
+pub fn[K, V] Group::clear(Self[K, V]) -> Unit
+pub fn[K : Eq + Hash, V] Group::forget(Self[K, V], K) -> Unit
+pub fn[K : Eq + Hash, V] Group::is_active(Self[K, V], K) -> Bool
+pub fn[K, V] Group::length(Self[K, V]) -> Int32
+pub async fn[K : Eq + Hash, V] Group::run(Self[K, V], K, async () -> V) -> V
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,78 @@
+{
+  "updated_at": "2026-12-18T01:48:54.305Z",
+  "platform": "darwin-arm64",
+  "http_native": [
+    {
+      "id": "headers_get_set_64",
+      "us": 7.480686090225564,
+      "ops": 64
+    },
+    {
+      "id": "cookie_get_multi_64",
+      "us": 7.7403813604713445,
+      "ops": 64
+    },
+    {
+      "id": "router_mw_put_16",
+      "us": 11.324747624703088,
+      "ops": 16
+    },
+    {
+      "id": "h1_pipe_get_20",
+      "us": 154.97149624060148,
+      "ops": 20
+    },
+    {
+      "id": "h1_pipe_put_10",
+      "us": 155.29466399999998,
+      "ops": 10
+    }
+  ],
+  "http_wasm_gc": [
+    {
+      "id": "headers_get_set_64",
+      "us": 6.973994893951296,
+      "ops": 64
+    },
+    {
+      "id": "cookie_get_multi_64",
+      "us": 11.619826287978862,
+      "ops": 64
+    },
+    {
+      "id": "router_mw_put_16",
+      "us": 6.761304710793082,
+      "ops": 16
+    },
+    {
+      "id": "h1_pipe_get_20",
+      "us": 27.73130817610063,
+      "ops": 20
+    },
+    {
+      "id": "h1_pipe_put_10",
+      "us": 31.67157142857143,
+      "ops": 10
+    }
+  ],
+  "http_tcp": [
+    {
+      "id": "tcp_get_c1_300",
+      "ours_us": 8557.875,
+      "official_us": 7756.041,
+      "reqs": 300
+    },
+    {
+      "id": "tcp_get_c16_1600",
+      "ours_us": 30213.166,
+      "official_us": 29808.125,
+      "reqs": 1600
+    },
+    {
+      "id": "tcp_put128_c16_1600",
+      "ours_us": 28097.833000000002,
+      "official_us": 34460.875,
+      "reqs": 1600
+    }
+  ]
+}

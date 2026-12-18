@@ -1,0 +1,17 @@
+pkgtype(kind: "library")
+
+supported_targets = "native"
+
+import {
+  "anydb/api/hio/http/base",
+  "anydb/api/hio/http/srv",
+  "anydb/api/zstd",
+  "anydb/api/zstd/core" @zstd_core,
+  "moonbitlang/core/debug",
+}
+
+import {
+  "anydb/api/hio/exec",
+  "moonbitlang/core/bench",
+  "moonbitlang/core/encoding/utf8",
+} for "test"

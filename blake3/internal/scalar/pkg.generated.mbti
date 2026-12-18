@@ -1,0 +1,19 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "anydb/api/blake3/internal/scalar"
+
+// Values
+pub fn compress_parent_pairs(FixedArray[UInt32], Int32, FixedArray[UInt32], UInt32, FixedArray[UInt32], SimdBatchCtx, FixedArray[UInt32]) -> Unit
+
+pub fn subtree_hash_impl(Bytes, Int32, Int32, UInt64, FixedArray[UInt32], UInt32, Bool, Int32) -> Bytes
+
+// Errors
+
+// Types and methods
+pub struct SimdBatchCtx {
+  // private fields
+}
+pub fn SimdBatchCtx::new() -> Self
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,50 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "anydb/api/ihash"
+
+// Values
+pub fn hash128(BytesView, seed? : UInt64) -> Bytes
+
+pub fn hash256(BytesView, seed? : UInt64) -> Bytes
+
+pub fn hash256_fixedarray(FixedArray[Byte], Int32, Int32, FixedArray[Byte], seed? : UInt64) -> Unit
+
+pub fn hash32(BytesView, seed? : UInt64) -> UInt32
+
+pub fn hash64(BytesView, seed? : UInt64) -> UInt64
+
+pub fn hash64_fixedarray(FixedArray[Byte], Int32, Int32, seed? : UInt64) -> UInt64
+
+// Errors
+
+// Types and methods
+pub struct Hasher {
+  // private fields
+}
+pub fn Hasher::Hasher(seed? : UInt64) -> Self
+pub fn Hasher::finalize(Self) -> UInt64
+pub fn Hasher::finalize_uint128(Self) -> (UInt64, UInt64)
+pub fn Hasher::reset(Self) -> Unit
+pub fn Hasher::update(Self, BytesView) -> Unit
+pub fn Hasher::write_byte(Self, Byte) -> Unit
+pub fn Hasher::write_uint128(Self, UInt64, UInt64) -> Unit
+pub fn Hasher::write_uint16(Self, UInt16) -> Unit
+pub fn Hasher::write_uint32(Self, UInt32) -> Unit
+pub fn Hasher::write_uint64(Self, UInt64) -> Unit
+
+pub struct Stream {
+  // private fields
+}
+pub fn Stream::Stream(BytesView, seed? : UInt64) -> Self
+pub fn Stream::fill(Self, FixedArray[Byte], offset? : Int32, length? : Int32) -> Unit
+pub fn Stream::fill_uint64(Self, FixedArray[UInt64], offset? : Int32, length? : Int32) -> Unit
+pub fn Stream::fork(Self, BytesView) -> Self
+pub fn Stream::from_root(Bytes) -> Self
+pub fn Stream::next_uint64(Self) -> UInt64
+pub fn Stream::position(Self) -> UInt64
+pub fn Stream::root(Self) -> Bytes
+pub fn Stream::seek(Self, UInt64) -> Unit
+pub fn Stream::xor_in_place(Self, FixedArray[Byte], offset? : Int32, length? : Int32) -> Unit
+
+// Type aliases
+
+// Traits

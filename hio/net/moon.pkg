@@ -1,0 +1,33 @@
+pkgtype(kind: "library")
+
+supported_targets = "native+wasm+wasm-gc+js"
+
+import {
+  "anydb/api/hio/trait",
+  "anydb/api/time",
+  "anydb/api/hio/exec",
+  "anydb/api/hio/mock",
+}
+
+#cfg(target="native")
+import {
+  "anydb/api/hio/net/internal/native" @imp,
+}
+
+#cfg(any(target="wasm", target="wasm-gc", target="js"))
+import {
+  "anydb/api/hio/net/internal/cf" @imp,
+}
+
+#cfg(target="native")
+import {
+  "anydb/api/hio/net/internal/native",
+  "anydb/api/hio/sys",
+  "anydb/api/hio/tls",
+} for "test"
+
+options(
+  "allow-experimental-packages": true,
+)
+
+warnings = "-unused_package"

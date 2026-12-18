@@ -1,0 +1,40 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "anydb/api/rand"
+
+import {
+  "anydb/api/ihash",
+  "moonbitlang/core/random",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct Rng {
+  // private fields
+}
+pub fn Rng::Rng(seed? : UInt64) -> Self
+pub fn Rng::boolean(Self) -> Bool
+pub fn[T] Rng::choose(Self, ArrayView[T]) -> T?
+pub fn Rng::double(Self) -> Double
+pub fn Rng::fill_bytes(Self, Int32) -> Bytes
+pub fn Rng::fill_fixedarray(Self, FixedArray[Byte], offset? : Int32, length? : Int32) -> Unit
+pub fn Rng::float(Self) -> Float
+pub fn Rng::fork(Self, BytesView) -> Self
+pub fn Rng::from_bytes(BytesView) -> Self
+pub fn Rng::from_stream(@ihash.Stream) -> Self
+pub fn Rng::int32(Self) -> Int32
+pub fn Rng::int32_range(Self, Int32, Int32) -> Int32
+pub fn Rng::int64(Self) -> Int64
+pub fn Rng::seek(Self, UInt64) -> Unit
+pub fn[T] Rng::shuffle(Self, Array[T]) -> Unit
+pub fn Rng::uint32(Self) -> UInt32
+pub fn Rng::uint32_range(Self, UInt32) -> UInt32
+pub fn Rng::uint64(Self) -> UInt64
+pub fn Rng::uint64_range(Self, UInt64) -> UInt64
+pub impl @random.Source for Rng
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,41 @@
+pkgtype(kind: "library")
+
+supported_targets = "native+wasm+wasm-gc+js"
+
+import {
+  "anydb/api/buf",
+  "anydb/api/conn",
+  "anydb/api/lru",
+  "anydb/api/hio/exec",
+  "anydb/api/hio/net",
+  "anydb/api/log",
+  "anydb/api/peer",
+  "anydb/api/pg_proto",
+  "anydb/api/scram",
+  "anydb/api/singleflight",
+  "anydb/api/time",
+  "anydb/api/uri",
+  "moonbitlang/core/deque",
+}
+
+import {
+  "anydb/api/hio/exec",
+  "anydb/api/hio/mock",
+  "anydb/api/hio/net",
+  "anydb/api/pg_proto",
+  "moonbitlang/core/buffer",
+  "moonbitlang/core/encoding/utf8",
+  "moonbitlang/core/string",
+} for "test"
+
+#cfg(target="native")
+import {
+  "anydb/api/hio/sys",
+  "anydb/api/hio/trait",
+  "moonbitlang/core/env",
+} for "test"
+
+options(
+  "allow-experimental-packages": true,
+  targets: { "pg_native_test.mbt": [ "native" ] },
+)

@@ -1,0 +1,9 @@
+pkgtype(kind: "executable")
+
+supported_targets = "native"
+
+import {
+  "anydb/api/bench" @bench_util,
+  "anydb/api/zstd",
+  "anydb/api/zstd/core",
+}

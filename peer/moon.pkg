@@ -1,0 +1,20 @@
+pkgtype(kind: "library")
+
+supported_targets = "native+wasm+wasm-gc+js"
+
+import {
+  "anydb/api/lb",
+  "anydb/api/hio/exec",
+  "anydb/api/singleflight",
+  "anydb/api/time",
+  "anydb/api/uri",
+  "moonbitlang/core/random",
+}
+
+import {
+  "anydb/api/hio/exec",
+} for "test"
+
+options(
+  "allow-experimental-packages": true,
+)

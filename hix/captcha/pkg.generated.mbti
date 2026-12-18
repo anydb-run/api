@@ -1,0 +1,141 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "anydb/api/hix/captcha"
+
+import {
+  "anydb/api/hio/http/srv",
+  "anydb/api/hix/core",
+  "anydb/icode/lib",
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub const DEFAULT_CAPTCHA_PATH : String = "/captcha"
+
+pub const MAX_CLICK_ANSWER_BYTES : Int32 = 256
+
+pub fn decode_click_answer(Bytes) -> (Bytes, Array[@anydb/api/captcha.Click]) raise @lib.IcodeError
+
+pub fn encode_challenge(@anydb/api/captcha.Challenge) -> Bytes
+
+pub async fn extract_captcha(@core.Ctx) -> Captcha raise @core.StatusError
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub struct Captcha {
+  // private fields
+}
+pub fn Captcha::Captcha() -> Self
+pub impl @core.Extract for Captcha
+
+pub struct CaptchaLayer {
+  // private fields
+}
+pub fn[S : @anydb/api/captcha.Store] CaptchaLayer::CaptchaLayer(@anydb/api/captcha.Captcha[S], path? : String) -> Self
+pub fn CaptchaLayer::wrap(Self, &@srv.Service) -> &@srv.Service
+pub impl @srv.Layer for CaptchaLayer
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ClickAnswer {
+  seed : Bytes
+  clicks : Array[(UInt16, UInt16)]
+}
+pub impl @lib.Decode for ClickAnswer
+pub impl @lib.Encode for ClickAnswer
+
+#derive(Eq, @debug.Debug)
+pub struct Seed16 {
+  bytes : Bytes
+}
+pub fn Seed16::Seed16(Bytes) -> Self
+pub fn Seed16::try_new(Bytes) -> Self?
+pub impl @lib.Decode for Seed16
+pub impl @lib.Encode for Seed16
+
+#derive(Eq, @debug.Debug)
+pub(all) struct WireChallenge {
+  seed : Seed16
+  width : UInt16
+  height : UInt16
+  round_li : Array[WireRound]
+}
+pub fn WireChallenge::icode_decode(Bytes, limit? : Int32) -> Self raise @lib.IcodeError
+pub fn WireChallenge::icode_encode(Self) -> Bytes
+pub impl @lib.Decode for WireChallenge
+pub impl @lib.Encode for WireChallenge
+
+pub struct WireChallengeDec {
+  // private fields
+}
+pub fn WireChallengeDec::decode(Self) -> WireChallenge
+pub fn WireChallengeDec::new() -> Self
+pub fn WireChallengeDec::populate(Self, @lib.In, Int32) -> Unit raise @lib.IcodeError
+pub fn WireChallengeDec::validate(Self) -> Unit raise @lib.IcodeError
+
+pub struct WireChallengeEnc {
+  // private fields
+}
+pub fn WireChallengeEnc::collect(Self, @lib.Out) -> Unit
+pub fn WireChallengeEnc::encode(Self, WireChallenge) -> Unit
+pub fn WireChallengeEnc::encode_arr(Self, Array[WireChallenge]) -> Unit
+pub fn WireChallengeEnc::new() -> Self
+pub fn WireChallengeEnc::reserve(Self, Int32) -> Unit
+
+#derive(Eq, @debug.Debug)
+pub(all) struct WireKind {
+  code : Byte
+}
+pub fn WireKind::icode_decode(Bytes, limit? : Int32) -> Self raise @lib.IcodeError
+pub fn WireKind::icode_encode(Self) -> Bytes
+pub impl @lib.Decode for WireKind
+pub impl @lib.Encode for WireKind
+
+pub struct WireKindDec {
+  // private fields
+}
+pub fn WireKindDec::decode(Self) -> WireKind
+pub fn WireKindDec::new() -> Self
+pub fn WireKindDec::populate(Self, @lib.In, Int32) -> Unit raise @lib.IcodeError
+pub fn WireKindDec::validate(Self) -> Unit raise @lib.IcodeError
+
+pub struct WireKindEnc {
+  // private fields
+}
+pub fn WireKindEnc::collect(Self, @lib.Out) -> Unit
+pub fn WireKindEnc::encode(Self, WireKind) -> Unit
+pub fn WireKindEnc::encode_arr(Self, Array[WireKind]) -> Unit
+pub fn WireKindEnc::new() -> Self
+pub fn WireKindEnc::reserve(Self, Int32) -> Unit
+
+#derive(Eq, @debug.Debug)
+pub(all) struct WireRound {
+  kind : WireKind
+  tip_li : Array[String]
+  webp : Bytes
+}
+pub fn WireRound::icode_decode(Bytes, limit? : Int32) -> Self raise @lib.IcodeError
+pub fn WireRound::icode_encode(Self) -> Bytes
+pub impl @lib.Decode for WireRound
+pub impl @lib.Encode for WireRound
+
+pub struct WireRoundDec {
+  // private fields
+}
+pub fn WireRoundDec::decode(Self) -> WireRound
+pub fn WireRoundDec::new() -> Self
+pub fn WireRoundDec::populate(Self, @lib.In, Int32) -> Unit raise @lib.IcodeError
+pub fn WireRoundDec::validate(Self) -> Unit raise @lib.IcodeError
+
+pub struct WireRoundEnc {
+  // private fields
+}
+pub fn WireRoundEnc::collect(Self, @lib.Out) -> Unit
+pub fn WireRoundEnc::encode(Self, WireRound) -> Unit
+pub fn WireRoundEnc::encode_arr(Self, Array[WireRound]) -> Unit
+pub fn WireRoundEnc::new() -> Self
+pub fn WireRoundEnc::reserve(Self, Int32) -> Unit
+
+// Type aliases
+
+// Traits

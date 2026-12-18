@@ -1,0 +1,10 @@
+pkgtype(kind: "library")
+
+supported_targets = "wasm-gc"
+
+import {
+  "anydb/api/hio/cf" @cf_rt,
+  "anydb/api/hio/exec",
+  "anydb/api/hio/http/base",
+  "anydb/api/hio/http/srv",
+}

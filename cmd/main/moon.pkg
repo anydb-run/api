@@ -1,0 +1,5 @@
+// import {
+//   "anydb/api" @lib,
+// }
+
+pkgtype(kind: "executable")

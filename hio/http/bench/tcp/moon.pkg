@@ -1,0 +1,18 @@
+pkgtype(kind: "executable")
+
+supported_targets = "native"
+
+import {
+  "anydb/api/buf",
+  "anydb/api/hio/exec",
+  "anydb/api/hio/http/base",
+  "anydb/api/hio/http/h1",
+  "anydb/api/hio/http/srv",
+  "anydb/api/hio/net",
+  "anydb/api/hio/sys",
+  "anydb/api/hio/trait",
+  "moonbitlang/core/async",
+  "moonbitlang/core/async/http" @core_http,
+  "moonbitlang/core/async/socket",
+  "moonbitlang/core/bench" @mbench,
+}

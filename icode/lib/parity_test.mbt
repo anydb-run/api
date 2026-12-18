@@ -1,0 +1,250 @@
+///|
+fn hex_encode(bytes : Bytes) -> String {
+  let digits = "0123456789abcdef"
+  let sb = StringBuilder()
+  for b in bytes {
+    let v = b.to_int()
+    sb.write_char(digits[(v >> 4) & 0xF].to_int().unsafe_to_char())
+    sb.write_char(digits[v & 0xF].to_int().unsafe_to_char())
+  }
+  sb.to_string()
+}
+
+///|
+fn hex_decode(hex : String) -> Bytes {
+  let n = hex.length() / 2
+  let arr = FixedArray::make(n, b'\x00')
+  fn nib(c : UInt16) -> Int32 {
+    let v = c.to_int()
+    if v >= '0'.to_int() && v <= '9'.to_int() {
+      v - '0'.to_int()
+    } else {
+      v - 'a'.to_int() + 10
+    }
+  }
+
+  for i in 0..<n {
+    let hi = nib(hex.unsafe_get(i * 2))
+    let lo = nib(hex.unsafe_get(i * 2 + 1))
+    arr.unsafe_set(i, ((hi << 4) | lo).to_byte())
+  }
+  Bytes::from_array(arr)
+}
+
+///|
+fn[T : @lib.Encode + @lib.Decode + Eq + Debug] assert_rust_parity(
+  v : T,
+  rust_hex : String,
+) -> Unit raise {
+  let encoded = @lib.encode(v)
+  assert_eq(hex_encode(encoded), rust_hex)
+  let decoded : T = @lib.decode(hex_decode(rust_hex))
+  assert_eq(decoded, v)
+}
+
+///|
+test "wire-format byte-for-byte parity with Rust icode" {
+  assert_rust_parity(42U, "2a00000000")
+  assert_rust_parity(-123456, "c01dfeff00")
+  assert_rust_parity((23.5 : Float), "0000bc4100")
+  assert_rust_parity(3.141592653589793, "182d4454fb21094000")
+  assert_rust_parity("你好🚀", "000ae4bda0e5a5bdf09f9a8000")
+
+  let bools = Array::makei(20, i => i % 3 == 0)
+  assert_rust_parity(bools, "14020049920400")
+
+  let u32_planar = Array::makei(40, i => {
+    (100_000 + i % 10).reinterpret_as_uint()
+  })
+  assert_rust_parity(
+    u32_planar, "2803a08601000400103254769810325476981032547698103254769800",
+  )
+
+  let i32_pfor = Array::makei(64, i => if i == 17 { 999 } else { -10 + i % 5 })
+  assert_rust_parity(
+    i32_pfor, "4005f6ffffff05001032042143103204f1431032042143103204214310320421431032042143103201f10300000000000c000000000000000000000000",
+  )
+
+  let f32_sparse = Array::makei(20, i => Float::from_int(i) * 0.5)
+  assert_rust_parity(
+    f32_sparse, "14010001000000000080004080c00020406080a0c0e00010203000007e7f7f8080808081818181818181818282828200",
+  )
+
+  let f32_dense = Array::makei(20, i => {
+    Float::from_int(i) * (0.1 : Float) + (0.123456 : Float)
+  })
+  assert_rust_parity(
+    f32_dense, "1400004c0c746ca0d4063a38d06a049e36d06a049e9c00ada3389e0235689ccf019a34ce67019a34ce670000f9c94bb10c3f72a5d8061f39526c869fb9d2ec03047b1022333343444444445400",
+  )
+
+  let str_const = Array::make(16, "same")
+  assert_rust_parity(str_const, "1001000473616d6500")
+
+  let str_dict = Array::makei(30, i => "item_\{i % 4}")
+  assert_rust_parity(
+    str_dict, "1e0103060606066974656d5f306974656d5f316974656d5f326974656d5f330300e4e4e4e4e4e4e40400",
+  )
+
+  let map : @sorted_map.SortedMap[String, UInt32] = @sorted_map.from_array([
+    ("a", 10U),
+    ("b", 20U),
+  ])
+  assert_rust_parity(map, "0200010161620a0000001400000000")
+
+  assert_rust_parity((), "00")
+  assert_rust_parity([true, false, true, false, true], "05010001000100")
+  assert_rust_parity(Array::make(16, false), "10010000")
+  assert_rust_parity(Array::make(16, true), "10010100")
+
+  let u8_raw = Array::makei(32, i => ((i * 37 + 11) & 0xFF).to_byte())
+  assert_rust_parity(
+    u8_raw, "20000b30557a9fc4e90e33587da2c7ec11365b80a5caef14395e83a8cdf2173c618600",
+  )
+  assert_rust_parity(Array::make(16, b'\x5a'), "10015a00")
+  assert_rust_parity(
+    Array::makei(16, i => (20 + i % 2).to_byte()),
+    "100214aaaa00",
+  )
+  assert_rust_parity(
+    Array::makei(16, i => (100 + i % 4).to_byte()),
+    "100364e4e4e4e400",
+  )
+  assert_rust_parity(
+    Array::makei(20, i => (200 + i % 16).to_byte()),
+    "1404c81032547698badcfe103200",
+  )
+  let u8_pfor = Array::makei(33, i => {
+    if i == 17 {
+      b'\x64'
+    } else {
+      ((250 + i % 8) & 0xFF).to_byte()
+    }
+  })
+  assert_rust_parity(u8_pfor, "2105f387a9cbed87a9cbedf7a9cbed87a9cbed07016400")
+
+  let i16_lt8 : Array[Int16] = [
+    (-1 : Int16),
+    (0 : Int16),
+    (32767 : Int16),
+    (-32768 : Int16),
+  ]
+  assert_rust_parity(i16_lt8, "04ffff0000ff7f008000")
+  assert_rust_parity(
+    Array::makei(32, i => Int16::from_int(-500 + i * 3)),
+    "20030cfe00000306090c0f1215181b1e2124272a2d303336393c3f4245484b4e5154575a5d00",
+  )
+  assert_rust_parity(
+    Array::makei(32, i => ((i * 2999) & 0xFFFF).to_uint16()),
+    "20000000b70b6e172523dc2e933a4a460152b85d6f692675dd80948c4b9802a4b9af70bb27c7ded295de4cea03f6ba01710d2819df2496304d3c0448bb53725f296b00",
+  )
+
+  assert_rust_parity(Array::make(16, 987654U), "100106120f0000")
+  assert_rust_parity(
+    Array::makei(40, i => -1000 + i * 7),
+    "280518fcffff0000070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11020000000000e000",
+  )
+  assert_rust_parity(
+    Array::makei(64, i => i.reinterpret_as_uint() * 2654435761U),
+    "400000000000b179379e62f36e3c136da6dac4e6dd787560151726da4cb5d753845388cdbbf13947f38feac02a2e9b3a62cc4cb4996afd2dd108aea708a75f214045109b77e3c114af81728ee61f23081ebed481555c85fb8cfa3675c498e7eefb36986833d549e26a73fa5ba211abd5d9af5c4f114e0dc948ecbe42808a6fbcb7282036efc6d1af266582295e0333a395a1e41ccd3f959604de46103c7cf789731aa803abb8597de2560af719f5bb7051936cea88311d64c0cfceddf76d7f572f0c30d166aae14a9e4892c4d5e6433e0d85f4b74423a5317cc156abb35f0725ebfdb89e229c69185a3a1a9291d8cb0bc9767c8500152dff37b3de786f518ff2a6ef00",
+  )
+
+  let i64_lt8 : Array[Int64] = [
+    -9223372036854775808L, -1L, 0L, 9223372036854775807L,
+  ]
+  assert_rust_parity(
+    i64_lt8, "040000000000000080ffffffffffffffff0000000000000000ffffffffffffff7f00",
+  )
+  assert_rust_parity(
+    Array::makei(24, i => -10_000_000_000_000L + i.to_int64() * 3L),
+    "180300608db1e7f6ffff00000306090c0f1215181b1e2124272a2d303336393c3f424500",
+  )
+  assert_rust_parity(
+    Array::make(12, 0xFFFF_FFFF_FFFF_FFFFUL),
+    "0c01ffffffffffffffff00",
+  )
+  assert_rust_parity(
+    Array::makei(20, i => i.to_uint64() * 0x9E37_79B9_7F4A_7C15UL),
+    "14000000000000000000157c4a7fb979379e2af894fe72f36e3c3f74df7d2c6da6da54f029fde5e6dd78696c747c9f6015177ee8befb58da4cb59364097b12548453a8e053facbcdbbf1bd5c9e798547f38fd2d8e8f83ec12a2ee7543378f83a62ccfcd07df7b1b4996a114dc8766b2ed10826c912f624a808a73b455d75de21404550c1a7f4979b77e3653df2735115af817ab93cf30a8fe61f8f358772c4081ebe00",
+  )
+
+  let f32_edge : Array[Float] = [
+    Float::reinterpret_from_uint(0x8000_0000U),
+    Float::reinterpret_from_uint(0x7F80_0000U),
+    Float::reinterpret_from_uint(0xFF80_0000U),
+    Float::reinterpret_from_uint(0x7F7F_FFFFU),
+  ]
+  assert_rust_parity(f32_edge, "04000000800000807f000080ffffff7f7f00")
+  let f64_edge : Array[Double] = [
+    0x8000_0000_0000_0000UL.reinterpret_as_double(),
+    0x7FF0_0000_0000_0000UL.reinterpret_as_double(),
+    0xFFF0_0000_0000_0000UL.reinterpret_as_double(),
+    0x0010_0000_0000_0000UL.reinterpret_as_double(),
+  ]
+  assert_rust_parity(
+    f64_edge, "040000000000000080000000000000f07f000000000000f0ff000000000000100000",
+  )
+  assert_rust_parity(
+    Array::makei(16, i => i.to_double() * 0.25),
+    "100100010001000100010001000000a0c0d0e0e8f0f80004080c1014181c00007f7f7f7f7f7f7f808080808080808000",
+  )
+  assert_rust_parity(
+    Array::makei(24, i => i.to_double() * 0.12345678901234 + 1.0),
+    "1800009832ca64fc942cc6b0fc4894e02c7ac6125eacf84490dc0000debd9b7a583716f4e958c837a61685f464d342b12190ff0000e8d1baa38c755e46178c0075e95ed246bb2fa4188d01750000a64df49b42e990376f4216e9bc9063370adeb185582cff00005bb7126eca2581dd1cca7825d3812fdd8b38e69442f09d0000f3e6dacdc0b4a79ac7c0bab4ada7a19a948e87817b746e00e0e3e7ebeff3f7fbff01030507090b0d0f11131517191b1d027f00feff00",
+  )
+
+  assert_rust_parity(['A', '中', '🚀'], "03410000002d4e000080f6010000")
+  assert_rust_parity(Array::make(16, 'λ'), "1001bb03000000")
+  assert_rust_parity(Bytes::make(300, b'\x07'), "ff2c01000000000000010700")
+  assert_rust_parity(Array::make(300, b'\x07'), "ff2c01000000000000010700")
+
+  assert_rust_parity("", "000000")
+  assert_rust_parity(["a", "", "hi"], "030001000261686900")
+  assert_rust_parity(
+    Array::make(5, "same"),
+    "0500040404040473616d6573616d6573616d6573616d6573616d6500",
+  )
+  assert_rust_parity(Array::make(16, "hello"), "1001000568656c6c6f00")
+  assert_rust_parity(
+    Array::makei(20, i => "键_\{i % 3}_🚀"),
+    "1401020a0a0ae994ae5f305ff09f9a80e994ae5f315ff09f9a80e994ae5f325ff09f9a800300244992244900",
+  )
+  assert_rust_parity(
+    Array::makei(64, i => "u_\{i}"),
+    "4000020300fcffffffffffff755f30755f31755f32755f33755f34755f35755f36755f37755f38755f39755f3130755f3131755f3132755f3133755f3134755f3135755f3136755f3137755f3138755f3139755f3230755f3231755f3232755f3233755f3234755f3235755f3236755f3237755f3238755f3239755f3330755f3331755f3332755f3333755f3334755f3335755f3336755f3337755f3338755f3339755f3430755f3431755f3432755f3433755f3434755f3435755f3436755f3437755f3438755f3439755f3530755f3531755f3532755f3533755f3534755f3535755f3536755f3537755f3538755f3539755f3630755f3631755f3632755f363300",
+  )
+  assert_rust_parity(
+    Array::makei(260, i => if i % 4 == 0 { "dup" } else { "s_\{i}" }),
+    "ff040100000000000000030300005054545454545454545454545454545454545454545454a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8a8647570735f31735f32735f33647570735f35735f36735f37647570735f39735f3130735f3131647570735f3133735f3134735f3135647570735f3137735f3138735f3139647570735f3231735f3232735f3233647570735f3235735f3236735f3237647570735f3239735f3330735f3331647570735f3333735f3334735f3335647570735f3337735f3338735f3339647570735f3431735f3432735f3433647570735f3435735f3436735f3437647570735f3439735f3530735f3531647570735f3533735f3534735f3535647570735f3537735f3538735f3539647570735f3631735f3632735f3633647570735f3635735f3636735f3637647570735f3639735f3730735f3731647570735f3733735f3734735f3735647570735f3737735f3738735f3739647570735f3831735f3832735f3833647570735f3835735f3836735f3837647570735f3839735f3930735f3931647570735f3933735f3934735f3935647570735f3937735f3938735f3939647570735f313031735f313032735f313033647570735f313035735f313036735f313037647570735f313039735f313130735f313131647570735f313133735f313134735f313135647570735f313137735f313138735f313139647570735f313231735f313232735f313233647570735f313235735f313236735f313237647570735f313239735f313330735f313331647570735f313333735f313334735f313335647570735f313337735f313338735f313339647570735f313431735f313432735f313433647570735f313435735f313436735f313437647570735f313439735f313530735f313531647570735f313533735f313534735f313535647570735f313537735f313538735f313539647570735f313631735f313632735f313633647570735f313635735f313636735f313637647570735f313639735f313730735f313731647570735f313733735f313734735f313735647570735f313737735f313738735f313739647570735f313831735f313832735f313833647570735f313835735f313836735f313837647570735f313839735f313930735f313931647570735f313933735f313934735f313935647570735f313937735f313938735f313939647570735f323031735f323032735f323033647570735f323035735f323036735f323037647570735f323039735f323130735f323131647570735f323133735f323134735f323135647570735f323137735f323138735f323139647570735f323231735f323232735f323233647570735f323235735f323236735f323237647570735f323239735f323330735f323331647570735f323333735f323334735f323335647570735f323337735f323338735f323339647570735f323431735f323432735f323433647570735f323435735f323436735f323437647570735f323439735f323530735f323531647570735f323533735f323534735f323535647570735f323537735f323538735f32353900",
+  )
+
+  let opt_none : Array[Int32?] = Array::make(12, None)
+  assert_rust_parity(opt_none, "0c010000")
+  assert_rust_parity(
+    Array::makei(12, i => Some(i)),
+    "0c01010204001032547698ba00",
+  )
+  assert_rust_parity(
+    Array::makei(20, i => if i % 3 == 0 { Some(i * 10) } else { None }),
+    "140200499204000000001e0000003c0000005a0000007800000096000000b400000000",
+  )
+  assert_rust_parity(
+    Array::makei(12, i => if i % 2 == 0 { Ok(i) } else { Err("e\{i}") }),
+    "0c0200550500000000020000000400000006000000080000000a000000000202020202036531653365356537653965313100",
+  )
+  assert_rust_parity(
+    [[1, 2], [], [3, 4, 5]],
+    "03020003010000000200000003000000040000000500000000",
+  )
+  let smap : @sorted_map.SortedMap[String, Int32] = @sorted_map.from_array([
+    ("k2", 2),
+    ("k1", 1),
+  ])
+  assert_rust_parity(smap, "020002026b316b32010000000200000000")
+  let sset : @sorted_set.SortedSet[String] = @sorted_set.from_array(["b", "a"])
+  assert_rust_parity(sset, "02000101616200")
+  assert_rust_parity((10, "ten"), "0a000000000374656e00")
+  assert_rust_parity(
+    (1, 2, 3, 4, 5, 6),
+    "01000000020000000300000004000000050000000600000000",
+  )
+}

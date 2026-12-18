@@ -1,0 +1,261 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "anydb/api/hio/trait"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror IoError {
+  IoError(kind~ : ErrorKind, code~ : Int32, msg~ : String)
+}
+pub fn IoError::code(Self) -> Int32
+pub fn IoError::kind(Self) -> ErrorKind
+pub fn IoError::message(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) suberror NetError {
+  ConnectFailed(String)
+  IoError(String)
+  TlsError(String)
+  Closed
+  InvalidAddress(String)
+}
+pub fn NetError::message(Self) -> String
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct Cap {
+  reactor : ReactorKind
+  ktls_tx : Bool
+  ktls_rx : Bool
+  cpu_pin : Bool
+  numa_aware : Bool
+  zero_copy_send : Bool
+  multishot_accept : Bool
+  multishot_recv : Bool
+  registered_fds : Bool
+}
+pub fn Cap::new(ReactorKind) -> Self
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CoreId(Int32)
+
+#derive(Eq, Hash, @debug.Debug)
+pub(all) enum CoreKind {
+  Perf
+  Eff
+}
+
+#derive(Eq, Hash, @debug.Debug)
+pub(all) struct CpuInfo {
+  id : Int32
+  kind : CoreKind
+  numa : NumaId
+  smt_group : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Domain {
+  V4
+  V6
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct DriverCfg {
+  sq_cap : Int32
+  cq_mult : Int32
+  fixed_fd_cap : Int32
+  submit_all : Bool
+  setup_tier : SetupTier
+  poll_mode : PollMode
+}
+pub fn DriverCfg::default() -> Self
+pub fn DriverCfg::validate(Self) -> Unit raise IoError
+pub impl Default for DriverCfg
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ErrorKind {
+  TimedOut
+  Interrupted
+  WouldBlock
+  NotFound
+  PermissionDenied
+  ConnectionRefused
+  ConnectionReset
+  ConnectionAborted
+  BrokenPipe
+  AddrInUse
+  AddrNotAvailable
+  InvalidInput
+  Unsupported
+  UnexpectedEof
+  Other
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum KtlsStatus {
+  Offloaded
+  SoftwareFallback(String)
+}
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct NumaId(Int32)
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Placement {
+  PerfCoreFirst
+  Auto
+  PinList(Array[Int32])
+}
+pub impl Default for Placement
+
+#derive(Eq, @debug.Debug)
+pub(all) struct PlatformDesc {
+  os_name : String
+  arch : String
+  reactor : ReactorKind
+  version : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum PollMode {
+  Interrupt
+  BusyPoll(us~ : Int32)
+  SqPoll(idle_us~ : Int32)
+  IoPoll
+}
+pub impl Default for PollMode
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ReactorKind {
+  IoUring
+  Epoll
+  Kqueue
+  Iocp
+  WasmCallback
+  Mock
+  Custom(String)
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum SetupTier {
+  Auto
+  SingleIssuer
+  Taskrun
+  TaskrunNoSqarray
+  Portable
+}
+pub impl Default for SetupTier
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Shutdown {
+  Read
+  Write
+  Both
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SockCfg {
+  reuse_addr : Bool
+  reuse_port : Bool
+  nodelay : Bool
+  snd_buf : Int32?
+  rcv_buf : Int32?
+  v6_only : Bool?
+  tcp_defer_accept : Int32?
+}
+pub fn SockCfg::default() -> Self
+pub impl Default for SockCfg
+
+#derive(Eq, @debug.Debug)
+pub(all) enum SockType {
+  Stream
+  Dgram
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct TlsConfig {
+  server_name : String?
+  verify : Bool
+  ca_pem_path : String?
+  allow_ktls : Bool
+  force_software_tls : Bool
+}
+pub fn TlsConfig::default() -> Self
+pub impl Default for TlsConfig
+
+#derive(Eq, @debug.Debug)
+pub(all) enum TlsMode {
+  Off
+  On
+  StartTls
+}
+pub fn TlsMode::from_int(Int32) -> Self
+pub fn TlsMode::to_int(Self) -> Int32
+
+// Type aliases
+
+// Traits
+pub(open) trait Clock {
+  fn mono_now_ns(Self) -> Int64
+  fn wall_now_ms(Self) -> Int64
+}
+
+pub(open) trait Dialer {
+  async fn dial(Self, String, Int32, tls~ : TlsMode, tls_config~ : TlsConfig) -> &Transport raise NetError
+}
+
+pub(open) trait IoDriver {
+  fn platform_desc(Self) -> PlatformDesc
+  fn cap(Self) -> Cap
+  fn flush_submit(Self) -> Int32 raise IoError
+  fn submit_wait(Self, Int32) -> Int32 raise IoError
+  fn wake_handle(Self) -> &RemoteWake
+  fn clock(Self) -> &Clock
+  fn reclaim_idle(Self) -> Unit
+  fn close(Self) -> Unit
+}
+
+pub(open) trait Listener {
+  fn local_port(Self) -> Int32
+  async fn accept(Self) -> (&Transport, String)?
+  fn close(Self) -> Unit
+}
+
+pub(open) trait Platform {
+  fn desc(Self) -> PlatformDesc
+  fn probe_topo(Self) -> &Topology raise IoError
+  fn new_driver(Self, DriverCfg) -> &IoDriver raise IoError
+  fn new_dialer(Self, &IoDriver) -> &Dialer raise IoError
+  fn listen_tcp(Self, &IoDriver, String, Int32, SockCfg) -> &Listener raise IoError
+}
+
+pub(open) trait RemoteWake {
+  fn wake(Self) -> Unit
+}
+
+pub(open) trait TlsAcceptor {
+  async fn accept_tls(Self, &Transport) -> &Transport raise NetError
+}
+
+pub(open) trait Topology {
+  fn allowed_cpus(Self) -> ArrayView[CpuInfo]
+  fn select_cores(Self, Int32, Placement) -> Array[CpuInfo] = _
+  fn pin_current(Self, CpuInfo) -> Bool
+  fn pin_verify(Self, Int32) -> Bool
+}
+
+pub(open) trait Transport {
+  async fn read(Self) -> Bytes? raise NetError
+  async fn write(Self, BytesView) -> Unit raise NetError
+  async fn start_tls(Self, host~ : String, tls_config~ : TlsConfig) -> Unit raise NetError
+  fn close(Self) -> Unit
+  fn is_closed(Self) -> Bool
+  fn try_writev(Self, BytesView, BytesView, BytesView) -> Int32 = _
+  async fn writev(Self, BytesView, BytesView, BytesView) -> Unit raise NetError = _
+  fn ktls_fd(Self) -> Int32 = _
+}

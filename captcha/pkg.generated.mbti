@@ -1,0 +1,108 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "anydb/api/captcha"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub const DEFAULT_MAX_SEEDS : Int32 = 4096
+
+pub const DEFAULT_TTL_S : Int32 = 600
+
+pub const MAX_ROUND : Int32 = 8
+
+pub const SALT_LEN : Int32 = 32
+
+pub const SEED_LEN : Int32 = 16
+
+pub fn create_challenge(Config, BytesView, BytesView) -> Challenge raise CaptchaError
+
+pub fn generate_round(Config, BytesView, BytesView, Int32) -> Round raise CaptchaError
+
+pub fn targets(Config, BytesView, BytesView, Int32) -> Array[Target] raise CaptchaError
+
+pub fn verify_clicks(Config, BytesView, BytesView, ArrayView[Click]) -> Unit raise CaptchaError
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror CaptchaError {
+  InvalidConfig
+  InvalidRound
+  InvalidLength
+  VerifyFail
+  Expired
+  WebpEncode
+  StoreError(String)
+}
+pub fn CaptchaError::message(Self) -> String
+
+// Types and methods
+pub struct Captcha[S] {
+  store : S
+  config : Config
+  // private fields
+}
+pub fn[S] Captcha::Captcha(S, BytesView, config? : Config) -> Self[S] raise CaptchaError
+pub async fn[S : Store] Captcha::create_with_seed(Self[S], Bytes) -> Challenge raise CaptchaError
+pub async fn[S : Store] Captcha::verify(Self[S], Bytes, ArrayView[Click]) -> Unit raise CaptchaError
+
+#derive(Eq, @debug.Debug)
+pub struct Challenge {
+  seed : Bytes
+  width : Int32
+  height : Int32
+  rounds : Array[Round]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Click {
+  x : Int32
+  y : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Config {
+  width : Int32
+  height : Int32
+  quality : Int32
+  ttl_s : Int32
+  round_count : Int32
+  hit_pad : Int32
+}
+pub fn Config::default() -> Self
+pub impl Default for Config
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Kind {
+  Icon
+}
+
+pub struct MemStore {
+  // private fields
+}
+pub fn MemStore::MemStore(max_entries? : Int32, now_ms? : () -> Int64) -> Self
+pub impl Store for MemStore
+
+#derive(Eq, @debug.Debug)
+pub struct Round {
+  kind : Kind
+  tips : Array[String]
+  webp : Bytes
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Target {
+  cx : Int32
+  cy : Int32
+  hit_r : Int32
+}
+pub fn Target::contains(Self, Int32, Int32) -> Bool
+
+// Type aliases
+
+// Traits
+pub(open) trait Store {
+  async fn put(Self, Bytes, ttl_s~ : Int32) -> Unit raise CaptchaError
+  async fn del(Self, Bytes) -> Bool raise CaptchaError
+}

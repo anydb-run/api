@@ -1,0 +1,28 @@
+pkgtype(kind: "library")
+
+supported_targets = "native"
+
+import {
+  "anydb/api/hio/trait",
+  "anydb/api/hio/exec",
+  "anydb/api/hio/sys",
+  "anydb/api/hio/sys/linux" @sys_linux,
+  "anydb/api/hio/sys/mac" @sys_mac,
+  "anydb/api/hio/sys/win" @sys_win,
+  "anydb/api/tls13",
+  "anydb/api/time",
+  "anydb/api/lru",
+  "anydb/api/heap",
+  "anydb/api/singleflight",
+}
+
+import {
+  "anydb/api/hio/mock",
+} for "test"
+
+options(
+  "allow-experimental-packages": true,
+  "native-stub": [ "cert.c" ],
+)
+
+warnings = "-unused_package"

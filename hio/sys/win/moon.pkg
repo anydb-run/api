@@ -1,0 +1,15 @@
+pkgtype(kind: "library")
+
+supported_targets = "native"
+
+import {
+  "anydb/api/hio/trait",
+  "anydb/api/hio/exec",
+  "anydb/api/time",
+  "moonbitlang/core/encoding/utf8",
+}
+
+options(
+  "native-stub": [ "iocp_stub.c" ],
+  link: { "native": { "stub-cc-flags": "-O2" } },
+)

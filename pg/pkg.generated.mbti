@@ -1,0 +1,209 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "anydb/api/pg"
+
+import {
+  "anydb/api/hio/trait",
+  "anydb/api/peer",
+  "anydb/api/pg_proto",
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub async fn[T] with_client(Config, async (Client) -> T) -> T
+
+pub async fn[T] with_peer(PeerConfig, async (PeerClient) -> T) -> T
+
+pub async fn[T] with_pool(PoolConfig, async (Pool) -> T) -> T
+
+pub async fn[T] with_url(StringView, async (PeerClient) -> T) -> T
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror PgError {
+  Transport(String)
+  Protocol(String)
+  Auth(String)
+  Server(@pg_proto.ServerError)
+  Decode(String)
+  Timeout
+  Closed
+}
+pub fn PgError::is_transport(Self) -> Bool
+pub fn PgError::message(Self) -> String
+
+// Types and methods
+pub struct Client {
+  // private fields
+}
+pub fn Client::auto_pipeline_enabled(Self) -> Bool
+pub fn Client::backend_key(Self) -> (Int32, Int32)?
+pub async fn Client::cancel_query(Self) -> Bool raise PgError
+pub fn Client::close(Self) -> Unit
+pub async fn Client::close_graceful(Self) -> Unit noraise
+pub async fn Client::connect(Config) -> Self raise PgError
+pub async fn Client::connect_with(&@trait.Transport, Config) -> Self raise PgError
+pub async fn Client::copy_in(Self, String, ArrayView[Bytes]) -> Int64 raise PgError
+pub async fn Client::copy_out(Self, String, (Bytes) -> Unit) -> Int64 raise PgError
+pub async fn Client::exec(Self, String, params? : Array[&@pg_proto.ToParam]) -> Int64 raise PgError
+pub fn Client::flush_count(Self) -> Int64
+pub fn Client::in_transaction(Self) -> Bool
+pub fn Client::is_closed(Self) -> Bool
+pub fn Client::is_idle(Self) -> Bool
+pub async fn Client::next_notification(Self) -> Notification raise PgError
+pub async fn Client::ping(Self) -> Unit raise PgError
+pub async fn Client::query(Self, String, params? : Array[&@pg_proto.ToParam]) -> QueryResult raise PgError
+pub async fn Client::query_one(Self, String, params? : Array[&@pg_proto.ToParam]) -> Row? raise PgError
+pub async fn[T : @pg_proto.FromSql] Client::query_scalar(Self, String, params? : Array[&@pg_proto.ToParam]) -> T? raise PgError
+pub fn Client::server_parameter(Self, String) -> String?
+pub fn Client::set_type_decoder(Self, Int32, (Bytes) -> @pg_proto.Value) -> Unit
+pub async fn Client::simple_query(Self, String) -> Array[QueryResult] raise PgError
+pub fn Client::take_notices(Self) -> Array[@pg_proto.ServerError]
+pub fn Client::transaction_status(Self) -> Byte
+pub fn Client::try_next_notification(Self) -> Notification?
+pub async fn[T] Client::with_tx(Self, async (Tx) -> T) -> T
+pub impl Executor for Client
+
+pub struct Config {
+  host : String
+  port : Int32
+  database : String
+  username : String?
+  password : String?
+  tls : @trait.TlsMode
+  tls_config : @trait.TlsConfig
+  tls_optional : Bool
+  connect_timeout_ms : Int32
+  query_timeout_ms : Int32
+  application_name : String?
+  stmt_cache_capacity : Int32
+  auto_pipeline : Bool
+  auto_pipeline_limit : Int32
+  cancel_on_timeout : Bool
+  on_query : ((String, Int64, Bool) -> Unit)?
+  dialer : &@trait.Dialer?
+}
+pub fn Config::Config(String, port? : Int32, database~ : String, username? : String?, password? : String?, tls? : @trait.TlsMode, tls_config? : @trait.TlsConfig, tls_optional? : Bool, connect_timeout_ms? : Int32, query_timeout_ms? : Int32, application_name? : String?, stmt_cache_capacity? : Int32, auto_pipeline? : Bool, auto_pipeline_limit? : Int32, cancel_on_timeout? : Bool, on_query? : ((String, Int64, Bool) -> Unit)?, dialer? : &@trait.Dialer?) -> Self
+pub fn Config::from_url(StringView) -> Self raise PgError
+
+#derive(Eq, @debug.Debug)
+pub struct Notification {
+  pid : Int32
+  channel : String
+  payload : String
+}
+
+pub struct PeerClient {
+  // private fields
+}
+pub fn PeerClient::active_peer(Self) -> @peer.Peer?
+pub fn PeerClient::close(Self) -> Unit
+pub async fn PeerClient::connect(PeerConfig) -> Self raise PgError
+pub async fn PeerClient::exec(Self, String, params? : Array[&@pg_proto.ToParam]) -> Int64 raise PgError
+pub fn PeerClient::is_closed(Self) -> Bool
+pub async fn PeerClient::ping(Self) -> Unit raise PgError
+pub async fn PeerClient::query(Self, String, params? : Array[&@pg_proto.ToParam]) -> QueryResult raise PgError
+pub async fn PeerClient::query_one(Self, String, params? : Array[&@pg_proto.ToParam]) -> Row? raise PgError
+pub async fn[T : @pg_proto.FromSql] PeerClient::query_scalar(Self, String, params? : Array[&@pg_proto.ToParam]) -> T? raise PgError
+pub fn PeerClient::read_only(Self) -> ReadOnly
+pub async fn PeerClient::reconnect(Self) -> Unit raise PgError
+pub async fn PeerClient::simple_query(Self, String) -> Array[QueryResult] raise PgError
+pub async fn[T] PeerClient::with_tx(Self, async (Tx) -> T) -> T
+pub impl Executor for PeerClient
+
+pub struct PeerConfig {
+  peers : Array[@peer.Peer]
+  balance : @peer.Balance
+  base_cooldown_ms : Int32
+  max_cooldown_ms : Int32
+  hedge_ms : Int32
+  node : Config
+}
+pub fn PeerConfig::PeerConfig(Array[@peer.Peer], node~ : Config, balance? : @peer.Balance, base_cooldown_ms? : Int32, max_cooldown_ms? : Int32, hedge_ms? : Int32) -> Self
+pub fn PeerConfig::from_hosts(Array[String], node~ : Config, balance? : @peer.Balance, base_cooldown_ms? : Int32, max_cooldown_ms? : Int32, hedge_ms? : Int32) -> Self raise PgError
+pub fn PeerConfig::from_url(StringView, balance? : @peer.Balance, base_cooldown_ms? : Int32, max_cooldown_ms? : Int32, hedge_ms? : Int32, query_timeout_ms? : Int32, stmt_cache_capacity? : Int32, auto_pipeline_limit? : Int32, cancel_on_timeout? : Bool, on_query? : ((String, Int64, Bool) -> Unit)?, dialer? : &@trait.Dialer?) -> Self raise PgError
+
+pub struct Pool {
+  // private fields
+}
+pub fn Pool::Pool(PoolConfig) -> Self
+pub fn Pool::close(Self) -> Unit
+pub async fn Pool::exec(Self, String, params? : Array[&@pg_proto.ToParam]) -> Int64 raise PgError
+pub fn Pool::idle_count(Self) -> Int32
+pub fn Pool::is_closed(Self) -> Bool
+pub async fn Pool::query(Self, String, params? : Array[&@pg_proto.ToParam]) -> QueryResult raise PgError
+pub async fn Pool::query_one(Self, String, params? : Array[&@pg_proto.ToParam]) -> Row? raise PgError
+pub async fn[T : @pg_proto.FromSql] Pool::query_scalar(Self, String, params? : Array[&@pg_proto.ToParam]) -> T? raise PgError
+pub async fn Pool::simple_query(Self, String) -> Array[QueryResult] raise PgError
+pub fn Pool::total_count(Self) -> Int32
+pub async fn[T] Pool::with_conn(Self, async (Client) -> T) -> T
+pub async fn[T] Pool::with_tx(Self, async (Tx) -> T) -> T
+pub impl Executor for Pool
+
+pub struct PoolConfig {
+  conn_config : Config
+  max_size : Int32
+  acquire_timeout_ms : Int32
+}
+pub fn PoolConfig::PoolConfig(Config, max_size? : Int32, acquire_timeout_ms? : Int32) -> Self
+
+#derive(Eq, @debug.Debug)
+pub struct QueryResult {
+  columns : Array[@pg_proto.Column]
+  rows : Array[Row]
+  command_tag : String
+  affected_rows : Int64
+}
+#alias("_[_]")
+pub fn QueryResult::at(Self, Int32) -> Row
+pub fn QueryResult::column_names(Self) -> Array[String]
+pub fn QueryResult::first(Self) -> Row?
+pub fn QueryResult::get(Self, Int32) -> Row?
+pub fn QueryResult::is_empty(Self) -> Bool
+pub fn QueryResult::length(Self) -> Int32
+pub fn[T : @pg_proto.FromSql] QueryResult::scalar(Self) -> T? raise PgError
+
+pub struct ReadOnly {
+  // private fields
+}
+pub async fn ReadOnly::exec(Self, String, params? : Array[&@pg_proto.ToParam]) -> Int64 raise PgError
+pub async fn ReadOnly::query(Self, String, params? : Array[&@pg_proto.ToParam]) -> QueryResult raise PgError
+pub async fn ReadOnly::query_one(Self, String, params? : Array[&@pg_proto.ToParam]) -> Row? raise PgError
+pub async fn[T : @pg_proto.FromSql] ReadOnly::query_scalar(Self, String, params? : Array[&@pg_proto.ToParam]) -> T? raise PgError
+pub async fn ReadOnly::simple_query(Self, String) -> Array[QueryResult] raise PgError
+pub impl Executor for ReadOnly
+
+#derive(Eq, @debug.Debug)
+pub struct Row {
+  columns : Array[@pg_proto.Column]
+  values : Array[@pg_proto.Value]
+  // private fields
+}
+#alias("_[_]")
+pub fn Row::at(Self, Int32) -> @pg_proto.Value
+pub fn Row::column_index(Self, String) -> Int32?
+pub fn[T : @pg_proto.FromSql] Row::decode(Self, Int32) -> T raise PgError
+pub fn[T : @pg_proto.FromSql] Row::decode_by_name(Self, String) -> T raise PgError
+pub fn Row::get(Self, Int32) -> @pg_proto.Value?
+pub fn Row::get_by_name(Self, String) -> @pg_proto.Value?
+pub fn Row::is_empty(Self) -> Bool
+pub fn Row::length(Self) -> Int32
+
+pub struct Tx {
+  // private fields
+}
+pub async fn Tx::exec(Self, String, params? : Array[&@pg_proto.ToParam]) -> Int64 raise PgError
+pub async fn Tx::query(Self, String, params? : Array[&@pg_proto.ToParam]) -> QueryResult raise PgError
+pub async fn Tx::query_one(Self, String, params? : Array[&@pg_proto.ToParam]) -> Row? raise PgError
+pub async fn[T : @pg_proto.FromSql] Tx::query_scalar(Self, String, params? : Array[&@pg_proto.ToParam]) -> T? raise PgError
+pub async fn Tx::simple_query(Self, String) -> Array[QueryResult] raise PgError
+pub impl Executor for Tx
+
+// Type aliases
+
+// Traits
+pub(open) trait Executor {
+  async fn query(Self, String, params? : Array[&@pg_proto.ToParam]) -> QueryResult raise PgError
+  async fn query_one(Self, String, params? : Array[&@pg_proto.ToParam]) -> Row? raise PgError = _
+  async fn exec(Self, String, params? : Array[&@pg_proto.ToParam]) -> Int64 raise PgError = _
+  async fn simple_query(Self, String) -> Array[QueryResult] raise PgError
+}

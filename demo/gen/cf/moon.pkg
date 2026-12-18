@@ -1,0 +1,21 @@
+pkgtype(kind: "foreign_library")
+
+supported_targets = "wasm-gc"
+
+import {
+  "anydb/api/demo/gen/api",
+  "anydb/api/demo/mw",
+  "anydb/api/hio/cf" @cf_rt,
+  "anydb/api/hio/cf/socket" @cf_sock,
+  "anydb/api/hio/http/cf" @http_cf,
+  "anydb/api/log",
+}
+
+options(
+  link: {
+    "wasm-gc": {
+      "use-js-builtin-string": true,
+      "imported-string-constants": "wasm:js/string-constants",
+    },
+  },
+)

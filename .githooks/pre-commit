@@ -1,0 +1,4 @@
+#!/usr/bin/env -S bun
+import preCommit from '../tool/hook/preCommit.js'
+
+await preCommit()

@@ -1,0 +1,27 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "anydb/api/simd/internal/scalar"
+
+// Values
+pub fn eq_ascii_ignore_case(Bytes, Int32, Bytes, Int32, Int32) -> Bool
+
+pub fn find_byte(Bytes, Int32, Int32, Byte) -> Int32
+
+pub fn find_crlf(Bytes, Int32, Int32) -> Int32
+
+pub fn find_crlf2(Bytes, Int32, Int32) -> Int32
+
+pub fn find_lf(Bytes, Int32, Int32) -> Int32
+
+pub fn has_bad_ctl(Bytes, Int32, Int32, Bool) -> Bool
+
+pub fn is_all_ascii(Bytes, Int32, Int32) -> Bool
+
+pub fn scan_field_value(Bytes, Int32, Int32) -> (Bool, Bool)
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

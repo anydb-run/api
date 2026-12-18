@@ -1,0 +1,112 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "anydb/api/buf"
+
+import {
+  "anydb/api/simd",
+}
+
+// Values
+pub fn bytes_latin1_to_string(BytesView) -> String
+
+pub fn fixedarray_read_uint32_le(FixedArray[Byte], Int32) -> UInt32
+
+pub fn fixedarray_read_uint64_le(FixedArray[Byte], Int32) -> UInt64
+
+pub fn fixedarray_write_uint32_le(FixedArray[Byte], Int32, UInt32) -> Unit
+
+pub fn fixedarray_write_uint64_le(FixedArray[Byte], Int32, UInt64) -> Unit
+
+pub fn parse_ascii_int64(BytesView) -> Int64?
+
+pub fn read_uint16_be(BytesView, Int32) -> Int32
+
+pub fn read_uint16_le(BytesView, Int32) -> Int32
+
+pub fn read_uint24_le(BytesView, Int32) -> Int32
+
+pub fn read_uint32_be(BytesView, Int32) -> UInt32
+
+pub fn read_uint32_le(BytesView, Int32) -> UInt32
+
+pub fn read_uint64_be(BytesView, Int32) -> UInt64
+
+pub fn read_uint64_le(BytesView, Int32) -> UInt64
+
+pub fn string_latin1_to_bytes(StringView) -> Bytes
+
+pub fn utf8_byte_length(StringView) -> Int32
+
+// Errors
+
+// Types and methods
+pub struct ByteBuf {
+  // private fields
+}
+pub fn ByteBuf::ByteBuf(capacity? : Int32) -> Self
+pub fn ByteBuf::capacity(Self) -> Int32
+pub fn ByteBuf::clear(Self) -> Unit
+pub fn ByteBuf::is_empty(Self) -> Bool
+pub fn ByteBuf::length(Self) -> Int32
+pub fn ByteBuf::patch_uint32_be(Self, Int32, UInt32) -> Unit
+pub fn ByteBuf::patch_uint32_le(Self, Int32, UInt32) -> Unit
+pub fn ByteBuf::raw_data(Self) -> FixedArray[Byte]
+pub fn ByteBuf::reserve(Self, Int32) -> Unit
+pub fn ByteBuf::set_length(Self, Int32) -> Unit
+pub fn ByteBuf::shrink_if_idle(Self, Int32, Int32) -> Unit
+pub fn ByteBuf::to_bytes(Self) -> Bytes
+pub fn ByteBuf::truncate(Self, Int32) -> Unit
+pub fn ByteBuf::view(Self) -> BytesView
+pub fn ByteBuf::write_ascii_int64(Self, Int64) -> Unit
+pub fn ByteBuf::write_byte(Self, Byte) -> Unit
+pub fn ByteBuf::write_bytesview(Self, BytesView) -> Unit
+pub fn ByteBuf::write_fixedarray(Self, FixedArray[Byte], Int32, Int32) -> Unit
+pub fn ByteBuf::write_string_utf8(Self, StringView) -> Unit
+pub fn ByteBuf::write_uint16_be(Self, UInt16) -> Unit
+pub fn ByteBuf::write_uint16_le(Self, UInt16) -> Unit
+pub fn ByteBuf::write_uint24_le(Self, UInt32) -> Unit
+pub fn ByteBuf::write_uint32_be(Self, UInt32) -> Unit
+pub fn ByteBuf::write_uint32_le(Self, UInt32) -> Unit
+pub fn ByteBuf::write_uint64_be(Self, UInt64) -> Unit
+pub fn ByteBuf::write_uint64_le(Self, UInt64) -> Unit
+
+pub struct ReadBuf {
+  // private fields
+}
+pub fn ReadBuf::ReadBuf(warm_capacity? : Int32, max_idle_capacity? : Int32) -> Self
+pub fn ReadBuf::ascii_to_string(Self, Int32, Int32) -> String
+#alias("_[_]")
+pub fn ReadBuf::at(Self, Int32) -> Byte
+pub fn ReadBuf::bytes_view(Self, Int32, Int32) -> BytesView
+pub fn ReadBuf::capacity(Self) -> Int32
+pub fn ReadBuf::clear(Self) -> Unit
+pub fn ReadBuf::consume(Self, Int32) -> Unit
+pub fn ReadBuf::decode_utf8(Self, Int32, Int32) -> String
+pub fn ReadBuf::equals_ascii_ignore_case(Self, Int32, Int32, Bytes) -> Bool
+pub fn ReadBuf::find_byte(Self, Int32, Byte) -> Int32?
+pub fn ReadBuf::find_byte_in(Self, Int32, Int32, Byte) -> Int32?
+pub fn ReadBuf::find_crlf(Self, Int32) -> Int32?
+pub fn ReadBuf::find_crlf2(Self, Int32) -> Int32?
+pub fn ReadBuf::find_crlf_in(Self, Int32, Int32) -> Int32?
+pub fn ReadBuf::has_bad_ctl(Self, Int32, Int32, allow_tab? : Bool) -> Bool
+pub fn ReadBuf::is_all_ascii(Self, Int32, Int32) -> Bool
+pub fn ReadBuf::is_empty(Self) -> Bool
+pub fn ReadBuf::length(Self) -> Int32
+pub fn ReadBuf::parse_ascii_int64(Self, Int32, Int32) -> Int64?
+pub fn ReadBuf::push(Self, BytesView) -> Unit
+pub fn ReadBuf::push_owned(Self, Bytes) -> Unit
+pub fn ReadBuf::read_int32_be(Self, Int32) -> Int32
+pub fn ReadBuf::read_int32_le(Self, Int32) -> Int32
+pub fn ReadBuf::read_int64_be(Self, Int32) -> Int64
+pub fn ReadBuf::read_int64_le(Self, Int32) -> Int64
+pub fn ReadBuf::read_uint16_be(Self, Int32) -> UInt16
+pub fn ReadBuf::read_uint16_le(Self, Int32) -> UInt16
+pub fn ReadBuf::read_uint32_be(Self, Int32) -> UInt32
+pub fn ReadBuf::read_uint32_le(Self, Int32) -> UInt32
+pub fn ReadBuf::scan_field_value(Self, Int32, Int32) -> @simd.FieldValueScan
+pub fn ReadBuf::shrink_if_idle(Self) -> Unit
+pub fn ReadBuf::slice_bytes(Self, Int32, Int32) -> Bytes
+pub fn ReadBuf::to_bytes(Self) -> Bytes
+
+// Type aliases
+
+// Traits

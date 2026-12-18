@@ -1,0 +1,138 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "anydb/api/hio/http/base"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub const STATUS_BAD_REQUEST : Int32 = 400
+
+pub const STATUS_FORBIDDEN : Int32 = 403
+
+pub const STATUS_INTERNAL_ERROR : Int32 = 500
+
+pub const STATUS_METHOD_NOT_ALLOWED : Int32 = 405
+
+pub const STATUS_NOT_FOUND : Int32 = 404
+
+pub const STATUS_NO_CONTENT : Int32 = 204
+
+pub const STATUS_OK : Int32 = 200
+
+pub const STATUS_PAYLOAD_TOO_LARGE : Int32 = 413
+
+pub const STATUS_REQUEST_TIMEOUT : Int32 = 408
+
+pub const STATUS_SERVICE_UNAVAILABLE : Int32 = 503
+
+pub const STATUS_TOO_EARLY : Int32 = 425
+
+pub const STATUS_TOO_MANY_REQUESTS : Int32 = 429
+
+pub const STATUS_UNAUTHORIZED : Int32 = 401
+
+pub fn ascii_eq_ignore_case(StringView, StringView) -> Bool
+
+pub fn cookie_get(Headers, StringView) -> String?
+
+pub fn cookie_get_in_header(StringView, StringView) -> StringView?
+
+pub fn cookie_iter_in_header(StringView, StringView, (StringView) -> Bool) -> Unit
+
+pub fn has_ctl_or_crlf(StringView) -> Bool
+
+pub fn is_bodyless_status(Int32) -> Bool
+
+pub fn is_tchar(Int32) -> Bool
+
+pub fn is_tchar_byte(Byte) -> Bool
+
+pub fn is_token(StringView) -> Bool
+
+pub fn is_token_bytes(BytesView) -> Bool
+
+pub fn parse_cookie_header(StringView) -> Array[(String, String)]
+
+pub fn parse_dec_nonneg(StringView) -> Int32?
+
+pub fn status_line_bytes(Int32) -> Bytes?
+
+pub fn status_reason(Int32) -> String
+
+// Errors
+
+// Types and methods
+pub struct AttrKey[T] {
+  // private fields
+}
+pub fn[T] AttrKey::AttrKey() -> Self[T]
+
+pub struct AttrMap {
+  // private fields
+}
+pub fn AttrMap::AttrMap() -> Self
+pub fn[T] AttrMap::get(Self, AttrKey[T]) -> T?
+pub fn[T] AttrMap::has(Self, AttrKey[T]) -> Bool
+pub fn[T] AttrMap::remove(Self, AttrKey[T]) -> Unit
+pub fn[T] AttrMap::set(Self, AttrKey[T], T) -> Unit
+
+#derive(Eq, @debug.Debug)
+pub(all) struct CookieAttr {
+  name : String
+  value : String
+  domain : String?
+  path : String?
+  max_age : Int32?
+  http_only : Bool
+  secure : Bool
+  same_site : SameSite?
+}
+pub fn CookieAttr::CookieAttr(String, String) -> Self
+pub fn CookieAttr::to_header_value(Self) -> String
+
+pub struct Headers {
+  // private fields
+}
+pub fn Headers::Headers() -> Self
+pub fn Headers::any(Self, StringView, (String) -> Bool) -> Bool
+pub fn Headers::append(Self, String, String) -> Unit
+pub fn Headers::clone(Self) -> Self
+pub fn Headers::entries(Self) -> ArrayView[(String, String)]
+pub fn Headers::for_each(Self, StringView, (String) -> Unit) -> Unit
+pub fn Headers::from_array(Array[(String, String)]) -> Self
+pub fn Headers::get(Self, StringView) -> String?
+pub fn Headers::get_all(Self, StringView) -> Array[String]
+pub fn Headers::has(Self, StringView) -> Bool
+pub fn Headers::is_early_data(Self) -> Bool
+pub fn Headers::length(Self) -> Int32
+pub fn Headers::remove(Self, StringView) -> Unit
+pub fn Headers::set(Self, String, String) -> Unit
+pub fn Headers::with_capacity(Int32) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Method {
+  Get
+  Post
+  Put
+  Delete
+  Patch
+  Head
+  Options
+  Other(String)
+}
+pub fn Method::parse(StringView) -> Self
+pub fn Method::parse_bytes(BytesView) -> Self
+pub fn Method::to_string(Self) -> String
+pub impl Show for Method
+
+#derive(Eq, @debug.Debug)
+pub(all) enum SameSite {
+  Lax
+  Strict
+  None
+}
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,51 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "anydb/api/heap"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub struct Handle {
+  // private fields
+}
+
+pub struct IndexedHeap[T] {
+  // private fields
+}
+pub fn[T : Compare] IndexedHeap::IndexedHeap(capacity? : Int32) -> Self[T]
+pub fn[T] IndexedHeap::by((T, T) -> Bool, capacity? : Int32) -> Self[T]
+pub fn[T] IndexedHeap::clear(Self[T]) -> Unit
+pub fn[T] IndexedHeap::contains(Self[T], Handle) -> Bool
+pub fn[T] IndexedHeap::get(Self[T], Handle) -> T?
+pub fn[T] IndexedHeap::is_empty(Self[T]) -> Bool
+pub fn[T] IndexedHeap::length(Self[T]) -> Int32
+pub fn[T] IndexedHeap::peek(Self[T]) -> (Handle, T)?
+pub fn[T] IndexedHeap::pop(Self[T]) -> (Handle, T)?
+pub fn[T] IndexedHeap::push(Self[T], T) -> Handle
+pub fn[T] IndexedHeap::remove(Self[T], Handle) -> T?
+pub fn[T] IndexedHeap::update(Self[T], Handle, T) -> T?
+
+pub struct MinHeap[T] {
+  // private fields
+}
+pub fn[T : Compare] MinHeap::MinHeap(capacity? : Int32) -> Self[T]
+pub fn[T] MinHeap::by((T, T) -> Bool, capacity? : Int32) -> Self[T]
+pub fn[T] MinHeap::clear(Self[T]) -> Unit
+pub fn[T : Compare] MinHeap::from_array(Array[T]) -> Self[T]
+pub fn[T] MinHeap::from_array_by(Array[T], (T, T) -> Bool) -> Self[T]
+pub fn[T] MinHeap::is_empty(Self[T]) -> Bool
+pub fn[T] MinHeap::length(Self[T]) -> Int32
+pub fn[T] MinHeap::peek(Self[T]) -> T?
+pub fn[T] MinHeap::pop(Self[T]) -> T?
+pub fn[T] MinHeap::push(Self[T], T) -> Unit
+pub fn[T] MinHeap::replace_top(Self[T], T) -> T?
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,75 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "anydb/api/peer"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub async fn[C] dial_peer_set(PeerSet, connect_timeout_ms? : Int32, hedge_ms? : Int32, close_conn~ : (C) -> Unit, async (Peer) -> C) -> (Int32, C)
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror PeerError {
+  InvalidPeerConfig(String)
+  NoAvailablePeer(String)
+  PeerClosed
+}
+pub fn PeerError::message(Self) -> String
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum Balance {
+  Order
+  Random
+  RoundRobin
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Peer {
+  host : String
+  port : Int32
+  weight : Int32
+  priority : Int32
+}
+pub fn Peer::Peer(String, Int32, weight? : Int32, priority? : Int32) -> Self
+pub fn Peer::parse(StringView, default_port~ : Int32, weight? : Int32, priority? : Int32) -> Self raise PeerError
+pub fn Peer::parse_many(ArrayView[String], default_port~ : Int32, weight? : Int32, priority? : Int32) -> Array[Self] raise PeerError
+
+#derive(Eq, @debug.Debug)
+pub(all) struct PeerConfig {
+  peers : Array[Peer]
+  balance : Balance
+  base_cooldown_ms : Int32
+  max_cooldown_ms : Int32
+  connect_timeout_ms : Int32
+  hedge_ms : Int32
+}
+pub fn PeerConfig::PeerConfig(Array[Peer], balance? : Balance, base_cooldown_ms? : Int32, max_cooldown_ms? : Int32, connect_timeout_ms? : Int32, hedge_ms? : Int32) -> Self
+
+pub struct PeerManager[C] {
+  // private fields
+}
+pub async fn[C] PeerManager::acquire(Self[C]) -> C
+pub fn[C] PeerManager::active_peer(Self[C]) -> Peer?
+pub fn[C] PeerManager::close(Self[C]) -> Unit
+pub async fn[C] PeerManager::connect(PeerConfig, is_closed~ : (C) -> Bool, close_conn~ : (C) -> Unit, on_failover? : ((Peer, Peer?) -> Unit)?, async (Peer) -> C) -> Self[C]
+pub fn[C] PeerManager::is_closed(Self[C]) -> Bool
+pub async fn[C] PeerManager::reconnect(Self[C]) -> Unit
+pub async fn[C, R] PeerManager::run_with_retry(Self[C], retry~ : Bool, (Error) -> Bool, async (C) -> R) -> R
+
+pub struct PeerSet {
+  // private fields
+}
+pub fn PeerSet::PeerSet(Array[Peer], balance? : Balance, base_cooldown_ms? : Int32, max_cooldown_ms? : Int32) -> Self raise PeerError
+#alias("_[_]")
+pub fn PeerSet::at(Self, Int32) -> Peer
+pub fn PeerSet::get(Self, Int32) -> Peer?
+pub fn PeerSet::length(Self) -> Int32
+pub fn PeerSet::mark_fail(Self, Int32) -> Unit
+pub fn PeerSet::mark_ok(Self, Int32) -> Unit
+pub fn PeerSet::select(Self) -> Array[Int32]
+
+// Type aliases
+
+// Traits

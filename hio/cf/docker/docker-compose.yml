@@ -1,0 +1,76 @@
+services:
+  pg1:
+    image: postgres:19
+    ports:
+      - '15432:5432'
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: demo
+      POSTGRES_HOST_AUTH_METHOD: scram-sha-256
+      POSTGRES_INITDB_ARGS: '--auth-host=scram-sha-256 --auth-local=scram-sha-256'
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U postgres -d demo']
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  pg2:
+    image: postgres:19
+    ports:
+      - '15433:5432'
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: demo
+      POSTGRES_HOST_AUTH_METHOD: scram-sha-256
+      POSTGRES_INITDB_ARGS: '--auth-host=scram-sha-256 --auth-local=scram-sha-256'
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U postgres -d demo']
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  valkey-1:
+    image: valkey/valkey:9-alpine
+    ports:
+      - '16379:6379'
+    command:
+      [
+        'valkey-server',
+        '--requirepass',
+        'vkpass',
+        '--masterauth',
+        'vkpass',
+        '--save',
+        '',
+        '--appendonly',
+        'no'
+      ]
+    healthcheck:
+      test: ['CMD', 'valkey-cli', '-a', 'vkpass', '--no-auth-warning', 'ping']
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+  valkey-2:
+    image: valkey/valkey:9-alpine
+    ports:
+      - '16380:6379'
+    command:
+      [
+        'valkey-server',
+        '--requirepass',
+        'vkpass',
+        '--masterauth',
+        'vkpass',
+        '--save',
+        '',
+        '--appendonly',
+        'no'
+      ]
+    healthcheck:
+      test: ['CMD', 'valkey-cli', '-a', 'vkpass', '--no-auth-warning', 'ping']
+      interval: 2s
+      timeout: 3s
+      retries: 15

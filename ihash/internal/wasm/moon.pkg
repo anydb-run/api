@@ -1,0 +1,10 @@
+supported_targets = "wasm"
+
+import {
+  "moonbitlang/core/simd",
+  "anydb/api/ihash/internal/portable",
+}
+
+options(
+  "allow-experimental-packages": [ "moonbitlang/core/simd" ],
+)

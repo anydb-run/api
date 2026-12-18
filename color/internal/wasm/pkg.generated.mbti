@@ -1,0 +1,17 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "anydb/api/color/internal/wasm"
+
+// Values
+pub fn rgb_or_rgba_to_yuv420_impl(FixedArray[Byte], Int32, Bool, Int32, Int32, FixedArray[Byte], Int32, FixedArray[Byte], FixedArray[Byte], Int32) -> Unit
+
+pub fn yuv420_fancy_row_impl_dispatch(FixedArray[Byte], Int32, FixedArray[Byte], Int32, Int32, FixedArray[Byte], Int32, Int32, FixedArray[Byte], Int32, Int32, Bool) -> Unit
+
+pub fn yuv420_to_rgb_full_impl(FixedArray[Byte], Int32, FixedArray[Byte], FixedArray[Byte], Int32, FixedArray[Byte], Int32, Int32, Int32, Bool) -> Unit
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

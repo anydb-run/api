@@ -1,0 +1,11 @@
+import {
+  "anydb/api/bench" @bench_util,
+  "anydb/api/captcha",
+  "anydb/api/crypto",
+  "anydb/api/webp",
+  "moonbitlang/core/env",
+}
+
+pkgtype(kind: "executable")
+
+supported_targets = "native+wasm+wasm-gc+js"

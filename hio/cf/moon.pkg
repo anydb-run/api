@@ -1,0 +1,11 @@
+pkgtype(kind: "library")
+
+supported_targets = "wasm-gc"
+
+import {
+  "anydb/api/buf",
+  "anydb/api/crypto",
+  "anydb/api/hio/exec",
+  "anydb/api/log",
+  "anydb/api/time",
+}

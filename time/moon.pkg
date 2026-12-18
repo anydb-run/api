@@ -1,0 +1,15 @@
+pkgtype(kind: "library")
+
+supported_targets = "native+wasm+wasm-gc+js"
+
+#cfg(target="native")
+import {
+  "anydb/api/time/internal/native" @imp,
+}
+
+options(
+  targets: {
+    "clock_native.mbt": [ "native" ],
+    "clock_nonnative.mbt": [ "wasm", "wasm-gc", "js" ],
+  },
+)

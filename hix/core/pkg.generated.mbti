@@ -1,0 +1,155 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "anydb/api/hix/core"
+
+import {
+  "anydb/api/hio/http/base",
+  "anydb/api/hio/http/srv",
+  "anydb/api/hix/wire",
+  "anydb/icode/lib",
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub const DEFAULT_HEAD_BARRIER_TIMEOUT_MS : Int32 = 5000
+
+pub fn extract_client_ip(Ctx) -> ClientIp
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror StatusError {
+  Status(@wire.State, Bytes)
+}
+pub fn StatusError::from_state(@wire.State) -> Self
+pub fn StatusError::message(Self) -> String
+pub fn[T : @lib.Encode] StatusError::with_payload(@wire.State, T) -> Self
+pub impl Show for StatusError
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub struct ClientIp {
+  val : String
+}
+pub fn ClientIp::to_string(Self) -> String
+pub impl Extract for ClientIp
+
+pub struct Ctx {
+  // private fields
+}
+pub fn Ctx::Ctx(@srv.Request, extra_li? : Array[@wire.CallExtra], resp_headers? : @base.Headers) -> Self
+pub fn Ctx::attrs(Self) -> @base.AttrMap
+pub fn Ctx::captcha_answer(Self) -> Bytes?
+pub fn Ctx::env_get(Self, String) -> String?
+pub fn Ctx::extra(Self, Byte) -> Bytes?
+pub async fn[T] Ctx::extract(Self, ExtKey[T], async (Self) -> T raise StatusError) -> T raise StatusError
+pub async fn[T : Extract] Ctx::extract_ext(Self) -> Ext[T] raise StatusError
+pub async fn[T : Extract] Ctx::extract_val(Self) -> T raise StatusError
+pub fn Ctx::headers(Self) -> @base.Headers
+pub fn Ctx::host(Self) -> String
+pub fn Ctx::real_ip(Self) -> String
+pub fn Ctx::request(Self) -> @srv.Request
+pub fn Ctx::resp_headers(Self) -> @base.Headers
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Ext[T](T)
+pub fn[T] Ext::inner(Self[T]) -> T
+
+pub struct ExtKey[T] {
+  // private fields
+}
+pub fn[T] ExtKey::ExtKey() -> Self[T]
+
+pub struct FrameTx {
+  // private fields
+}
+pub fn FrameTx::is_closed(Self) -> Bool
+pub fn FrameTx::release_head(Self) -> Unit
+pub fn[E : @lib.Encode] FrameTx::send_err(Self, E) -> Unit
+pub fn[T : @lib.Encode] FrameTx::send_ok(Self, T) -> Unit
+pub fn FrameTx::send_raw_frame(Self, @wire.State, Bytes) -> Bool
+pub fn FrameTx::send_status(Self, @wire.State, payload? : Bytes) -> Unit
+pub fn FrameTx::send_unit_ok(Self) -> Unit
+pub fn FrameTx::set_log_args(Self, String) -> Unit
+pub fn FrameTx::set_log_err(Self, String) -> Unit
+pub fn FrameTx::wants_log(Self) -> Bool
+
+#derive(Eq, @debug.Debug)
+pub(all) struct FuncMeta {
+  is_stream : Bool
+  writes_head : Bool
+  needs_captcha : Bool
+}
+pub fn FuncMeta::default() -> Self
+pub impl Default for FuncMeta
+
+#derive(Eq, @debug.Debug)
+pub(all) struct RpcConfig {
+  batch_limit : Int32
+  max_arg_len : Int32
+  max_body_len : Int32
+  call_timeout_ms : Int32
+  stream_timeout_ms : Int32
+  head_barrier_timeout_ms : Int32
+  log_calls : Bool
+}
+pub fn RpcConfig::default() -> Self
+pub fn RpcConfig::max_raw_len(Self) -> Int32
+pub fn RpcConfig::with_log(Self, enabled? : Bool) -> Self
+pub impl Default for RpcConfig
+
+#derive(Eq, @debug.Debug)
+pub(all) struct RpcLogRecord {
+  meth : String
+  path : String
+  uri : String
+  call_id : UInt32
+  args : String
+  state : @wire.State
+  ok : Bool
+  err : String
+  peer_ip : String
+  duration_ms : Double
+}
+
+pub struct RpcService {
+  // private fields
+}
+pub fn RpcService::RpcService(&RpcHandler, cfg? : RpcConfig, on_call? : (RpcLogRecord) -> Unit) -> Self
+pub async fn RpcService::handle(Self, @srv.Request, &@srv.RespSink) -> Unit
+pub fn RpcService::mount(Self, @srv.Router) -> @srv.Router
+pub impl @srv.Service for RpcService
+
+pub struct SetCookie {
+  // private fields
+}
+pub fn SetCookie::SetCookie(Ctx) -> Self
+pub fn SetCookie::del(Self, String, domain? : String) -> Unit
+pub fn SetCookie::set(Self, @base.CookieAttr) -> Unit
+pub fn SetCookie::set_max(Self, String, String, domain? : String) -> Unit
+
+pub struct SetHeader {
+  // private fields
+}
+pub fn SetHeader::SetHeader(Ctx) -> Self
+pub fn SetHeader::append(Self, String, String) -> Unit
+pub fn SetHeader::set(Self, String, String) -> Unit
+
+pub struct StreamTx[T] {
+  // private fields
+}
+pub fn[T : @lib.Encode] StreamTx::StreamTx(FrameTx) -> Self[T]
+pub fn[T] StreamTx::is_closed(Self[T]) -> Bool
+pub async fn[T] StreamTx::send(Self[T], T) -> Bool
+pub async fn[T] StreamTx::send_raw(Self[T], Bytes) -> Bool
+
+// Type aliases
+
+// Traits
+pub(open) trait Extract {
+  fn ext_key() -> ExtKey[Self]
+  async fn from_ctx(Ctx) -> Self raise StatusError
+}
+
+pub(open) trait RpcHandler {
+  fn func_meta(Self, String) -> FuncMeta
+  async fn call(Self, Ctx, String, UInt32, Bytes, FrameTx) -> Unit
+}

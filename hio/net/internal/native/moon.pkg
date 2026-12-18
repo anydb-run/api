@@ -1,0 +1,8 @@
+pkgtype(kind: "library")
+
+supported_targets = "native"
+
+import {
+  "anydb/api/hio/trait",
+  "anydb/api/hio/exec",
+}

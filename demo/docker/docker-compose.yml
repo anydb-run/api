@@ -1,0 +1,31 @@
+name: anydb-demo
+
+services:
+  pg:
+    image: postgres:19
+    ports:
+      - '127.0.0.1:${PG_PORT:-25432}:5432'
+    environment:
+      POSTGRES_USER: demo
+      POSTGRES_PASSWORD: demo
+      POSTGRES_DB: demo
+    tmpfs:
+      - /var/lib/postgresql
+    healthcheck:
+      test: ['CMD', 'pg_isready', '-h', '127.0.0.1', '-U', 'demo', '-d', 'demo']
+      interval: 1s
+      timeout: 3s
+      retries: 30
+
+  valkey:
+    image: valkey/valkey:9
+    ports:
+      - '127.0.0.1:${VK_PORT:-26379}:6379'
+    command: ['valkey-server', '--requirepass', 'demo', '--save', '', '--appendonly', 'no']
+    tmpfs:
+      - /data
+    healthcheck:
+      test: ['CMD', 'valkey-cli', '-a', 'demo', '--no-auth-warning', 'ping']
+      interval: 1s
+      timeout: 3s
+      retries: 30

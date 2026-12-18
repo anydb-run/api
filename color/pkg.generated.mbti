@@ -1,0 +1,27 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "anydb/api/color"
+
+// Values
+pub fn clamp_byte(Int32) -> Byte
+
+pub fn rgb_to_y(Int32, Int32, Int32) -> Byte
+
+pub fn rgb_to_yuv420(FixedArray[Byte], Int32, Int32, Int32, FixedArray[Byte], Int32, FixedArray[Byte], FixedArray[Byte], Int32) -> Unit
+
+pub fn rgba_to_yuv420(FixedArray[Byte], Int32, Int32, Int32, FixedArray[Byte], Int32, FixedArray[Byte], FixedArray[Byte], Int32) -> Unit
+
+pub fn yuv420_fancy_row_to_rgb(FixedArray[Byte], Int32, FixedArray[Byte], Int32, Int32, FixedArray[Byte], Int32, Int32, FixedArray[Byte], Int32, Int32) -> Unit
+
+pub fn yuv420_fancy_row_to_rgba(FixedArray[Byte], Int32, FixedArray[Byte], Int32, Int32, FixedArray[Byte], Int32, Int32, FixedArray[Byte], Int32, Int32) -> Unit
+
+pub fn yuv420_to_rgb(FixedArray[Byte], Int32, FixedArray[Byte], FixedArray[Byte], Int32, FixedArray[Byte], Int32, Int32, Int32) -> Unit
+
+pub fn yuv420_to_rgba(FixedArray[Byte], Int32, FixedArray[Byte], FixedArray[Byte], Int32, FixedArray[Byte], Int32, Int32, Int32) -> Unit
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

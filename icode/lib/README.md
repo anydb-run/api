@@ -1,0 +1,97 @@
+[![AtomGit](https://img.shields.io/badge/AtomGit-anydb%2Fapi-orange.svg)](https://atomgit.com/anydb/api/tree/main/icode/lib) [![GitHub](https://img.shields.io/badge/GitHub-anydb--run%2Fapi-181717.svg?logo=github)](https://github.com/anydb-run/api/tree/main/icode/lib) [![license](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](https://www.apache.org/licenses/LICENSE-2.0)
+
+[![English](https://fastly.jsdelivr.net/npm/@i18n.site/svg@2.2.2/en.svg)](https://atomgit.com/anydb/api.doc/blob/main/icode/lib/i18n/en/README.md) [![简体中文](https://fastly.jsdelivr.net/npm/@i18n.site/svg@2.2.2/zh.svg)](https://atomgit.com/anydb/api.doc/blob/main/icode/lib/i18n/zh/README.md) [![Français](https://fastly.jsdelivr.net/npm/@i18n.site/svg@2.2.2/fr.svg)](https://atomgit.com/anydb/api.doc/blob/main/icode/lib/i18n/fr/README.md) [![Deutsch](https://fastly.jsdelivr.net/npm/@i18n.site/svg@2.2.2/de.svg)](https://atomgit.com/anydb/api.doc/blob/main/icode/lib/i18n/de/README.md) [![Español](https://fastly.jsdelivr.net/npm/@i18n.site/svg@2.2.2/es.svg)](https://atomgit.com/anydb/api.doc/blob/main/icode/lib/i18n/es/README.md) [![日本語](https://fastly.jsdelivr.net/npm/@i18n.site/svg@2.2.2/ja.svg)](https://atomgit.com/anydb/api.doc/blob/main/icode/lib/i18n/ja/README.md) [![العربية](https://fastly.jsdelivr.net/npm/@i18n.site/svg@2.2.2/ar.svg)](https://atomgit.com/anydb/api.doc/blob/main/icode/lib/i18n/ar/README.md) [![Português](https://fastly.jsdelivr.net/npm/@i18n.site/svg@2.2.2/pt.svg)](https://atomgit.com/anydb/api.doc/blob/main/icode/lib/i18n/pt/README.md) [![Русский](https://fastly.jsdelivr.net/npm/@i18n.site/svg@2.2.2/ru.svg)](https://atomgit.com/anydb/api.doc/blob/main/icode/lib/i18n/ru/README.md) [![Italiano](https://fastly.jsdelivr.net/npm/@i18n.site/svg@2.2.2/it.svg)](https://atomgit.com/anydb/api.doc/blob/main/icode/lib/i18n/it/README.md) [![Nederlands](https://fastly.jsdelivr.net/npm/@i18n.site/svg@2.2.2/nl.svg)](https://atomgit.com/anydb/api.doc/blob/main/icode/lib/i18n/nl/README.md) [![한국어](https://fastly.jsdelivr.net/npm/@i18n.site/svg@2.2.2/ko.svg)](https://atomgit.com/anydb/api.doc/blob/main/icode/lib/i18n/ko/README.md) [![Türkçe](https://fastly.jsdelivr.net/npm/@i18n.site/svg@2.2.2/tr.svg)](https://atomgit.com/anydb/api.doc/blob/main/icode/lib/i18n/tr/README.md) [![Indonesia](https://fastly.jsdelivr.net/npm/@i18n.site/svg@2.2.2/id.svg)](https://atomgit.com/anydb/api.doc/blob/main/icode/lib/i18n/id/README.md) [![正體中文](https://fastly.jsdelivr.net/npm/@i18n.site/svg@2.2.2/zh-TW.svg)](https://atomgit.com/anydb/api.doc/blob/main/icode/lib/i18n/zh-TW/README.md) [![हिन्दी](https://fastly.jsdelivr.net/npm/@i18n.site/svg@2.2.2/hi.svg)](https://atomgit.com/anydb/api.doc/blob/main/icode/lib/i18n/hi/README.md) [![Polski](https://fastly.jsdelivr.net/npm/@i18n.site/svg@2.2.2/pl.svg)](https://atomgit.com/anydb/api.doc/blob/main/icode/lib/i18n/pl/README.md) [![தமிழ்](https://fastly.jsdelivr.net/npm/@i18n.site/svg@2.2.2/ta.svg)](https://atomgit.com/anydb/api.doc/blob/main/icode/lib/i18n/ta/README.md) [![Gaeilge](https://fastly.jsdelivr.net/npm/@i18n.site/svg@2.2.2/ga.svg)](https://atomgit.com/anydb/api.doc/blob/main/icode/lib/i18n/ga/README.md) [![Svenska](https://fastly.jsdelivr.net/npm/@i18n.site/svg@2.2.2/sv.svg)](https://atomgit.com/anydb/api.doc/blob/main/icode/lib/i18n/sv/README.md) [![বাংলা](https://fastly.jsdelivr.net/npm/@i18n.site/svg@2.2.2/bn.svg)](https://atomgit.com/anydb/api.doc/blob/main/icode/lib/i18n/bn/README.md) [![עברית](https://fastly.jsdelivr.net/npm/@i18n.site/svg@2.2.2/he.svg)](https://atomgit.com/anydb/api.doc/blob/main/icode/lib/i18n/he/README.md) [![ไทย](https://fastly.jsdelivr.net/npm/@i18n.site/svg@2.2.2/th.svg)](https://atomgit.com/anydb/api.doc/blob/main/icode/lib/i18n/th/README.md) [![Norsk](https://fastly.jsdelivr.net/npm/@i18n.site/svg@2.2.2/no.svg)](https://atomgit.com/anydb/api.doc/blob/main/icode/lib/i18n/no/README.md) [![Tiếng Việt](https://fastly.jsdelivr.net/npm/@i18n.site/svg@2.2.2/vi.svg)](https://atomgit.com/anydb/api.doc/blob/main/icode/lib/i18n/vi/README.md) [![मराठी](https://fastly.jsdelivr.net/npm/@i18n.site/svg@2.2.2/mr.svg)](https://atomgit.com/anydb/api.doc/blob/main/icode/lib/i18n/mr/README.md) [![Bahasa Melayu](https://fastly.jsdelivr.net/npm/@i18n.site/svg@2.2.2/ms.svg)](https://atomgit.com/anydb/api.doc/blob/main/icode/lib/i18n/ms/README.md) [![Dansk](https://fastly.jsdelivr.net/npm/@i18n.site/svg@2.2.2/da.svg)](https://atomgit.com/anydb/api.doc/blob/main/icode/lib/i18n/da/README.md) [![Română](https://fastly.jsdelivr.net/npm/@i18n.site/svg@2.2.2/ro.svg)](https://atomgit.com/anydb/api.doc/blob/main/icode/lib/i18n/ro/README.md) [![اردو](https://fastly.jsdelivr.net/npm/@i18n.site/svg@2.2.2/ur.svg)](https://atomgit.com/anydb/api.doc/blob/main/icode/lib/i18n/ur/README.md) [![Čeština](https://fastly.jsdelivr.net/npm/@i18n.site/svg@2.2.2/cs.svg)](https://atomgit.com/anydb/api.doc/blob/main/icode/lib/i18n/cs/README.md) [![فارسی](https://fastly.jsdelivr.net/npm/@i18n.site/svg@2.2.2/fa.svg)](https://atomgit.com/anydb/api.doc/blob/main/icode/lib/i18n/fa/README.md) [![తెలుగు](https://fastly.jsdelivr.net/npm/@i18n.site/svg@2.2.2/te.svg)](https://atomgit.com/anydb/api.doc/blob/main/icode/lib/i18n/te/README.md) [![ਪੰਜਾਬੀ](https://fastly.jsdelivr.net/npm/@i18n.site/svg@2.2.2/pa.svg)](https://atomgit.com/anydb/api.doc/blob/main/icode/lib/i18n/pa/README.md) [![ಕನ್ನಡ](https://fastly.jsdelivr.net/npm/@i18n.site/svg@2.2.2/kn.svg)](https://atomgit.com/anydb/api.doc/blob/main/icode/lib/i18n/kn/README.md) [![ગુજરાતી](https://fastly.jsdelivr.net/npm/@i18n.site/svg@2.2.2/gu.svg)](https://atomgit.com/anydb/api.doc/blob/main/icode/lib/i18n/gu/README.md) [![Ελληνικά](https://fastly.jsdelivr.net/npm/@i18n.site/svg@2.2.2/el.svg)](https://atomgit.com/anydb/api.doc/blob/main/icode/lib/i18n/el/README.md) [![Suomi](https://fastly.jsdelivr.net/npm/@i18n.site/svg@2.2.2/fi.svg)](https://atomgit.com/anydb/api.doc/blob/main/icode/lib/i18n/fi/README.md) [![Català](https://fastly.jsdelivr.net/npm/@i18n.site/svg@2.2.2/ca.svg)](https://atomgit.com/anydb/api.doc/blob/main/icode/lib/i18n/ca/README.md) [![Gàidhlig](https://fastly.jsdelivr.net/npm/@i18n.site/svg@2.2.2/gd.svg)](https://atomgit.com/anydb/api.doc/blob/main/icode/lib/i18n/gd/README.md) [![Қазақша](https://fastly.jsdelivr.net/npm/@i18n.site/svg@2.2.2/kk.svg)](https://atomgit.com/anydb/api.doc/blob/main/icode/lib/i18n/kk/README.md) [![Filipino](https://fastly.jsdelivr.net/npm/@i18n.site/svg@2.2.2/tl.svg)](https://atomgit.com/anydb/api.doc/blob/main/icode/lib/i18n/tl/README.md) [![Kiswahili](https://fastly.jsdelivr.net/npm/@i18n.site/svg@2.2.2/sw.svg)](https://atomgit.com/anydb/api.doc/blob/main/icode/lib/i18n/sw/README.md) [![ئۇيغۇرچە](https://fastly.jsdelivr.net/npm/@i18n.site/svg@2.2.2/ug.svg)](https://atomgit.com/anydb/api.doc/blob/main/icode/lib/i18n/ug/README.md) [![Magyar](https://fastly.jsdelivr.net/npm/@i18n.site/svg@2.2.2/hu.svg)](https://atomgit.com/anydb/api.doc/blob/main/icode/lib/i18n/hu/README.md) [![Українська](https://fastly.jsdelivr.net/npm/@i18n.site/svg@2.2.2/uk.svg)](https://atomgit.com/anydb/api.doc/blob/main/icode/lib/i18n/uk/README.md) [![Oʻzbekcha](https://fastly.jsdelivr.net/npm/@i18n.site/svg@2.2.2/uz.svg)](https://atomgit.com/anydb/api.doc/blob/main/icode/lib/i18n/uz/README.md) [![മലയാളം](https://fastly.jsdelivr.net/npm/@i18n.site/svg@2.2.2/ml.svg)](https://atomgit.com/anydb/api.doc/blob/main/icode/lib/i18n/ml/README.md) [![Slovenčina](https://fastly.jsdelivr.net/npm/@i18n.site/svg@2.2.2/sk.svg)](https://atomgit.com/anydb/api.doc/blob/main/icode/lib/i18n/sk/README.md) [![Afrikaans](https://fastly.jsdelivr.net/npm/@i18n.site/svg@2.2.2/af.svg)](https://atomgit.com/anydb/api.doc/blob/main/icode/lib/i18n/af/README.md) [![Hrvatski](https://fastly.jsdelivr.net/npm/@i18n.site/svg@2.2.2/hr.svg)](https://atomgit.com/anydb/api.doc/blob/main/icode/lib/i18n/hr/README.md) [![Српски](https://fastly.jsdelivr.net/npm/@i18n.site/svg@2.2.2/sr.svg)](https://atomgit.com/anydb/api.doc/blob/main/icode/lib/i18n/sr/README.md) [![Български](https://fastly.jsdelivr.net/npm/@i18n.site/svg@2.2.2/bg.svg)](https://atomgit.com/anydb/api.doc/blob/main/icode/lib/i18n/bg/README.md) [![አማርኛ](https://fastly.jsdelivr.net/npm/@i18n.site/svg@2.2.2/am.svg)](https://atomgit.com/anydb/api.doc/blob/main/icode/lib/i18n/am/README.md) [![Cymraeg](https://fastly.jsdelivr.net/npm/@i18n.site/svg@2.2.2/cy.svg)](https://atomgit.com/anydb/api.doc/blob/main/icode/lib/i18n/cy/README.md) [![ଓଡ଼ିଆ](https://fastly.jsdelivr.net/npm/@i18n.site/svg@2.2.2/or.svg)](https://atomgit.com/anydb/api.doc/blob/main/icode/lib/i18n/or/README.md) [![සිංහල](https://fastly.jsdelivr.net/npm/@i18n.site/svg@2.2.2/si.svg)](https://atomgit.com/anydb/api.doc/blob/main/icode/lib/i18n/si/README.md) [![Euskara](https://fastly.jsdelivr.net/npm/@i18n.site/svg@2.2.2/eu.svg)](https://atomgit.com/anydb/api.doc/blob/main/icode/lib/i18n/eu/README.md) [![Lietuvių](https://fastly.jsdelivr.net/npm/@i18n.site/svg@2.2.2/lt.svg)](https://atomgit.com/anydb/api.doc/blob/main/icode/lib/i18n/lt/README.md) [![Беларуская](https://fastly.jsdelivr.net/npm/@i18n.site/svg@2.2.2/be.svg)](https://atomgit.com/anydb/api.doc/blob/main/icode/lib/i18n/be/README.md) [![Galego](https://fastly.jsdelivr.net/npm/@i18n.site/svg@2.2.2/gl.svg)](https://atomgit.com/anydb/api.doc/blob/main/icode/lib/i18n/gl/README.md) [![မြန်မာ](https://fastly.jsdelivr.net/npm/@i18n.site/svg@2.2.2/my.svg)](https://atomgit.com/anydb/api.doc/blob/main/icode/lib/i18n/my/README.md) [![Slovenščina](https://fastly.jsdelivr.net/npm/@i18n.site/svg@2.2.2/sl.svg)](https://atomgit.com/anydb/api.doc/blob/main/icode/lib/i18n/sl/README.md) [![Azərbaycanca](https://fastly.jsdelivr.net/npm/@i18n.site/svg@2.2.2/az.svg)](https://atomgit.com/anydb/api.doc/blob/main/icode/lib/i18n/az/README.md) [![অসমীয়া](https://fastly.jsdelivr.net/npm/@i18n.site/svg@2.2.2/as.svg)](https://atomgit.com/anydb/api.doc/blob/main/icode/lib/i18n/as/README.md) [![ខ្មែរ](https://fastly.jsdelivr.net/npm/@i18n.site/svg@2.2.2/km.svg)](https://atomgit.com/anydb/api.doc/blob/main/icode/lib/i18n/km/README.md) [![नेपाली](https://fastly.jsdelivr.net/npm/@i18n.site/svg@2.2.2/ne.svg)](https://atomgit.com/anydb/api.doc/blob/main/icode/lib/i18n/ne/README.md) [![Kurdî](https://fastly.jsdelivr.net/npm/@i18n.site/svg@2.2.2/ku.svg)](https://atomgit.com/anydb/api.doc/blob/main/icode/lib/i18n/ku/README.md) [![Latviešu](https://fastly.jsdelivr.net/npm/@i18n.site/svg@2.2.2/lv.svg)](https://atomgit.com/anydb/api.doc/blob/main/icode/lib/i18n/lv/README.md) [![Eesti](https://fastly.jsdelivr.net/npm/@i18n.site/svg@2.2.2/et.svg)](https://atomgit.com/anydb/api.doc/blob/main/icode/lib/i18n/et/README.md) [![Татарча](https://fastly.jsdelivr.net/npm/@i18n.site/svg@2.2.2/tt.svg)](https://atomgit.com/anydb/api.doc/blob/main/icode/lib/i18n/tt/README.md) [![Íslenska](https://fastly.jsdelivr.net/npm/@i18n.site/svg@2.2.2/is.svg)](https://atomgit.com/anydb/api.doc/blob/main/icode/lib/i18n/is/README.md) [![ქართული](https://fastly.jsdelivr.net/npm/@i18n.site/svg@2.2.2/ka.svg)](https://atomgit.com/anydb/api.doc/blob/main/icode/lib/i18n/ka/README.md) [![Shqip](https://fastly.jsdelivr.net/npm/@i18n.site/svg@2.2.2/sq.svg)](https://atomgit.com/anydb/api.doc/blob/main/icode/lib/i18n/sq/README.md) [![Հայերեն](https://fastly.jsdelivr.net/npm/@i18n.site/svg@2.2.2/hy.svg)](https://atomgit.com/anydb/api.doc/blob/main/icode/lib/i18n/hy/README.md) [![Монгол](https://fastly.jsdelivr.net/npm/@i18n.site/svg@2.2.2/mn.svg)](https://atomgit.com/anydb/api.doc/blob/main/icode/lib/i18n/mn/README.md) [![Кыргызча](https://fastly.jsdelivr.net/npm/@i18n.site/svg@2.2.2/ky.svg)](https://atomgit.com/anydb/api.doc/blob/main/icode/lib/i18n/ky/README.md) [![Македонски](https://fastly.jsdelivr.net/npm/@i18n.site/svg@2.2.2/mk.svg)](https://atomgit.com/anydb/api.doc/blob/main/icode/lib/i18n/mk/README.md) [![ລາວ](https://fastly.jsdelivr.net/npm/@i18n.site/svg@2.2.2/lo.svg)](https://atomgit.com/anydb/api.doc/blob/main/icode/lib/i18n/lo/README.md) [![Тоҷикӣ](https://fastly.jsdelivr.net/npm/@i18n.site/svg@2.2.2/tg.svg)](https://atomgit.com/anydb/api.doc/blob/main/icode/lib/i18n/tg/README.md) [![Esperanto](https://fastly.jsdelivr.net/npm/@i18n.site/svg@2.2.2/eo.svg)](https://atomgit.com/anydb/api.doc/blob/main/icode/lib/i18n/eo/README.md) [![Nynorsk](https://fastly.jsdelivr.net/npm/@i18n.site/svg@2.2.2/nn.svg)](https://atomgit.com/anydb/api.doc/blob/main/icode/lib/i18n/nn/README.md) [![سۆرانی](https://fastly.jsdelivr.net/npm/@i18n.site/svg@2.2.2/ckb.svg)](https://atomgit.com/anydb/api.doc/blob/main/icode/lib/i18n/ckb/README.md)
+
+# icode/lib
+
+A core MoonBit library for columnar binary serialization and deserialization, targeting both Native (LLVM) and Wasm-GC.
+
+Fields of the same kind are reorganized into columns and compressed, achieving both compact size and high throughput while maintaining little-endian wire protocol compatibility with the Rust version of `icode`.
+
+- [Performance Benchmarks](#performance-benchmarks)
+  - [Native (Apple M2 Max · aarch64 · SIMD)](#native-apple-m2-max-aarch64-simd)
+  - [Wasm-GC (moonrun · release)](#wasm-gc-moonrun-release)
+  - [Encoding Size and Deterministic Checksums](#encoding-size-and-deterministic-checksums)
+- [Installation and Usage Examples](#installation-and-usage-examples)
+- [Core API](#core-api)
+
+## Performance Benchmarks
+
+Based on the four datasets from [rust_serialization_benchmark](https://github.com/djkoloski/rust_serialization_benchmark) (`log`, `mesh`, `minecraft_savedata`, `mk48`), we benchmark `icode` against the official `moonbitlang/protobuf` and the standard library `@json` on both Native (Apple M2 Max) and Wasm-GC (moonrun release):
+
+- Relative to `moonbitlang/protobuf`: dual-target serialization geometric mean throughput increased 16.5x, deserialization increased 10.8x, raw size reduced by 57.5%
+- Relative to `core/json`: dual-target serialization geometric mean throughput increased 23.6x, deserialization increased 28.8x, raw size reduced by 87.6%
+
+![MoonBit serialization and deserialization throughput comparison (Native and Wasm-GC)](https://x-0.kdns.fr/pNnV0mAMFUZeQmj02Wd-w1zlT28udogQNcgghbhxstU)
+
+![MoonBit Encoded Size Comparison (icode, moonbitlang/protobuf, JSON)](https://x-0.kdns.fr/Oil5uJunJTp8szeAyK96tAqZzGiJ97zsd8gaSXTBRww)
+
+### Native (Apple M2 Max · aarch64 · SIMD)
+
+- Relative to `moonbitlang/protobuf`, geometric mean throughput improvement: serialization 31.0x, deserialization 8.9x
+- Relative to `core/json`, geometric mean throughput improvement: serialization 33.1x, deserialization 26.7x
+
+- `log` (10,000 structured log entries): serialization throughput `icode` 2.34k ops/s / `protobuf` 56.3 ops/s / `json` 106 ops/s; deserialization throughput `icode` 1.84k ops/s / `protobuf` 187 ops/s / `json` 81.9 ops/s
+- `mesh` (25,000 3D triangles): serialization throughput `icode` 749 ops/s / `protobuf` 38.8 ops/s / `json` 17.4 ops/s; deserialization throughput `icode` 823 ops/s / `protobuf` 80.1 ops/s / `json` 20.0 ops/s
+- `minecraft_savedata` (500 nested player profiles): serialization throughput `icode` 2.96k ops/s / `protobuf` 64.8 ops/s / `json` 97.2 ops/s; deserialization throughput `icode` 1.95k ops/s / `protobuf` 189 ops/s / `json` 79.5 ops/s
+- `mk48` (1,000 entity updates): serialization throughput `icode` 657 ops/s / `protobuf` 26.2 ops/s / `json` 15.8 ops/s; deserialization throughput `icode` 311 ops/s / `protobuf` 51.7 ops/s / `json` 13.9 ops/s
+
+### Wasm-GC (moonrun · release)
+
+- Relative to `moonbitlang/protobuf`, geometric mean throughput improvement: serialization 8.8x, deserialization 13.0x
+- Relative to `core/json`, geometric mean throughput improvement: serialization 16.8x, deserialization 31.1x
+
+- `log` (10,000 structured log entries): serialization throughput `icode` 673 ops/s / `protobuf` 63.9 ops/s / `json` 80.5 ops/s; deserialization throughput `icode` 962 ops/s / `protobuf` 109 ops/s / `json` 64.5 ops/s
+- `mesh` (25,000 3D triangles): serialization throughput `icode` 346 ops/s / `protobuf` 54.3 ops/s / `json` 11.9 ops/s; deserialization throughput `icode` 551 ops/s / `protobuf` 39.9 ops/s / `json` 12.0 ops/s
+- `minecraft_savedata` (500 nested player profiles): serialization throughput `icode` 900 ops/s / `protobuf` 81.2 ops/s / `json` 81.0 ops/s; deserialization throughput `icode` 2.00k ops/s / `protobuf` 101 ops/s / `json` 57.5 ops/s
+- `mk48` (1,000 entity updates): serialization throughput `icode` 253 ops/s / `protobuf` 31.2 ops/s / `json` 8.7 ops/s; deserialization throughput `icode` 309 ops/s / `protobuf` 25.8 ops/s / `json` 7.9 ops/s
+
+### Encoding Size and Deterministic Checksums
+
+- `log` (10k structured log entries): `icode` 351.4 KiB (359805 B, fnv64 `4656c3b0436bcfb2`), `protobuf` 864.9 KiB (59.4% smaller), `json` 1.76 MiB (80.5% smaller)
+- `mesh` (25k 3D triangles): `icode` 1.00 MiB (1050106 B, fnv64 `cdc60e698f493558`), `protobuf` 1.67 MiB (40.0% smaller), `json` 7.47 MiB (86.6% smaller)
+- `minecraft_savedata` (500 nested player profiles): `icode` 168.1 KiB (172086 B, fnv64 `ccb4ad8c8fd59e6a`), `protobuf` 599.2 KiB (72.0% smaller), `json` 1.64 MiB (90.0% smaller)
+- `mk48` (1k entity updates): `icode` 856.1 KiB (876601 B, fnv64 `379d8bf345a2631c`), `protobuf` 1.75 MiB (52.2% smaller), `json` 9.21 MiB (90.9% smaller)
+
+
+## Installation and Usage Examples
+
+Install dependencies and code generation tools:
+
+```bash
+moon add anydb/icode
+moon install anydb/icode/icode-gen
+```
+
+Import the runtime in `moon.pkg` (`#icode.*` belongs to the MoonBit external tool attribute namespace, zero compiler warnings):
+
+```moonbit
+import {
+  "anydb/icode/lib" @icode,
+}
+```
+
+Add the `#icode._` tag on a struct or enum, run `icode-gen` to generate the `*.icode.mbt` codec code, then call it directly:
+
+```moonbit
+// Encode and decode directly
+let raw = @icode.encode(value)
+let restored : MyType = @icode.decode(raw)
+
+// Reuse the output buffer to reduce memory allocations
+let out = @icode.Out::new()
+let bytes = @icode.encode_with_out(value, out)
+
+// Set a custom decoding length limit (to guard against malicious malformed input)
+let checked : MyType = @icode.decode_with_limit(bytes, 1048576)
+```
+
+## Core API
+
+- `encode`: Serializes a value implementing `Encode` into a deterministic little-endian byte stream
+- `encode_with_out`: Reuses an `Out` buffer for serialization
+- `decode`: Decodes a value implementing `Decode` using the default limit, raising `IcodeError` on failure
+- `decode_with_limit`: Decodes using a custom column length limit
+- `Out::new` / `Out::clear`: Create and reset a reusable encoding buffer
+- `IcodeError`: Decoding error enum (including out-of-bounds errors, malformed encoding, UTF-8 validation failures, duplicate keys, etc.)
+

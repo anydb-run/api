@@ -1,0 +1,8 @@
+pkgtype(kind: "library")
+
+supported_targets = "native"
+
+import {
+  "anydb/api/zstd/core",
+  "anydb/api/zstd/internal/native" @nat,
+}

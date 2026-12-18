@@ -1,0 +1,27 @@
+pkgtype(kind: "library")
+
+supported_targets = "native+wasm+wasm-gc+js"
+
+import {
+  "anydb/api/buf",
+  "anydb/api/blake3/internal/core",
+}
+
+import {
+  "anydb/api/crypto",
+} for "test"
+
+#cfg(target="native")
+import {
+  "anydb/api/blake3/internal/native" @imp,
+}
+
+#cfg(any(target="wasm", target="wasm-gc"))
+import {
+  "anydb/api/blake3/internal/wasm" @imp,
+}
+
+#cfg(not(any(target="native", target="wasm", target="wasm-gc")))
+import {
+  "anydb/api/blake3/internal/scalar" @imp,
+}

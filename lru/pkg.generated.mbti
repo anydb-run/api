@@ -1,0 +1,32 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "anydb/api/lru"
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct Lru[K, V] {
+  // private fields
+}
+pub fn[K : Eq + Hash, V] Lru::Lru(Int32) -> Self[K, V]
+pub fn[K, V] Lru::capacity(Self[K, V]) -> Int32
+pub fn[K, V] Lru::clear(Self[K, V]) -> Unit
+pub fn[K : Eq + Hash, V] Lru::contains(Self[K, V], K) -> Bool
+pub fn[K : Eq + Hash, V] Lru::evict_if_full(Self[K, V]) -> (K, V)?
+pub fn[K : Eq + Hash, V] Lru::get(Self[K, V], K) -> V?
+pub fn[K : Eq + Hash, V] Lru::get_or_insert(Self[K, V], K, () -> V) -> (V, (K, V)?)
+pub fn[K, V] Lru::is_empty(Self[K, V]) -> Bool
+pub fn[K, V] Lru::iter(Self[K, V]) -> Iter[(K, V)]
+pub fn[K, V] Lru::length(Self[K, V]) -> Int32
+pub fn[K : Eq + Hash, V] Lru::peek(Self[K, V], K) -> V?
+pub fn[K, V] Lru::peek_lru(Self[K, V]) -> (K, V)?
+pub fn[K, V] Lru::peek_mru(Self[K, V]) -> (K, V)?
+pub fn[K : Eq + Hash, V] Lru::pop_lru(Self[K, V]) -> (K, V)?
+pub fn[K : Eq + Hash, V] Lru::put(Self[K, V], K, V) -> (K, V)?
+pub fn[K : Eq + Hash, V] Lru::remove(Self[K, V], K) -> V?
+pub fn[K : Eq + Hash, V] Lru::resize(Self[K, V], Int32) -> Array[(K, V)]
+
+// Type aliases
+
+// Traits

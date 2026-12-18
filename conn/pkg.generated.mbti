@@ -1,0 +1,78 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "anydb/api/conn"
+
+import {
+  "anydb/api/buf",
+  "anydb/api/hio/trait",
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub const WRITE_COALESCE_LIMIT : Int32 = 65536
+
+pub fn classify_error(Error) -> ErrKind
+
+// Errors
+
+// Types and methods
+pub struct BoundedPool[C] {
+  // private fields
+}
+pub fn[C] BoundedPool::BoundedPool(max_size? : Int32, acquire_timeout_ms? : Int32, open~ : async () -> C, is_healthy~ : (C) -> Bool, close_conn~ : (C) -> Unit, closed_error~ : () -> Error, timeout_error? : (() -> Error)?) -> Self[C]
+pub fn[C] BoundedPool::close(Self[C]) -> Unit
+pub fn[C] BoundedPool::idle_count(Self[C]) -> Int32
+pub fn[C] BoundedPool::is_closed(Self[C]) -> Bool
+pub fn[C] BoundedPool::total_count(Self[C]) -> Int32
+pub async fn[C, T] BoundedPool::with_conn(Self[C], async (C) -> T) -> T
+
+pub(all) struct Codec[Req, Resp] {
+  feed : (BytesView) -> Unit raise
+  step : (Req) -> StepResult[Resp] raise
+  on_fatal : (Error) -> Unit
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ErrKind {
+  Closed
+  Timeout
+  Transport(String)
+  Other
+}
+
+pub struct Pipeline[Req, Resp] {
+  // private fields
+}
+pub fn[Req, Resp] Pipeline::Pipeline(&@trait.Transport, Codec[Req, Resp], closed_error~ : () -> Error, map_net_error~ : (@trait.NetError) -> Error, coalesce_limit? : Int32) -> Self[Req, Resp]
+pub fn[Req, Resp] Pipeline::auto_pipeline_enabled(Self[Req, Resp]) -> Bool
+pub async fn[Req, Resp] Pipeline::execute(Self[Req, Resp], BytesView, Req, timeout_ms? : Int32, bypass_tx_gate? : Bool) -> Resp
+pub async fn[Req, Resp] Pipeline::execute_with(Self[Req, Resp], (@buf.ByteBuf) -> Unit, Req, timeout_ms? : Int32, bypass_tx_gate? : Bool, on_flushed? : (() -> Unit)?) -> Resp
+pub fn[Req, Resp] Pipeline::fail_all(Self[Req, Resp], Error) -> Unit
+pub fn[Req, Resp] Pipeline::flush_count(Self[Req, Resp]) -> Int64
+pub fn[Req, Resp] Pipeline::inflight_length(Self[Req, Resp]) -> Int32
+pub fn[Req, Resp] Pipeline::is_closed(Self[Req, Resp]) -> Bool
+pub fn[Req, Resp] Pipeline::is_idle(Self[Req, Resp]) -> Bool
+pub async fn[Req, Resp] Pipeline::pump_once(Self[Req, Resp]) -> Unit
+pub fn[Req, Resp] Pipeline::transport(Self[Req, Resp]) -> &@trait.Transport
+pub async fn[Req, Resp] Pipeline::wait_tx_idle(Self[Req, Resp], timeout_ms? : Int32) -> Unit
+pub async fn[Req, Resp, T] Pipeline::with_exclusive(Self[Req, Resp], async () -> T) -> T
+
+pub struct Pool[C] {
+  // private fields
+}
+pub fn[C] Pool::Pool(is_closed~ : (C) -> Bool, close_conn~ : (C) -> Unit, closed_error~ : () -> Error) -> Self[C]
+pub async fn[C] Pool::acquire(Self[C], String, async () -> C) -> C
+pub fn[C] Pool::close_all(Self[C]) -> Unit
+pub fn[C] Pool::get_if_live(Self[C], String) -> C?
+pub fn[C] Pool::invalidate(Self[C], String) -> Unit
+pub fn[C] Pool::is_closed(Self[C]) -> Bool
+pub fn[C] Pool::length(Self[C]) -> Int32
+
+pub(all) enum StepResult[Resp] {
+  NeedMore
+  Done(Resp)
+  Failed(Error)
+}
+
+// Type aliases
+
+// Traits

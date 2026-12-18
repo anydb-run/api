@@ -1,0 +1,51 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "anydb/api/webp/internal/portable"
+
+import {
+  "anydb/api/webp/internal/core",
+}
+
+// Values
+pub fn anim_blend_rect(FixedArray[Byte], FixedArray[Byte], Int32, Int32, Int32, Int32, Int32, Bool) -> Unit
+
+pub fn anim_diff_bbox_rgba(FixedArray[Byte], FixedArray[Byte], Int32, Int32, FixedArray[Int32]) -> Unit
+
+pub fn extract_alpha_plane(FixedArray[Byte], Int32, FixedArray[Byte]) -> Bool
+
+pub fn vp8_decode_mb_with(@core.BoolDecoder, FixedArray[Int32], FixedArray[Int32], Int32, Int32, Bool, Bool, Bool, Int32, FixedArray[Int32], FixedArray[Int32], FixedArray[Int32], FixedArray[Int32], FixedArray[Int32], FixedArray[Byte], Int32, Int32, FixedArray[Byte], FixedArray[Byte], Int32, Int32, (@core.BoolDecoder, FixedArray[Int32], Int32, Int32, Int32, Int32, Int32, FixedArray[Int32], Int32) -> Int32, (Int32, FixedArray[Byte], Int32, Int32, Bool, Bool) -> Unit, (Int32, FixedArray[Byte], Int32, Int32, Bool, Bool) -> Unit, (FixedArray[Int32], Int32, FixedArray[Byte], Int32, Int32) -> Unit, (Int32, FixedArray[Byte], Int32, Int32) -> Unit) -> Int32
+
+pub fn vp8_encode_mb_with(Int32, Int32, Int32, Bool, Int32, Int32, Int32, FixedArray[Byte], FixedArray[Byte], FixedArray[Byte], Int32, Int32, FixedArray[Byte], FixedArray[Byte], FixedArray[Byte], FixedArray[Byte], FixedArray[Byte], FixedArray[Byte], @core.QuantMatrix, @core.QuantMatrix, @core.QuantMatrix, FixedArray[Int32], FixedArray[Int32], FixedArray[Int32], FixedArray[Int32], FixedArray[Int32], FixedArray[Int32], FixedArray[Int32], FixedArray[Int32], FixedArray[Int32], FixedArray[Byte], FixedArray[Byte], FixedArray[Byte], FixedArray[Byte], FixedArray[Byte], FixedArray[Int32], FixedArray[Int32], FixedArray[Int32], FixedArray[Int32], FixedArray[Int32], FixedArray[Int32], FixedArray[Int32], (Int32, FixedArray[Byte], Int32, Int32, Bool, Bool) -> Unit, (FixedArray[Byte], Int32, Int32, FixedArray[Byte], Int32, Int32) -> Int32, (Int32, FixedArray[Byte], Int32, Int32, Bool, Bool) -> Unit, (FixedArray[Byte], Int32, Int32, FixedArray[Byte], Int32, Int32) -> Int32, (FixedArray[Byte], Int32, Int32, FixedArray[Byte], Int32, Int32, FixedArray[Int32], Int32) -> Unit, (FixedArray[Int32], Int32, @core.QuantMatrix, FixedArray[Int32], Int32, FixedArray[Int32], Int32) -> Int32, (FixedArray[Int32], Int32, FixedArray[Byte], Int32, Int32) -> Unit, (Int32, FixedArray[Byte], Int32, Int32) -> Unit) -> Unit
+
+pub fn vp8_filter_mb_row_with(FixedArray[Byte], FixedArray[Byte], FixedArray[Byte], FixedArray[Int32], FixedArray[Int32], Int32, Int32, Int32, Int32, Bool, (FixedArray[Byte], Int32, Int32, Int32, Bool, Int32, Int32, Int32) -> Unit, (FixedArray[Byte], Int32, Int32, Int32, Bool, Int32, Int32, Int32) -> Unit, (FixedArray[Byte], Int32, Int32, Int32) -> Unit, (FixedArray[Byte], Int32, Int32, Int32) -> Unit) -> Unit
+
+pub fn vp8_read_coeffs(@core.BoolDecoder, FixedArray[Int32], Int32, Int32, Int32, Int32, Int32, FixedArray[Int32], Int32) -> Int32
+
+pub fn vp8l_apply_alpha_filter(FixedArray[Byte], Int32, Int32, Int32) -> Unit
+
+pub fn vp8l_apply_cross_color(FixedArray[UInt32], Int32, Int32, Int32, Int32, FixedArray[UInt32]) -> Unit
+
+pub fn vp8l_apply_predictor_with(FixedArray[UInt32], Int32, Int32, Int32, Int32, FixedArray[UInt32], (FixedArray[UInt32], Int32, Int32, Int32) -> Unit, (FixedArray[UInt32], Int32, Int32, Int32, UInt32) -> Unit, (FixedArray[UInt32], Int32, Int32, Int32, Int32) -> Unit, (FixedArray[UInt32], Int32, Int32, Int32, Int32, Int32) -> Unit, (FixedArray[UInt32], Int32, Int32, Int32, Int32) -> Unit) -> Unit
+
+pub fn vp8l_argb_to_out(FixedArray[UInt32], Int32, FixedArray[Byte], Bool) -> Unit
+
+pub fn vp8l_decode_alpha_fast(@core.Vp8lBitReader, @core.HuffTable, @core.HuffTable, Int32, Int32, FixedArray[Byte]) -> Int32
+
+pub fn vp8l_decode_multi_group(@core.Vp8lBitReader, Int32, Int32, Bool, Int32, Int32, FixedArray[UInt32], FixedArray[UInt32], Int32, Int32, FixedArray[UInt32], FixedArray[Int32], FixedArray[Int32]) -> Int32
+
+pub fn vp8l_decode_single_group(@core.Vp8lBitReader, Int32, Int32, Bool, Int32, Int32, FixedArray[UInt32], FixedArray[UInt32], @core.HuffTable, @core.HuffTable, @core.HuffTable, @core.HuffTable, @core.HuffTable) -> Int32
+
+pub fn vp8l_enc_apply_predictor_with(FixedArray[UInt32], FixedArray[UInt32], Int32, Int32, Int32, Int32, FixedArray[UInt32], (FixedArray[UInt32], FixedArray[UInt32], Int32, Int32, Int32) -> Unit, (FixedArray[UInt32], FixedArray[UInt32], Int32, Int32, Int32) -> Unit, (FixedArray[UInt32], FixedArray[UInt32], Int32, Int32, Int32, Int32) -> Unit, (FixedArray[UInt32], FixedArray[UInt32], Int32, Int32, Int32, Int32) -> Unit, (FixedArray[UInt32], FixedArray[UInt32], Int32, Int32, Int32, Int32) -> Unit, (FixedArray[UInt32], FixedArray[UInt32], Int32, Int32, Int32, Int32) -> Unit) -> Unit
+
+pub fn vp8l_lz77_collect(FixedArray[UInt32], Int32, Int32, Int32, Bool, Int32, FixedArray[Int32], Int32, FixedArray[Int32], FixedArray[UInt32], FixedArray[Byte], FixedArray[Int32], FixedArray[UInt32], FixedArray[Int32], FixedArray[Int32], FixedArray[Int32], FixedArray[Int32], FixedArray[Int32], FixedArray[Int32], FixedArray[Int32]) -> Int32
+
+pub fn vp8l_rgb_to_argb(FixedArray[Byte], Int32, Bool, Int32, Int32, FixedArray[UInt32]) -> Bool
+
+pub fn vp8l_write_tokens(Int32, FixedArray[Int32], FixedArray[UInt32], FixedArray[Int32], FixedArray[Int32], FixedArray[Int32], FixedArray[UInt32], FixedArray[Int32], FixedArray[UInt32], FixedArray[Int32], FixedArray[UInt32], FixedArray[Int32], FixedArray[UInt32], FixedArray[Int32], FixedArray[UInt32], FixedArray[Byte], FixedArray[Int32], FixedArray[UInt64]) -> Unit
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,21 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "anydb/api/hix/cookie/psl"
+
+import {
+  "anydb/api/hix/cookie",
+}
+
+// Values
+pub fn auto_tld() -> @cookie.CookieDomain
+
+pub fn fixed(String) -> @cookie.CookieDomain raise @cookie.CookieError
+
+pub fn registrable_domain(StringView) -> String?
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

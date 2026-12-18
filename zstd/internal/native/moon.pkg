@@ -1,0 +1,14 @@
+pkgtype(kind: "library")
+
+supported_targets = "native"
+
+options(
+  "native-stub": [
+    "zstd_xxh64.c",
+    "zstd_entropy.c",
+    "zstd_match.c",
+    "zstd_compress.c",
+    "zstd_decompress.c",
+  ],
+  link: { "native": { "stub-cc-flags": "-O2" } },
+)

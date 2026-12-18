@@ -1,0 +1,12 @@
+pkgtype(kind: "library")
+
+supported_targets = "wasm+wasm-gc+js"
+
+import {
+  "anydb/api/hio/trait",
+}
+
+#cfg(target="wasm-gc")
+import {
+  "anydb/api/hio/cf/socket",
+}

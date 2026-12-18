@@ -1,0 +1,15 @@
+pkgtype(kind: "library")
+
+supported_targets = "native"
+
+import {
+  "anydb/api/hio/exec",
+  "anydb/api/hio/trait",
+  "anydb/api/hio/sys",
+  "anydb/api/hio/http/internal/mux",
+  "anydb/api/hio/http/srv",
+}
+
+import {
+  "anydb/api/hio/mock",
+} for "wbtest"

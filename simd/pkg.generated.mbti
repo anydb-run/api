@@ -1,0 +1,68 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "anydb/api/simd"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn active_level() -> SimdLevel
+
+pub fn detect_level() -> SimdLevel
+
+pub fn eq_ascii_ignore_case(BytesView, BytesView) -> Bool
+
+pub fn eq_ascii_ignore_case_raw(Bytes, Int32, Bytes, Int32, Int32) -> Bool
+
+pub fn find_byte(BytesView, Byte) -> Int32?
+
+pub fn find_byte_raw(Bytes, Int32, Int32, Byte) -> Int32
+
+pub fn find_crlf(BytesView) -> Int32?
+
+pub fn find_crlf2(BytesView) -> Int32?
+
+pub fn find_crlf2_raw(Bytes, Int32, Int32) -> Int32
+
+pub fn find_crlf_raw(Bytes, Int32, Int32) -> Int32
+
+pub fn find_lf(BytesView) -> Int32?
+
+pub fn has_bad_ctl(BytesView, allow_tab? : Bool) -> Bool
+
+pub fn has_bad_ctl_raw(Bytes, Int32, Int32, allow_tab? : Bool) -> Bool
+
+pub fn is_all_ascii(BytesView) -> Bool
+
+pub fn is_all_ascii_raw(Bytes, Int32, Int32) -> Bool
+
+pub fn is_forced_fallback() -> Bool
+
+pub fn scan_field_value(BytesView) -> FieldValueScan
+
+pub fn scan_field_value_raw(Bytes, Int32, Int32) -> (Bool, Bool)
+
+pub fn set_forced_fallback(Bool) -> Unit
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct FieldValueScan {
+  bad_ctl : Bool
+  non_ascii : Bool
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum SimdLevel {
+  Scalar
+  Sse42
+  Avx2
+  Avx512
+  Neon
+  WasmSimd128
+}
+
+// Type aliases
+
+// Traits

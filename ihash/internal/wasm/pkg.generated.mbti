@@ -1,0 +1,25 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "anydb/api/ihash/internal/wasm"
+
+// Values
+pub fn ctr_blocks_impl(FixedArray[Byte], UInt64, FixedArray[Byte], Int32, Int32, Bool) -> Unit
+
+pub fn ctr_fill_u64_fast_impl(FixedArray[Byte], UInt64, FixedArray[UInt64], Int32, Int32) -> Bool
+
+pub fn hash128_bytes_impl(Bytes, Int32, Int32, UInt64, FixedArray[Byte]) -> Unit
+
+pub fn hash256_bytes_impl(Bytes, Int32, Int32, UInt64, FixedArray[Byte]) -> Unit
+
+pub fn hash256_fixed_impl(FixedArray[Byte], Int32, Int32, UInt64, FixedArray[Byte]) -> Unit
+
+pub fn hash64_bytes_impl(Bytes, Int32, Int32, UInt64) -> UInt64
+
+pub fn hash64_fixed_impl(FixedArray[Byte], Int32, Int32, UInt64) -> UInt64
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

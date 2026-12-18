@@ -1,0 +1,15 @@
+pkgtype(kind: "library")
+
+supported_targets = "native"
+
+import {
+  "anydb/api/hio/tls",
+  "anydb/api/pg",
+  "anydb/api/pg_proto",
+}
+
+import {
+  "anydb/api/hio/exec",
+  "anydb/api/hio/mock",
+  "moonbitlang/core/encoding/utf8",
+} for "test"

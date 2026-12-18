@@ -1,0 +1,4 @@
+export const ERR_UNAUTHORIZED = 0,
+  ERR_RATE_LIMIT = 1,
+  ERR_FATAL = 2,
+  ERR_RETRY = 3
